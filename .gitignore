@@ -6,3 +6,5 @@ build/
 .idea/
 *.iml
 pubspec.lock
+lib/core/utils/constants/app_constants.dart
+
