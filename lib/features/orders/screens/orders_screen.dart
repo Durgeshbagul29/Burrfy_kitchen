@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../core/constants/app_colors.dart';
-import '../../../core/utils/responsive_helper.dart';
+import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
+import 'package:burrfy_kitchen/core/utils/helpers/responsive_helper.dart';
 import '../../../core/widgets/app_empty_state.dart';
 import '../../../core/widgets/app_filter_bar.dart';
 import '../../../core/widgets/app_shimmer.dart';
