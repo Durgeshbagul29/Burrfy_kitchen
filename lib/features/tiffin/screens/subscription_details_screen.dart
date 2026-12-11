@@ -23,7 +23,9 @@ class SubscriptionDetailsScreen extends StatelessWidget {
     final c = Get.find<TiffinController>();
     return Scaffold(
       appBar: AppBar(title: Text('Subscription ${id ?? ''}')),
-      body: Obx(() {
+      body: SafeArea(
+        top: false,
+        child: Obx(() {
         if (c.isLoading.value) return const AppLoader();
         final s = id == null ? null : c.byId(id);
         if (s == null) {
@@ -100,6 +102,7 @@ class SubscriptionDetailsScreen extends StatelessWidget {
           ),
         );
       }),
+      ),
     );
   }
 }

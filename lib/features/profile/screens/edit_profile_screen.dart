@@ -102,7 +102,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(title: const Text('Edit Profile')),
-      body: ContentContainer(
+      body: SafeArea(
+        top: false,
+        child: ContentContainer(
         maxWidth: 800,
         child: Form(
           key: _formKey,
@@ -246,6 +248,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             ],
           ),
         ),
+      ),
       ),
     );
   }

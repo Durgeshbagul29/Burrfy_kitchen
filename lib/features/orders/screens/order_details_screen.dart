@@ -23,7 +23,9 @@ class OrderDetailsScreen extends StatelessWidget {
     final c = Get.find<OrdersController>();
     return Scaffold(
       appBar: AppBar(title: Text('Order #${id ?? ''}')),
-      body: Obx(() {
+      body: SafeArea(
+        top: false,
+        child: Obx(() {
         if (c.isLoading.value) return const AppLoader();
         final order = id == null ? null : c.byId(id);
         if (order == null) {
@@ -62,6 +64,7 @@ class OrderDetailsScreen extends StatelessWidget {
           ),
         );
       }),
+      ),
     );
   }
 }

@@ -22,7 +22,9 @@ class DailyPrepScreen extends GetView<TiffinController> {
     final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(title: const Text('Daily Preparation')),
-      body: Obx(() {
+      body: SafeArea(
+        top: false,
+        child: Obx(() {
         if (controller.isLoading.value) return const AppLoader();
         final byMeal = {for (final m in MealType.values) m: controller.prepFor(m)};
         final all = byMeal.values.expand((e) => e).toList();
@@ -56,6 +58,7 @@ class DailyPrepScreen extends GetView<TiffinController> {
           ),
         );
       }),
+      ),
     );
   }
 }
