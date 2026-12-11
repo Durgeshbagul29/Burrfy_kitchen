@@ -79,9 +79,13 @@ class AppText {
   static const String getStarted = 'Get Started';
 
   // Authentication
+  static const String loginCardTitle = 'Partner Sign In';
+  static const String loginCardSubtitle =
+      'Enter your credentials to access your kitchen dashboard.';
   static const String loginTitle = 'Welcome Back, Partner';
   static const String loginSubTitle =
       'Sign in to manage your kitchen orders, tiffin plans, and daily prep.';
+  static const String emailLabel = 'Email Address';
   static const String email = 'Email Address';
   static const String emailHint = 'partner@burrfykitchen.com';
   static const String password = 'Password';
@@ -89,6 +93,8 @@ class AppText {
   static const String rememberMe = 'Remember me';
   static const String forgetPassword = 'Forgot Password?';
   static const String signIn = 'Sign In';
+  static const String needPartnerAccount = 'Need a partner account? ';
+  static const String contactSupport = 'Contact Support';
   static const String useDemoCredentials = 'Fill Demo Credentials';
 
   // Forgot & Reset Password
