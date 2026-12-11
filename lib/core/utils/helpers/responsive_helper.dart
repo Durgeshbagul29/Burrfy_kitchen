@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../constants/app_constants.dart';
+import 'package:burrfy_kitchen/core/utils/constants/app_constants.dart';
 
 class ResponsiveHelper {
   ResponsiveHelper._();
