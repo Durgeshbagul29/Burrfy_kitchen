@@ -33,7 +33,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
   late TimeOfDay _open = _p.openTime;
   late TimeOfDay _close = _p.closeTime;
-  late Set<int> _days = _p.workingDays.toSet();
+  late final Set<int> _days = _p.workingDays.toSet();
   late double _prep = _p.avgPrepMinutes.toDouble();
   late int _logo = _p.logoVariant;
   late int _cover = _p.coverVariant;

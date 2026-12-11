@@ -9,10 +9,9 @@ class NavItem {
 }
 
 const navItems = <NavItem>[
+  NavItem('Dashboard', Icons.dashboard_outlined, Icons.dashboard_rounded),
   NavItem('Orders', Icons.receipt_long_outlined, Icons.receipt_long_rounded),
   NavItem('Tiffins', Icons.lunch_dining_outlined, Icons.lunch_dining_rounded),
-  NavItem('Notifications', Icons.notifications_outlined,
-      Icons.notifications_rounded),
   NavItem('Profile', Icons.storefront_outlined, Icons.storefront_rounded),
 ];
 

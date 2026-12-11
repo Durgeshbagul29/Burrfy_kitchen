@@ -15,66 +15,78 @@ class NotificationsScreen extends GetView<NotificationsController> {
 
   @override
   Widget build(BuildContext context) {
-    return ContentContainer(
-      maxWidth: 900,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          PageHeader(
-            title: 'Notifications',
-            subtitle: 'Orders, subscriptions and payments',
-            actions: [
-              Obx(() => AppButton(
-                    label: 'Mark all read',
-                    icon: Icons.done_all_rounded,
-                    type: AppButtonType.outlined,
-                    compact: true,
-                    onPressed:
-                        controller.unreadCount == 0 ? null : controller.markAllRead,
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Notifications'),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 12),
+            child: Obx(() => AppButton(
+                  label: 'Mark all read',
+                  icon: Icons.done_all_rounded,
+                  type: AppButtonType.outlined,
+                  compact: true,
+                  onPressed:
+                      controller.unreadCount == 0 ? null : controller.markAllRead,
+                )),
+          ),
+        ],
+      ),
+      body: SafeArea(
+        top: false,
+        child: ContentContainer(
+          maxWidth: 900,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const PageHeader(
+                title: 'Updates',
+                subtitle: 'Orders, subscriptions and payments',
+              ),
+              const SizedBox(height: 16),
+              Obx(() => AppFilterBar(
+                    labels: const ['All', 'Unread', 'Read'],
+                    selectedIndex: controller.filter.value,
+                    onSelected: (i) => controller.filter.value = i,
+                    counts: [
+                      controller.items.length,
+                      controller.unreadCount,
+                      controller.readCount,
+                    ],
                   )),
+              const SizedBox(height: 16),
+              Obx(() {
+                if (controller.isLoading.value) {
+                  return Column(
+                    children: List.generate(
+                        4,
+                        (_) => const Padding(
+                            padding: EdgeInsets.only(bottom: 12),
+                            child: AppShimmer(height: 96))),
+                  );
+                }
+                final list = controller.filtered;
+                if (list.isEmpty) {
+                  return const AppEmptyState(
+                    icon: Icons.notifications_off_outlined,
+                    title: 'No notifications',
+                    message: 'You are all caught up.',
+                  );
+                }
+                return Column(
+                  children: [
+                    for (final n in list)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child:
+                            NotificationTile(notification: n, controller: controller),
+                      ),
+                  ],
+                );
+              }),
             ],
           ),
-          const SizedBox(height: 16),
-          Obx(() => AppFilterBar(
-                labels: const ['All', 'Unread', 'Read'],
-                selectedIndex: controller.filter.value,
-                onSelected: (i) => controller.filter.value = i,
-                counts: [
-                  controller.items.length,
-                  controller.unreadCount,
-                  controller.readCount,
-                ],
-              )),
-          const SizedBox(height: 16),
-          Obx(() {
-            if (controller.isLoading.value) {
-              return Column(
-                children: List.generate(
-                    4,
-                    (_) => const Padding(
-                        padding: EdgeInsets.only(bottom: 12),
-                        child: AppShimmer(height: 96))),
-              );
-            }
-            final list = controller.filtered;
-            if (list.isEmpty) {
-              return const AppEmptyState(
-                icon: Icons.notifications_off_outlined,
-                title: 'No notifications',
-                message: 'You are all caught up.',
-              );
-            }
-            return Column(
-              children: [
-                for (final n in list)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 12),
-                    child: NotificationTile(notification: n, controller: controller),
-                  ),
-              ],
-            );
-          }),
-        ],
+        ),
       ),
     );
   }

@@ -4,6 +4,7 @@ import '../../features/authentication/screens/forgot_password/forgot_password_sc
 import '../../features/authentication/screens/forgot_password/reset_password_screen.dart';
 import '../../features/authentication/screens/login/login_screen.dart';
 import '../../features/authentication/screens/onboarding/onboarding_screen.dart';
+import '../../features/notifications/screens/notifications_screen.dart';
 import '../../features/orders/screens/order_details_screen.dart';
 import '../../features/profile/screens/edit_profile_screen.dart';
 import '../../features/tiffin/screens/daily_prep_screen.dart';
@@ -28,6 +29,8 @@ class AppPages {
         name: Routes.subscriptionDetails,
         page: () => const SubscriptionDetailsScreen()),
     GetPage(name: Routes.tiffinPrep, page: () => const DailyPrepScreen()),
+    GetPage(
+        name: Routes.notifications, page: () => const NotificationsScreen()),
     GetPage(name: Routes.editProfile, page: () => const EditProfileScreen()),
   ];
 }
