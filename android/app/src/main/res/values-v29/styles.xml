@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="BaseLaunchTheme.V29" parent="BaseLaunchTheme.V28">
+        <item name="android:enforceStatusBarContrast">false</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+    </style>
+
+    <style name="LaunchTheme" parent="BaseLaunchTheme.V29" />
+
+    <style name="BaseNormalTheme.V29" parent="BaseNormalTheme.V28">
+        <item name="android:enforceStatusBarContrast">false</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+    </style>
+
+    <style name="NormalTheme" parent="BaseNormalTheme.V29" />
+</resources>

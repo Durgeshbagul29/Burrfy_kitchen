@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="BaseLaunchTheme.V28" parent="BaseLaunchTheme.V27">
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+
+    <style name="LaunchTheme" parent="BaseLaunchTheme.V28" />
+
+    <style name="BaseNormalTheme.V28" parent="BaseNormalTheme.V27">
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+
+    <style name="NormalTheme" parent="BaseNormalTheme.V28" />
+</resources>

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:burrfy_kitchen/core/utils/constants/app_text.dart';
 import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
+import 'package:burrfy_kitchen/core/utils/constants/images.dart';
 import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 
 class LoginHeader extends StatelessWidget {
@@ -50,17 +51,17 @@ class LoginHeader extends StatelessWidget {
             Container(
               width: AppSizes.imgMd,
               height: AppSizes.imgMd,
+              padding: const EdgeInsets.all(6),
               decoration: BoxDecoration(
-                color: AppColors.primary.withValues(alpha: 0.12),
+                color: Colors.white,
                 borderRadius: BorderRadius.circular(AppSizes.borderRadiusXXl),
                 border: Border.all(
                   color: AppColors.primary.withValues(alpha: 0.22),
                 ),
               ),
-              child: const Icon(
-                Icons.storefront_rounded,
-                size: AppSizes.iconLg + 4,
-                color: AppColors.primary,
+              child: Image.asset(
+                AppImages.appIcon,
+                fit: BoxFit.contain,
               ),
             ),
           ],

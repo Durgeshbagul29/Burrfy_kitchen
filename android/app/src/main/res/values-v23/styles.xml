@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="BaseLaunchTheme.V23" parent="BaseLaunchTheme">
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <style name="LaunchTheme" parent="BaseLaunchTheme.V23" />
+
+    <style name="BaseNormalTheme.V23" parent="BaseNormalTheme">
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <style name="NormalTheme" parent="BaseNormalTheme.V23" />
+</resources>

@@ -2,9 +2,12 @@ class AppImages {
   AppImages._();
 
   // Brand & Logos
-  static const String appLogo = 'assets/images/burrfy_logo.png';
-  static const String appLogoLight = 'assets/images/burrfy_logo_light.png';
-  static const String appLogoDark = 'assets/images/burrfy_logo_dark.png';
+  static const String appLogo = 'assets/images/logo.png';
+  static const String appIcon = 'assets/images/icon_logo2.png';
+  static const String appIconAlt = 'assets/images/icon_logo.png';
+  static const String splashScreen = 'assets/images/SplashScreen.png';
+  static const String appLogoLight = 'assets/images/logo.png';
+  static const String appLogoDark = 'assets/images/logo.png';
 
   // Placeholders & Avatars
   static const String restaurantPlaceholder =

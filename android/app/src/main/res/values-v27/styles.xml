@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="BaseLaunchTheme.V27" parent="BaseLaunchTheme.V23">
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+
+    <style name="LaunchTheme" parent="BaseLaunchTheme.V27" />
+
+    <style name="BaseNormalTheme.V27" parent="BaseNormalTheme.V23">
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+
+    <style name="NormalTheme" parent="BaseNormalTheme.V27" />
+</resources>
