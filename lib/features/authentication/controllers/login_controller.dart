@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:burrfy_kitchen/core/routes/app_routes.dart';
+import 'package:burrfy_kitchen/core/services/auth_session_service.dart';
+import 'package:burrfy_kitchen/core/services/local_storage_service.dart';
 import 'package:burrfy_kitchen/core/utils/constants/app_constants.dart';
 import 'package:burrfy_kitchen/core/utils/popups/loaders.dart';
 
@@ -58,17 +60,38 @@ class LoginController extends GetxController {
     try {
       await Future<void>.delayed(AppConstants.mockDelay);
 
+      final trimmedEmail = email.text.trim();
       if (rememberMe.value) {
-        _savedEmail = email.text.trim();
+        _savedEmail = trimmedEmail;
         _savedPassword = password.text.trim();
       } else {
         _savedEmail = '';
         _savedPassword = '';
       }
 
+      if (Get.isRegistered<LocalStorageService>()) {
+        final localStorage = Get.find<LocalStorageService>();
+        await localStorage.init();
+        await localStorage.setOnboardingCompleted(true);
+      }
+
+      if (Get.isRegistered<AuthSessionService>()) {
+        final sessionService = Get.find<AuthSessionService>();
+        final sessionDuration = rememberMe.value
+            ? const Duration(days: 30)
+            : const Duration(days: 1);
+        final token =
+            'burrfy_session_${DateTime.now().toUtc().millisecondsSinceEpoch}';
+        await sessionService.saveSession(
+          token: token,
+          expiresAt: DateTime.now().toUtc().add(sessionDuration),
+          email: trimmedEmail,
+        );
+      }
+
       AppLoaders.successSnackBar(
         title: 'Welcome back!',
-        message: 'Signed in as ${email.text.trim()}',
+        message: 'Signed in as $trimmedEmail',
       );
       Get.offAllNamed(Routes.shell);
     } catch (e) {

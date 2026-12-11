@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:burrfy_kitchen/core/routes/app_routes.dart';
+import 'package:burrfy_kitchen/core/services/local_storage_service.dart';
 import 'package:burrfy_kitchen/core/utils/constants/app_constants.dart';
 
 class OnBoardingController extends GetxController {
@@ -25,9 +26,9 @@ class OnBoardingController extends GetxController {
     );
   }
 
-  void nextPage() {
+  Future<void> nextPage() async {
     if (currentIndex.value >= pageCount - 1) {
-      Get.offAllNamed(Routes.login);
+      await completeOnboarding();
     } else {
       currentIndex.value++;
       pageController.animateToPage(
@@ -38,13 +39,17 @@ class OnBoardingController extends GetxController {
     }
   }
 
-  void skipPage() {
-    currentIndex.value = pageCount - 1;
-    pageController.animateToPage(
-      currentIndex.value,
-      duration: AppConstants.shortDelay,
-      curve: Curves.easeOut,
-    );
+  Future<void> skipPage() async {
+    await completeOnboarding();
+  }
+
+  Future<void> completeOnboarding() async {
+    if (Get.isRegistered<LocalStorageService>()) {
+      final storage = Get.find<LocalStorageService>();
+      await storage.init();
+      await storage.setOnboardingCompleted(true);
+    }
+    Get.offAllNamed(Routes.shell);
   }
 
   @override
