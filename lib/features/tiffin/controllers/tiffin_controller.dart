@@ -15,7 +15,6 @@ class TiffinController extends GetxController {
   final selectedStatus = Rxn<SubscriptionStatus>();
   final searchQuery = ''.obs;
 
-  /// Keys of completed daily-prep rows: "<meal>_<subscriptionId>".
   final completedPrep = <String>{}.obs;
 
   @override
