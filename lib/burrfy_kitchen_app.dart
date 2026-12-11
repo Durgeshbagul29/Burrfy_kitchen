@@ -10,7 +10,12 @@ import 'core/theme/light_theme.dart';
 import 'core/widgets/app_system_ui_overlay.dart';
 
 class BurrfyKitchenApp extends StatelessWidget {
-  const BurrfyKitchenApp({super.key});
+  const BurrfyKitchenApp({
+    super.key,
+    this.initialRoute = Routes.onboarding,
+  });
+
+  final String initialRoute;
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +31,7 @@ class BurrfyKitchenApp extends StatelessWidget {
         );
       },
       initialBinding: AppBinding(),
-      initialRoute: Routes.onboarding,
+      initialRoute: initialRoute,
       getPages: AppPages.pages,
     );
   }
