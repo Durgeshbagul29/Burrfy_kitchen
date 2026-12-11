@@ -71,4 +71,5 @@ class AppSizes {
   static const double mobileBreakpoint = 650.0;
   static const double desktopBreakpoint = 1100.0;
   static const double maxContentWidth = 1200.0;
+  static const double authFormMaxWidth = 480.0;
 }

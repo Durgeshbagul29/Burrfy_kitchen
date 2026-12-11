@@ -64,4 +64,40 @@ class AppText {
       'You’re offline. Please check your Wi-Fi or mobile data and try again.';
   static const String somethingWentWrong =
       'Something went wrong. Please try again.';
+
+  // Onboarding
+  static const String onboardingTitle1 = 'Manage Kitchen Orders Live';
+  static const String onboardingSubTitle1 =
+      'Accept incoming orders, update preparation status, and keep deliveries on schedule.';
+  static const String onboardingTitle2 = 'Track Daily Tiffin Prep';
+  static const String onboardingSubTitle2 =
+      'Stay on top of active tiffin subscriptions, meal plans, and daily kitchen prep checklists.';
+  static const String onboardingTitle3 = 'Instant Kitchen Alerts';
+  static const String onboardingSubTitle3 =
+      'Get real-time notifications for new orders, subscription changes, and payout updates.';
+  static const String skip = 'Skip';
+  static const String getStarted = 'Get Started';
+
+  // Authentication
+  static const String loginTitle = 'Welcome Back, Partner';
+  static const String loginSubTitle =
+      'Sign in to manage your kitchen orders, tiffin plans, and daily prep.';
+  static const String email = 'Email Address';
+  static const String emailHint = 'partner@burrfykitchen.com';
+  static const String password = 'Password';
+  static const String passwordHint = 'Enter your password';
+  static const String rememberMe = 'Remember me';
+  static const String forgetPassword = 'Forgot Password?';
+  static const String signIn = 'Sign In';
+  static const String useDemoCredentials = 'Fill Demo Credentials';
+
+  // Forgot & Reset Password
+  static const String forgetPasswordTitle = 'Forgot Password?';
+  static const String forgetPasswordSubTitle =
+      'No worries! Enter your registered kitchen email and we’ll send you a reset link.';
+  static const String resetPasswordTitle = 'Password Reset Email Sent';
+  static const String resetPasswordSubTitle =
+      'Your account security is our priority. We’ve sent a secure link to reset your password.';
+  static const String done = 'Done';
+  static const String resendEmail = 'Resend Email';
 }
