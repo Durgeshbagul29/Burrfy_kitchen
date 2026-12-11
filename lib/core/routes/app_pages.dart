@@ -1,17 +1,27 @@
 import 'package:get/get.dart';
 
+import '../../features/authentication/screens/forgot_password/forgot_password_screen.dart';
+import '../../features/authentication/screens/forgot_password/reset_password_screen.dart';
+import '../../features/authentication/screens/login/login_screen.dart';
+import '../../features/authentication/screens/onboarding/onboarding_screen.dart';
 import '../../features/orders/screens/order_details_screen.dart';
 import '../../features/profile/screens/edit_profile_screen.dart';
 import '../../features/tiffin/screens/daily_prep_screen.dart';
 import '../../features/tiffin/screens/subscription_details_screen.dart';
-import '../layout/responsive_shell.dart';
+import '../../navigation_menu.dart';
 import 'app_routes.dart';
 
 class AppPages {
   AppPages._();
 
   static final pages = <GetPage>[
-    GetPage(name: Routes.shell, page: () => const ResponsiveShell()),
+    GetPage(name: Routes.onboarding, page: () => const OnBoardingScreen()),
+    GetPage(name: Routes.login, page: () => const LoginScreen()),
+    GetPage(
+        name: Routes.forgotPassword, page: () => const ForgotPasswordScreen()),
+    GetPage(
+        name: Routes.resetPassword, page: () => const ResetPasswordScreen()),
+    GetPage(name: Routes.shell, page: () => const NavigationMenu()),
     GetPage(
         name: Routes.orderDetails, page: () => const OrderDetailsScreen()),
     GetPage(

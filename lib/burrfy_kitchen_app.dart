@@ -7,6 +7,7 @@ import 'core/routes/app_pages.dart';
 import 'core/routes/app_routes.dart';
 import 'core/theme/dark_theme.dart';
 import 'core/theme/light_theme.dart';
+import 'core/widgets/app_system_ui_overlay.dart';
 
 class BurrfyKitchenApp extends StatelessWidget {
   const BurrfyKitchenApp({super.key});
@@ -19,8 +20,13 @@ class BurrfyKitchenApp extends StatelessWidget {
       theme: buildLightTheme(),
       darkTheme: buildDarkTheme(),
       themeMode: ThemeMode.light,
+      builder: (context, child) {
+        return AppSystemUiOverlay(
+          child: child ?? const SizedBox.shrink(),
+        );
+      },
       initialBinding: AppBinding(),
-      initialRoute: Routes.shell,
+      initialRoute: Routes.onboarding,
       getPages: AppPages.pages,
     );
   }

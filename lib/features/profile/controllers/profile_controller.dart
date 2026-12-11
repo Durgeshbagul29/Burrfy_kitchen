@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import 'package:burrfy_kitchen/core/routes/app_routes.dart';
 import '../../../core/widgets/app_confirmation_dialog.dart';
 import '../../../core/widgets/app_snackbar.dart';
 import '../../../data/mock/mock_restaurant_profile.dart';
@@ -91,7 +92,8 @@ class ProfileController extends GetxController {
       icon: Icons.logout_rounded,
     );
     if (ok) {
-      AppSnackbar.info('Logged out', 'Demo mode: no real session to end.');
+      Get.offAllNamed(Routes.login);
+      AppSnackbar.info('Logged out', 'You have been signed out.');
     }
   }
 }
