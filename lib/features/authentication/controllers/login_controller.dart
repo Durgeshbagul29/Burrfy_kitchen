@@ -43,6 +43,13 @@ class LoginController extends GetxController {
     autoValidateMode.value = AutovalidateMode.disabled;
   }
 
+  void onPartnerSupportTap() {
+    AppLoaders.infoSnackBar(
+      title: 'Partner Onboarding',
+      message: 'Contact partners@burrfykitchen.com to register your kitchen.',
+    );
+  }
+
   Future<void> login() async {
     autoValidateMode.value = AutovalidateMode.onUserInteraction;
     if (!(loginFormKey.currentState?.validate() ?? false)) return;
