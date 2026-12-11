@@ -1,0 +1,33 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+import '../constants/app_colors.dart';
+
+class AppSnackbar {
+  AppSnackbar._();
+
+  static void success(String title, String message) =>
+      _show(title, message, AppColors.success, Icons.check_circle_rounded);
+
+  static void error(String title, String message) =>
+      _show(title, message, AppColors.error, Icons.error_rounded);
+
+  static void info(String title, String message) =>
+      _show(title, message, AppColors.info, Icons.info_rounded);
+
+  static void _show(String title, String message, Color color, IconData icon) {
+    if (Get.isSnackbarOpen) Get.closeCurrentSnackbar();
+    Get.snackbar(
+      title,
+      message,
+      snackPosition: SnackPosition.BOTTOM,
+      backgroundColor: color,
+      colorText: Colors.white,
+      icon: Icon(icon, color: Colors.white),
+      margin: const EdgeInsets.all(16),
+      borderRadius: 12,
+      maxWidth: 420,
+      duration: const Duration(seconds: 3),
+    );
+  }
+}

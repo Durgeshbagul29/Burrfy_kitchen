@@ -1,0 +1,122 @@
+import 'package:flutter/material.dart';
+
+import '../constants/app_constants.dart';
+
+class ResponsiveHelper {
+  ResponsiveHelper._();
+
+  static bool isMobile(BuildContext c) =>
+      MediaQuery.sizeOf(c).width < AppConstants.mobileBreakpoint;
+  static bool isDesktop(BuildContext c) =>
+      MediaQuery.sizeOf(c).width >= AppConstants.desktopBreakpoint;
+  static bool isTablet(BuildContext c) => !isMobile(c) && !isDesktop(c);
+}
+
+extension SpacedList on List<Widget> {
+  List<Widget> spaced(double gap) {
+    final out = <Widget>[];
+    for (var i = 0; i < length; i++) {
+      if (i > 0) out.add(SizedBox(height: gap));
+      out.add(this[i]);
+    }
+    return out;
+  }
+}
+
+/// Scrollable, centered, max-width page body with responsive padding.
+class ContentContainer extends StatelessWidget {
+  const ContentContainer({
+    super.key,
+    required this.child,
+    this.maxWidth = AppConstants.maxContentWidth,
+  });
+
+  final Widget child;
+  final double maxWidth;
+
+  @override
+  Widget build(BuildContext context) {
+    final pad = ResponsiveHelper.isMobile(context) ? 16.0 : 24.0;
+    return SingleChildScrollView(
+      padding: EdgeInsets.all(pad),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: maxWidth),
+          child: child,
+        ),
+      ),
+    );
+  }
+}
+
+/// Lays children out in as many equal-width columns as fit `minItemWidth`.
+class ResponsiveWrap extends StatelessWidget {
+  const ResponsiveWrap({
+    super.key,
+    required this.children,
+    this.minItemWidth = 320,
+    this.spacing = 14,
+    this.maxColumns = 4,
+  });
+
+  final List<Widget> children;
+  final double minItemWidth;
+  final double spacing;
+  final int maxColumns;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(builder: (context, cons) {
+      final w = cons.maxWidth;
+      var cols = ((w + spacing) / (minItemWidth + spacing)).floor();
+      cols = cols.clamp(1, maxColumns);
+      final itemW = (w - spacing * (cols - 1)) / cols;
+      return Wrap(
+        spacing: spacing,
+        runSpacing: spacing,
+        children: [for (final c in children) SizedBox(width: itemW, child: c)],
+      );
+    });
+  }
+}
+
+/// Two columns on wide screens, a single stacked column otherwise.
+class TwoColumnLayout extends StatelessWidget {
+  const TwoColumnLayout({
+    super.key,
+    required this.left,
+    required this.right,
+    this.breakpoint = 860,
+    this.gap = 16,
+  });
+
+  final List<Widget> left;
+  final List<Widget> right;
+  final double breakpoint;
+  final double gap;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(builder: (context, cons) {
+      if (cons.maxWidth >= breakpoint) {
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+                child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: left.spaced(gap))),
+            SizedBox(width: gap),
+            Expanded(
+                child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: right.spaced(gap))),
+          ],
+        );
+      }
+      return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [...left, ...right].spaced(gap));
+    });
+  }
+}
