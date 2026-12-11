@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../constants/app_colors.dart';
-import '../utils/date_formatter.dart';
+import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
+import 'package:burrfy_kitchen/core/utils/formatters/date_formatter.dart';
 
 class TimelineItem {
   const TimelineItem(this.title, this.time);

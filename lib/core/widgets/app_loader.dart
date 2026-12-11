@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../constants/app_colors.dart';
+import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
 
 class AppLoader extends StatelessWidget {
   const AppLoader({super.key});

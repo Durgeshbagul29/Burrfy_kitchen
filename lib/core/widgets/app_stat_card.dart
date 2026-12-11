@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../constants/app_colors.dart';
+import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
 import 'app_card.dart';
 
 class AppStatCard extends StatelessWidget {

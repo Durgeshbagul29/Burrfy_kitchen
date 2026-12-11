@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../constants/app_colors.dart';
+import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
 
 class AppSnackbar {
   AppSnackbar._();

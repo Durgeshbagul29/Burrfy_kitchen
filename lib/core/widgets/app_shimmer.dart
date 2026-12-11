@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../utils/responsive_helper.dart';
+import 'package:burrfy_kitchen/core/utils/helpers/responsive_helper.dart';
 
 /// Lightweight pulsing placeholder used while mock data "loads".
 class AppShimmer extends StatefulWidget {

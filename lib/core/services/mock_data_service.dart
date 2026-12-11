@@ -1,4 +1,4 @@
-import '../constants/app_constants.dart';
+import 'package:burrfy_kitchen/core/utils/constants/app_constants.dart';
 
 /// Simulates network latency for mock repositories.
 class MockDataService {
