@@ -9,8 +9,12 @@
         </shape>
     </item>
     <item
-        android:width="160dp"
-        android:height="70dp"
-        android:drawable="@drawable/burrfy_splash_logo"
-        android:gravity="center" />
+        android:bottom="112dp"
+        android:left="64dp"
+        android:right="64dp"
+        android:top="112dp">
+        <bitmap
+            android:gravity="center"
+            android:src="@drawable/burrfy_splash_logo" />
+    </item>
 </layer-list>

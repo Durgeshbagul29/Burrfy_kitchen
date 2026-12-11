@@ -4,6 +4,6 @@
     <item>
         <bitmap
             android:gravity="center"
-            android:src="@drawable/burrfy_splash_logo" />
+            android:src="@drawable/splash_screen" />
     </item>
 </layer-list>

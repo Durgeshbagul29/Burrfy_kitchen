@@ -8,7 +8,8 @@
             <solid android:color="@android:color/transparent" />
         </shape>
     </item>
-    <item>
+    <item
+        android:gravity="center">
         <bitmap
             android:gravity="center"
             android:src="@drawable/burrfy_splash_logo" />
