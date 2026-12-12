@@ -90,7 +90,6 @@ class SubscriptionCard extends StatelessWidget {
             ],
           ),
           if (const [
-            SubscriptionStatus.newRequest,
             SubscriptionStatus.active,
             SubscriptionStatus.paused,
             SubscriptionStatus.expired,

@@ -21,8 +21,6 @@ class SubscriptionActionButtons extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = Get.find<TiffinController>();
     final actions = [
-      SubscriptionAction.reject,
-      SubscriptionAction.approve,
       SubscriptionAction.pause,
       SubscriptionAction.resume,
       SubscriptionAction.renew,
@@ -31,8 +29,8 @@ class SubscriptionActionButtons extends StatelessWidget {
     if (actions.isEmpty) return const SizedBox.shrink();
 
     AppButtonType typeOf(SubscriptionAction a) => switch (a) {
-          SubscriptionAction.approve || SubscriptionAction.resume => AppButtonType.success,
-          SubscriptionAction.reject || SubscriptionAction.cancel => AppButtonType.dangerOutlined,
+          SubscriptionAction.resume => AppButtonType.success,
+          SubscriptionAction.cancel => AppButtonType.dangerOutlined,
           SubscriptionAction.pause => AppButtonType.outlined,
           SubscriptionAction.renew => AppButtonType.primary,
         };

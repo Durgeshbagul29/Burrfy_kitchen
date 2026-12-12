@@ -72,14 +72,6 @@ class TiffinController extends GetxController {
     final now = DateTime.now();
     SubscriptionModel updated;
     switch (action) {
-      case SubscriptionAction.approve:
-        updated = s.copyWith(
-            status: SubscriptionStatus.active,
-            history: [...s.history, SubscriptionHistoryEntry('Subscription approved', now)]);
-      case SubscriptionAction.reject:
-        updated = s.copyWith(
-            status: SubscriptionStatus.cancelled,
-            history: [...s.history, SubscriptionHistoryEntry('Request rejected by kitchen', now)]);
       case SubscriptionAction.pause:
         updated = s.copyWith(
             status: SubscriptionStatus.paused,

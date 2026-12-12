@@ -54,12 +54,10 @@ extension FulfilmentTypeX on FulfilmentType {
       : Icons.storefront_rounded;
 }
 
-enum SubscriptionAction { approve, reject, pause, resume, renew, cancel }
+enum SubscriptionAction { pause, resume, renew, cancel }
 
 extension SubscriptionActionX on SubscriptionAction {
   String get label => switch (this) {
-        SubscriptionAction.approve => 'Approve',
-        SubscriptionAction.reject => 'Reject',
         SubscriptionAction.pause => 'Pause',
         SubscriptionAction.resume => 'Resume',
         SubscriptionAction.renew => 'Renew',
@@ -67,21 +65,15 @@ extension SubscriptionActionX on SubscriptionAction {
       };
 
   IconData get icon => switch (this) {
-        SubscriptionAction.approve => Icons.check_rounded,
-        SubscriptionAction.reject => Icons.close_rounded,
         SubscriptionAction.pause => Icons.pause_rounded,
         SubscriptionAction.resume => Icons.play_arrow_rounded,
         SubscriptionAction.renew => Icons.autorenew_rounded,
         SubscriptionAction.cancel => Icons.block_rounded,
       };
 
-  bool get destructive =>
-      this == SubscriptionAction.reject || this == SubscriptionAction.cancel;
+  bool get destructive => this == SubscriptionAction.cancel;
 
   bool isAllowedFor(SubscriptionModel s) => switch (this) {
-        SubscriptionAction.approve ||
-        SubscriptionAction.reject =>
-          s.status == SubscriptionStatus.newRequest,
         SubscriptionAction.pause => s.status == SubscriptionStatus.active,
         SubscriptionAction.resume => s.status == SubscriptionStatus.paused,
         SubscriptionAction.renew => s.status == SubscriptionStatus.active ||
@@ -91,10 +83,6 @@ extension SubscriptionActionX on SubscriptionAction {
       };
 
   String confirmMessage(SubscriptionModel s) => switch (this) {
-        SubscriptionAction.approve =>
-          'Approve ${s.customerName}\'s ${s.planName} subscription?',
-        SubscriptionAction.reject =>
-          'Reject the request from ${s.customerName}? This cannot be undone.',
         SubscriptionAction.pause =>
           'Pause meals for ${s.customerName}? Daily preparation will exclude this subscription.',
         SubscriptionAction.resume =>
@@ -106,8 +94,6 @@ extension SubscriptionActionX on SubscriptionAction {
       };
 
   String get successMessage => switch (this) {
-        SubscriptionAction.approve => 'Subscription approved and activated.',
-        SubscriptionAction.reject => 'Subscription request rejected.',
         SubscriptionAction.pause => 'Subscription paused.',
         SubscriptionAction.resume => 'Subscription resumed.',
         SubscriptionAction.renew => 'Subscription renewed.',
