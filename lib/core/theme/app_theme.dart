@@ -47,6 +47,10 @@ class AppTheme {
         titleTextStyle: GoogleFonts.outfit(
             fontSize: 18, fontWeight: FontWeight.w600, color: text),
       ),
+      actionIconTheme: ActionIconThemeData(
+        backButtonIconBuilder: (BuildContext context) =>
+            const Icon(Icons.arrow_back_ios_new_rounded),
+      ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: card,
