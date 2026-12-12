@@ -14,7 +14,7 @@ class NavigationMenu extends StatelessWidget {
   static const List<Widget> _screens = <Widget>[
     SafeArea(bottom: false, child: DashboardScreen()),
     OrdersScreen(),
-    SafeArea(bottom: false, child: TiffinScreen()),
+    TiffinScreen(),
     SafeArea(bottom: false, child: ProfileScreen()),
   ];
 

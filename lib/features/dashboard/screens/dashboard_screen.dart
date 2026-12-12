@@ -10,6 +10,7 @@ import '../widgets/dashboard_metrics_grid.dart';
 import '../widgets/kitchen_pulse_banner.dart';
 import '../widgets/live_orders_section.dart';
 import '../widgets/tiffin_prep_overview.dart';
+import '../widgets/tiffin_stats_section.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});
@@ -51,6 +52,8 @@ class DashboardScreen extends StatelessWidget {
                   const KitchenPulseBanner(),
                   const SizedBox(height: 20),
                   const DashboardMetricsGrid(),
+                  const SizedBox(height: 20),
+                  const TiffinStatsSection(),
                   const SizedBox(height: 20),
                   if (ResponsiveHelper.isDesktop(context))
                     const Row(
