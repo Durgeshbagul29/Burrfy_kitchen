@@ -51,7 +51,7 @@ class LoginHeader extends StatelessWidget {
             Container(
               width: AppSizes.imgMd,
               height: AppSizes.imgMd,
-              padding: const EdgeInsets.all(6),
+              padding: const EdgeInsets.all(AppSizes.cardRadiusXs),
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(AppSizes.borderRadiusXXl),

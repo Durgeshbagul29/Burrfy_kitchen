@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
+import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import 'package:burrfy_kitchen/core/utils/formatters/date_formatter.dart';
 import 'package:burrfy_kitchen/core/utils/helpers/responsive_helper.dart';
 import '../../../core/widgets/app_button.dart';
@@ -105,7 +106,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       body: SafeArea(
         top: false,
         child: ContentContainer(
-        maxWidth: 800,
+        maxWidth: AppSizes.imgXXl * 4,
         child: Form(
           key: _formKey,
           child: Column(
@@ -116,12 +117,12 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 icon: Icons.image_outlined,
                 child: Row(
                   children: [
-                    LogoAvatar(variant: _logo, size: 64),
-                    const SizedBox(width: 12),
+                    LogoAvatar(variant: _logo, size: AppSizes.xl * 2),
+                    const SizedBox(width: AppSizes.sm + AppSizes.xs),
                     Expanded(
                       child: Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
+                        spacing: AppSizes.sm,
+                        runSpacing: AppSizes.sm,
                         children: [
                           AppButton(
                               label: 'Change logo',
@@ -139,7 +140,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   ],
                 ),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: AppSizes.md),
               AppSection(
                 title: 'Restaurant Details',
                 icon: Icons.storefront_rounded,
@@ -149,12 +150,12 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                         label: 'Restaurant name',
                         controller: _name,
                         validator: (v) => _required(v, 'Restaurant name')),
-                    const SizedBox(height: 14),
+                    const SizedBox(height: AppSizes.borderRadiusXl),
                     AppTextField(
                         label: 'Owner name',
                         controller: _owner,
                         validator: (v) => _required(v, 'Owner name')),
-                    const SizedBox(height: 14),
+                    const SizedBox(height: AppSizes.borderRadiusXl),
                     AppTextField(
                       label: 'Contact number',
                       controller: _phone,
@@ -165,7 +166,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                         return ok ? null : 'Enter a valid Indian mobile number';
                       },
                     ),
-                    const SizedBox(height: 14),
+                    const SizedBox(height: AppSizes.borderRadiusXl),
                     AppTextField(
                       label: 'Email address',
                       controller: _email,
@@ -175,7 +176,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                           ? null
                           : 'Enter a valid email address',
                     ),
-                    const SizedBox(height: 14),
+                    const SizedBox(height: AppSizes.borderRadiusXl),
                     AppTextField(
                       label: 'Restaurant address',
                       controller: _address,
@@ -187,7 +188,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   ],
                 ),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: AppSizes.md),
               AppSection(
                 title: 'Hours & Availability',
                 icon: Icons.schedule_rounded,
@@ -197,18 +198,18 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     Row(
                       children: [
                         Expanded(child: _timeField('Opening time', _open, () => _pickTime(true))),
-                        const SizedBox(width: 12),
+                        const SizedBox(width: AppSizes.sm + AppSizes.xs),
                         Expanded(child: _timeField('Closing time', _close, () => _pickTime(false))),
                       ],
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: AppSizes.md),
                     Text('Working days',
                         style: theme.textTheme.labelLarge
                             ?.copyWith(fontWeight: FontWeight.w600)),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: AppSizes.sm),
                     Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
+                      spacing: AppSizes.sm,
+                      runSpacing: AppSizes.sm,
                       children: [
                         for (var d = 1; d <= 7; d++)
                           FilterChip(
@@ -221,7 +222,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                           ),
                       ],
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: AppSizes.md),
                     Text('Average preparation time: ${_prep.round()} min',
                         style: theme.textTheme.labelLarge
                             ?.copyWith(fontWeight: FontWeight.w600)),
@@ -237,7 +238,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   ],
                 ),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: AppSizes.md + AppSizes.xs),
               Obx(() => AppButton(
                     label: 'Save Changes',
                     icon: Icons.check_rounded,

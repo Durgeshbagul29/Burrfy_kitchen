@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
+import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 
 class AppFilterBar extends StatelessWidget {
   const AppFilterBar({
@@ -25,7 +26,7 @@ class AppFilterBar extends StatelessWidget {
         children: [
           for (var i = 0; i < labels.length; i++)
             Padding(
-              padding: const EdgeInsets.only(right: 8),
+              padding: const EdgeInsets.only(right: AppSizes.sm),
               child: _pill(theme, i),
             ),
         ],
@@ -37,13 +38,14 @@ class AppFilterBar extends StatelessWidget {
     final selected = i == selectedIndex;
     final fg = selected ? Colors.white : theme.textTheme.bodyMedium?.color;
     return InkWell(
-      borderRadius: BorderRadius.circular(24),
+      borderRadius: BorderRadius.circular(AppSizes.lg),
       onTap: () => onSelected(i),
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+        padding: const EdgeInsets.symmetric(
+            horizontal: AppSizes.borderRadiusXl, vertical: AppSizes.sm),
         decoration: BoxDecoration(
           color: selected ? AppColors.primary : theme.cardColor,
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(AppSizes.lg),
           border: Border.all(
               color: selected ? AppColors.primary : theme.dividerColor),
         ),
@@ -54,15 +56,15 @@ class AppFilterBar extends StatelessWidget {
                 style: theme.textTheme.labelLarge
                     ?.copyWith(color: fg, fontWeight: FontWeight.w600)),
             if (counts != null) ...[
-              const SizedBox(width: 6),
+              const SizedBox(width: AppSizes.cardRadiusXs),
               Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+                padding: const EdgeInsets.symmetric(
+                    horizontal: AppSizes.cardRadiusXs, vertical: AppSizes.xs / 4),
                 decoration: BoxDecoration(
                   color: selected
                       ? Colors.white.withValues(alpha: 0.25)
                       : AppColors.primary.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(AppSizes.cardRadiusSm),
                 ),
                 child: Text('${counts![i]}',
                     style: theme.textTheme.labelSmall?.copyWith(

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_confirmation_dialog.dart';
 import '../controllers/orders_controller.dart';
@@ -30,7 +31,7 @@ class OrderActionButtons extends StatelessWidget {
                 onPressed: () => OrderDialogs.reject(order),
               ),
             ),
-            const SizedBox(width: 10),
+            const SizedBox(width: AppSizes.cardRadiusSm),
             Expanded(
               child: AppButton(
                 label: 'Accept',

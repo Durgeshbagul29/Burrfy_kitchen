@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 
 import 'package:burrfy_kitchen/core/routes/app_routes.dart';
 import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
+import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import 'package:burrfy_kitchen/features/notifications/controllers/notifications_controller.dart';
 import 'package:burrfy_kitchen/features/profile/controllers/profile_controller.dart';
 
@@ -38,7 +39,7 @@ class DashboardHeader extends StatelessWidget {
                     fontWeight: FontWeight.w500,
                   ),
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: AppSizes.xs / 2),
                 Text(
                   profile.name,
                   maxLines: 1,
@@ -51,32 +52,34 @@ class DashboardHeader extends StatelessWidget {
             );
           }),
         ),
-        const SizedBox(width: 8),
+        const SizedBox(width: AppSizes.sm),
         Obx(() {
           final isOpen = profileCtrl.profile.value.isOpen;
           final color = isOpen ? AppColors.success : AppColors.error;
           return InkWell(
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: BorderRadius.circular(AppSizes.lg),
             onTap: () => profileCtrl.setOpen(!isOpen),
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+              padding: const EdgeInsets.symmetric(
+                  horizontal: AppSizes.sm + AppSizes.xs,
+                  vertical: AppSizes.cardRadiusXs),
               decoration: BoxDecoration(
                 color: color.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(24),
+                borderRadius: BorderRadius.circular(AppSizes.lg),
                 border: Border.all(color: color.withValues(alpha: 0.35)),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Container(
-                    width: 8,
-                    height: 8,
+                    width: AppSizes.sm,
+                    height: AppSizes.sm,
                     decoration: BoxDecoration(
                       color: color,
                       shape: BoxShape.circle,
                     ),
                   ),
-                  const SizedBox(width: 6),
+                  const SizedBox(width: AppSizes.cardRadiusXs),
                   Text(
                     isOpen ? 'Open' : 'Closed',
                     style: theme.textTheme.labelMedium?.copyWith(
@@ -89,7 +92,7 @@ class DashboardHeader extends StatelessWidget {
             ),
           );
         }),
-        const SizedBox(width: 8),
+        const SizedBox(width: AppSizes.sm),
         Obx(() {
           final unread = notifCtrl.unreadCount;
           return IconButton.filledTonal(

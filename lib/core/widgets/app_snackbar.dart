@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
+import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 
 class AppSnackbar {
   AppSnackbar._();
@@ -40,9 +41,9 @@ class AppSnackbar {
       backgroundColor: color,
       colorText: Colors.white,
       icon: Icon(icon, color: Colors.white),
-      margin: const EdgeInsets.all(16),
-      borderRadius: 12,
-      maxWidth: 420,
+      margin: const EdgeInsets.all(AppSizes.md),
+      borderRadius: AppSizes.borderRadiusLg,
+      maxWidth: AppSizes.imgXXl * 2 + AppSizes.lg,
       duration: duration,
     );
   }

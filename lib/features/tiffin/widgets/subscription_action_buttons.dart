@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import '../../../core/widgets/app_button.dart';
 import '../controllers/tiffin_controller.dart';
 import '../models/subscription_model.dart';
@@ -36,8 +37,8 @@ class SubscriptionActionButtons extends StatelessWidget {
         };
 
     return Wrap(
-      spacing: 10,
-      runSpacing: 10,
+      spacing: AppSizes.cardRadiusSm,
+      runSpacing: AppSizes.cardRadiusSm,
       children: [
         for (final a in actions)
           AppButton(

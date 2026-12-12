@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 
 import 'package:burrfy_kitchen/core/layout/navigation_controller.dart';
 import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
+import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import 'package:burrfy_kitchen/core/utils/helpers/responsive_helper.dart';
 import 'package:burrfy_kitchen/core/widgets/app_card.dart';
 import 'package:burrfy_kitchen/features/orders/controllers/orders_controller.dart';
@@ -26,7 +27,7 @@ class DashboardMetricsGrid extends StatelessWidget {
       final tiffinRequests = tiffinCtrl.countOf(SubscriptionStatus.newRequest);
 
       return ResponsiveWrap(
-        minItemWidth: 160,
+        minItemWidth: AppSizes.imgXl,
         maxColumns: 4,
         children: [
           _MetricTile(
@@ -95,19 +96,19 @@ class _MetricTile extends StatelessWidget {
     final theme = Theme.of(context);
     return AppCard(
       onTap: onTap,
-      padding: const EdgeInsets.all(14),
+      padding: const EdgeInsets.all(AppSizes.borderRadiusXl),
       child: Row(
         children: [
           Container(
-            width: 42,
-            height: 42,
+            width: AppSizes.buttonHeight - AppSizes.xs,
+            height: AppSizes.buttonHeight - AppSizes.xs,
             decoration: BoxDecoration(
               color: color.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(AppSizes.cardRadiusMd),
             ),
-            child: Icon(icon, color: color, size: 22),
+            child: Icon(icon, color: color, size: AppSizes.fontSizeXl),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: AppSizes.sm + AppSizes.xs),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -132,7 +133,7 @@ class _MetricTile extends StatelessWidget {
           ),
           Icon(
             Icons.chevron_right_rounded,
-            size: 18,
+            size: AppSizes.fontSizeLg,
             color: AppColors.textSecondary.withValues(alpha: 0.7),
           ),
         ],

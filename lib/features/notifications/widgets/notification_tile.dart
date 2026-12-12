@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
+import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import 'package:burrfy_kitchen/core/utils/formatters/date_formatter.dart';
 import '../../../core/widgets/app_card.dart';
 import '../controllers/notifications_controller.dart';
@@ -27,15 +28,15 @@ class NotificationTile extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            width: 44,
-            height: 44,
+            width: AppSizes.imgSm - AppSizes.xs,
+            height: AppSizes.imgSm - AppSizes.xs,
             decoration: BoxDecoration(
               color: n.type.color.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(AppSizes.cardRadiusMd),
             ),
             child: Icon(n.type.icon, color: n.type.color),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: AppSizes.sm + AppSizes.xs),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -50,18 +51,18 @@ class NotificationTile extends StatelessWidget {
                     ),
                     if (!n.isRead)
                       Container(
-                        width: 9,
-                        height: 9,
+                        width: AppSizes.sm,
+                        height: AppSizes.sm,
                         decoration: const BoxDecoration(
                             color: AppColors.primary, shape: BoxShape.circle),
                       ),
                   ],
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: AppSizes.xs / 2),
                 Text(n.description,
                     style: theme.textTheme.bodyMedium
                         ?.copyWith(color: AppColors.textSecondary)),
-                const SizedBox(height: 6),
+                const SizedBox(height: AppSizes.cardRadiusXs),
                 Text(
                     '${DateFormatter.relative(n.createdAt)} · ${DateFormatter.dateTime(n.createdAt)}',
                     style: theme.textTheme.bodySmall

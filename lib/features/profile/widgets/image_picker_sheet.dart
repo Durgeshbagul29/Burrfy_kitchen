@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
+
 /// Mock image-picker UI. Returns true when the user picks any source.
 class ImagePickerSheet {
   ImagePickerSheet._();
@@ -8,16 +10,19 @@ class ImagePickerSheet {
     final result = await showModalBottomSheet<bool>(
       context: context,
       showDragHandle: true,
-      constraints: const BoxConstraints(maxWidth: 520),
+      constraints:
+          const BoxConstraints(maxWidth: AppSizes.authFormMaxWidth + AppSizes.xl),
       builder: (ctx) => SafeArea(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          padding: const EdgeInsets.fromLTRB(
+              AppSizes.md, 0, AppSizes.md, AppSizes.md),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Padding(
-                padding: const EdgeInsets.only(left: 8, bottom: 8),
+                padding: const EdgeInsets.only(
+                    left: AppSizes.sm, bottom: AppSizes.sm),
                 child: Text(title,
                     style: Theme.of(ctx)
                         .textTheme

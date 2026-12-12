@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
+import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import '../../../core/routes/app_routes.dart';
 import 'package:burrfy_kitchen/core/utils/formatters/date_formatter.dart';
 import 'package:burrfy_kitchen/core/utils/helpers/responsive_helper.dart';
@@ -24,12 +25,12 @@ class ProfileScreen extends GetView<ProfileController> {
       if (controller.isLoading.value) return const AppLoader();
       final p = controller.profile.value;
       return ContentContainer(
-        maxWidth: 1000,
+        maxWidth: AppSizes.imgXXl * 5,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             _HeaderCard(profile: p, controller: controller),
-            const SizedBox(height: 16),
+            const SizedBox(height: AppSizes.md),
             TwoColumnLayout(
               left: [
                 AppSection(
@@ -56,10 +57,10 @@ class ProfileScreen extends GetView<ProfileController> {
                       InfoRow(
                           label: 'Avg. preparation',
                           value: '${p.avgPrepMinutes} minutes'),
-                      const SizedBox(height: 8),
+                      const SizedBox(height: AppSizes.sm),
                       Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
+                        spacing: AppSizes.sm,
+                        runSpacing: AppSizes.sm,
                         children: [
                           for (var d = 1; d <= 7; d++)
                             AppStatusBadge(
@@ -93,12 +94,12 @@ class _HeaderCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return ClipRRect(
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(AppSizes.cardRadiusLg),
       child: Container(
         decoration: BoxDecoration(
           color: theme.cardColor,
           border: Border.all(color: theme.dividerColor),
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(AppSizes.cardRadiusLg),
         ),
         child: Column(
           children: [
@@ -107,21 +108,22 @@ class _HeaderCard extends StatelessWidget {
               children: [
                 CoverBanner(variant: profile.coverVariant),
                 Positioned(
-                  right: 12,
-                  top: 12,
+                  right: AppSizes.sm + AppSizes.xs,
+                  top: AppSizes.sm + AppSizes.xs,
                   child: FilledButton.tonalIcon(
                     onPressed: () async {
                       if (await ImagePickerSheet.show(context, 'Change cover image')) {
                         controller.cycleCover(coverGradients.length);
                       }
                     },
-                    icon: const Icon(Icons.photo_camera_outlined, size: 18),
+                    icon: const Icon(Icons.photo_camera_outlined,
+                        size: AppSizes.fontSizeLg),
                     label: const Text('Cover'),
                   ),
                 ),
                 Positioned(
-                  left: 20,
-                  bottom: -42,
+                  left: AppSizes.md + AppSizes.xs,
+                  bottom: -(AppSizes.imgMd + AppSizes.sm) / 2,
                   child: Stack(
                     children: [
                       LogoAvatar(variant: profile.logoVariant),
@@ -134,11 +136,11 @@ class _HeaderCard extends StatelessWidget {
                               controller.cycleLogo(logoColors.length);
                             }
                           },
-                          child: CircleAvatar(
-                            radius: 14,
+                          child: const CircleAvatar(
+                            radius: AppSizes.borderRadiusXl,
                             backgroundColor: AppColors.primary,
-                            child: const Icon(Icons.edit_rounded,
-                                size: 14, color: Colors.white),
+                            child: Icon(Icons.edit_rounded,
+                                size: AppSizes.fontSizeSm, color: Colors.white),
                           ),
                         ),
                       ),
@@ -148,7 +150,11 @@ class _HeaderCard extends StatelessWidget {
               ],
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 52, 20, 20),
+              padding: const EdgeInsets.fromLTRB(
+                  AppSizes.md + AppSizes.xs,
+                  AppSizes.imgSm + AppSizes.xs,
+                  AppSizes.md + AppSizes.xs,
+                  AppSizes.md + AppSizes.xs),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -158,18 +164,19 @@ class _HeaderCard extends StatelessWidget {
                   Text('ID: ${profile.id} · Owner: ${profile.ownerName}',
                       style: theme.textTheme.bodyMedium
                           ?.copyWith(color: AppColors.textSecondary)),
-                  const SizedBox(height: 14),
+                  const SizedBox(height: AppSizes.borderRadiusXl),
                   Wrap(
-                    spacing: 12,
-                    runSpacing: 12,
+                    spacing: AppSizes.sm + AppSizes.xs,
+                    runSpacing: AppSizes.sm + AppSizes.xs,
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       Container(
-                        padding: const EdgeInsets.only(left: 14),
+                        padding:
+                            const EdgeInsets.only(left: AppSizes.borderRadiusXl),
                         decoration: BoxDecoration(
                           color: (profile.isOpen ? AppColors.success : AppColors.error)
                               .withValues(alpha: 0.10),
-                          borderRadius: BorderRadius.circular(24),
+                          borderRadius: BorderRadius.circular(AppSizes.lg),
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,

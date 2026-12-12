@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
+import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_text_field.dart';
 import '../controllers/orders_controller.dart';
@@ -49,9 +50,10 @@ class _AcceptDialogState extends State<_AcceptDialog> {
     final theme = Theme.of(context);
     return Dialog(
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 420),
+        constraints:
+            const BoxConstraints(maxWidth: AppSizes.imgXXl * 2 + AppSizes.lg),
         child: Padding(
-          padding: const EdgeInsets.all(24),
+          padding: const EdgeInsets.all(AppSizes.lg),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -59,14 +61,14 @@ class _AcceptDialogState extends State<_AcceptDialog> {
               Text('Accept order #${widget.order.id}',
                   style: theme.textTheme.titleLarge
                       ?.copyWith(fontWeight: FontWeight.w700)),
-              const SizedBox(height: 6),
+              const SizedBox(height: AppSizes.cardRadiusXs),
               Text('How long will it take to prepare?',
                   style: theme.textTheme.bodyMedium
                       ?.copyWith(color: AppColors.textSecondary)),
-              const SizedBox(height: 18),
+              const SizedBox(height: AppSizes.fontSizeLg),
               Wrap(
-                spacing: 10,
-                runSpacing: 10,
+                spacing: AppSizes.cardRadiusSm,
+                runSpacing: AppSizes.cardRadiusSm,
                 children: [
                   for (final m in OrderDialogs.prepTimes)
                     ChoiceChip(
@@ -81,7 +83,7 @@ class _AcceptDialogState extends State<_AcceptDialog> {
                     ),
                 ],
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: AppSizes.lg),
               Row(
                 children: [
                   Expanded(
@@ -92,7 +94,7 @@ class _AcceptDialogState extends State<_AcceptDialog> {
                       onPressed: () => Navigator.of(context).pop(),
                     ),
                   ),
-                  const SizedBox(width: 12),
+                  const SizedBox(width: AppSizes.sm + AppSizes.xs),
                   Expanded(
                     child: AppButton(
                       label: 'Accept Order',
@@ -142,9 +144,10 @@ class _RejectDialogState extends State<_RejectDialog> {
     final theme = Theme.of(context);
     return Dialog(
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 420),
+        constraints:
+            const BoxConstraints(maxWidth: AppSizes.imgXXl * 2 + AppSizes.lg),
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
+          padding: const EdgeInsets.all(AppSizes.lg),
           child: Form(
             key: _formKey,
             child: Column(
@@ -154,17 +157,18 @@ class _RejectDialogState extends State<_RejectDialog> {
                 Text('Reject order #${widget.order.id}?',
                     style: theme.textTheme.titleLarge
                         ?.copyWith(fontWeight: FontWeight.w700)),
-                const SizedBox(height: 6),
+                const SizedBox(height: AppSizes.cardRadiusXs),
                 Text('Select a reason. The customer will be informed.',
                     style: theme.textTheme.bodyMedium
                         ?.copyWith(color: AppColors.textSecondary)),
-                const SizedBox(height: 12),
+                const SizedBox(height: AppSizes.sm + AppSizes.xs),
                 for (final r in OrderDialogs.rejectReasons)
                   InkWell(
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: BorderRadius.circular(AppSizes.cardRadiusSm),
                     onTap: () => setState(() => _reason = r),
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 10),
+                      padding: const EdgeInsets.symmetric(
+                          vertical: AppSizes.cardRadiusSm),
                       child: Row(
                         children: [
                           Icon(
@@ -175,14 +179,14 @@ class _RejectDialogState extends State<_RejectDialog> {
                                 ? AppColors.error
                                 : AppColors.textSecondary,
                           ),
-                          const SizedBox(width: 12),
+                          const SizedBox(width: AppSizes.sm + AppSizes.xs),
                           Text(r, style: theme.textTheme.bodyLarge),
                         ],
                       ),
                     ),
                   ),
                 if (_reason == 'Other') ...[
-                  const SizedBox(height: 8),
+                  const SizedBox(height: AppSizes.sm),
                   AppTextField(
                     controller: _noteCtrl,
                     hint: 'Tell us the reason',
@@ -192,7 +196,7 @@ class _RejectDialogState extends State<_RejectDialog> {
                         : null,
                   ),
                 ],
-                const SizedBox(height: 20),
+                const SizedBox(height: AppSizes.md + AppSizes.xs),
                 Row(
                   children: [
                     Expanded(
@@ -203,7 +207,7 @@ class _RejectDialogState extends State<_RejectDialog> {
                         onPressed: () => Navigator.of(context).pop(),
                       ),
                     ),
-                    const SizedBox(width: 12),
+                    const SizedBox(width: AppSizes.sm + AppSizes.xs),
                     Expanded(
                       child: AppButton(
                         label: 'Reject Order',

@@ -1,10 +1,15 @@
 import 'package:flutter/material.dart';
 
+import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import 'package:burrfy_kitchen/core/utils/helpers/responsive_helper.dart';
 
 /// Lightweight pulsing placeholder used while mock data "loads".
 class AppShimmer extends StatefulWidget {
-  const AppShimmer({super.key, this.height = 120, this.width, this.radius = 14});
+  const AppShimmer(
+      {super.key,
+      this.height = AppSizes.imgLg,
+      this.width,
+      this.radius = AppSizes.borderRadiusXl});
 
   final double height;
   final double? width;
@@ -50,8 +55,9 @@ class AppShimmerList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ResponsiveWrap(
-        minItemWidth: 360,
+        minItemWidth: AppSizes.imgLg * 3,
         maxColumns: 3,
-        children: List.generate(count, (_) => const AppShimmer(height: 190)),
+        children: List.generate(
+            count, (_) => const AppShimmer(height: AppSizes.imgXXl - AppSizes.sm)),
       );
 }

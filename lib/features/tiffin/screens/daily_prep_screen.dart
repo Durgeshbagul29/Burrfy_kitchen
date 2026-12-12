@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
+import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import 'package:burrfy_kitchen/core/utils/formatters/date_formatter.dart';
 import 'package:burrfy_kitchen/core/utils/helpers/responsive_helper.dart';
 import '../../../core/widgets/app_card.dart';
@@ -35,22 +36,22 @@ class DailyPrepScreen extends GetView<TiffinController> {
               message: 'Active subscriptions will appear here.');
         }
         return ContentContainer(
-          maxWidth: 1000,
+          maxWidth: AppSizes.imgXXl * 5,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(DateFormatter.weekdayDate(DateTime.now()),
                   style: theme.textTheme.titleMedium
                       ?.copyWith(fontWeight: FontWeight.w700)),
-              const SizedBox(height: 4),
+              const SizedBox(height: AppSizes.xs),
               Text('Tick each tiffin once it has been prepared.',
                   style: theme.textTheme.bodyMedium
                       ?.copyWith(color: AppColors.textSecondary)),
-              const SizedBox(height: 16),
+              const SizedBox(height: AppSizes.md),
               for (final m in MealType.values)
                 if (byMeal[m]!.isNotEmpty)
                   Padding(
-                    padding: const EdgeInsets.only(bottom: 16),
+                    padding: const EdgeInsets.only(bottom: AppSizes.md),
                     child: _MealSection(
                         meal: m, list: byMeal[m]!, controller: controller, qty: _qty),
                   ),
@@ -100,20 +101,21 @@ class _MealSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Wrap(
-            spacing: 8,
-            runSpacing: 8,
+            spacing: AppSizes.sm,
+            runSpacing: AppSizes.sm,
             children: [
               AppStatusBadge(label: 'Total tiffins: $total', color: AppColors.primary),
               for (final s in stats) AppStatusBadge(label: '${s.$1}: ${s.$2}', color: s.$3),
             ],
           ),
-          const Divider(height: 24),
+          const Divider(height: AppSizes.lg),
           for (final s in list)
             InkWell(
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(AppSizes.cardRadiusSm),
               onTap: () => controller.togglePrep(meal, s.id),
               child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 6),
+                padding: const EdgeInsets.symmetric(
+                    vertical: AppSizes.cardRadiusXs),
                 child: Row(
                   children: [
                     Checkbox(
@@ -141,12 +143,12 @@ class _MealSection extends StatelessWidget {
                         ),
                       ),
                     ),
-                    const SizedBox(width: 8),
+                    const SizedBox(width: AppSizes.sm),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
                         AppStatusBadge(label: s.diet.label, color: s.diet.color),
-                        const SizedBox(height: 4),
+                        const SizedBox(height: AppSizes.xs),
                         AppStatusBadge(
                             label: s.fulfilment.label,
                             color: AppColors.textSecondary,

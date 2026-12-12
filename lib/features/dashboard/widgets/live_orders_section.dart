@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:burrfy_kitchen/core/layout/navigation_controller.dart';
 import 'package:burrfy_kitchen/core/routes/app_routes.dart';
 import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
+import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import 'package:burrfy_kitchen/core/utils/formatters/date_formatter.dart';
 import 'package:burrfy_kitchen/core/utils/formatters/price_formatter.dart';
 import 'package:burrfy_kitchen/core/widgets/app_card.dart';
@@ -52,7 +53,7 @@ class LiveOrdersSection extends StatelessWidget {
             for (var i = 0; i < active.length; i++) ...[
               _LiveOrderRow(order: active[i]),
               if (i < active.length - 1)
-                Divider(height: 16, color: theme.dividerColor),
+                Divider(height: AppSizes.md, color: theme.dividerColor),
             ],
           ],
         );
@@ -70,22 +71,24 @@ class _LiveOrderRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return InkWell(
-      borderRadius: BorderRadius.circular(10),
+      borderRadius: BorderRadius.circular(AppSizes.cardRadiusSm),
       onTap: () => Get.toNamed(Routes.orderDetails, arguments: order.id),
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
+        padding: const EdgeInsets.symmetric(vertical: AppSizes.xs),
         child: Row(
           children: [
             Container(
-              width: 40,
-              height: 40,
+              width: AppSizes.buttonHeight - AppSizes.sm,
+              height: AppSizes.buttonHeight - AppSizes.sm,
               decoration: BoxDecoration(
                 color: order.status.color.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(AppSizes.cardRadiusSm),
               ),
-              child: Icon(order.status.icon, color: order.status.color, size: 20),
+              child: Icon(order.status.icon,
+                  color: order.status.color,
+                  size: AppSizes.iconMd - AppSizes.xs),
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: AppSizes.sm + AppSizes.xs),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -98,7 +101,7 @@ class _LiveOrderRow extends StatelessWidget {
                           fontWeight: FontWeight.w700,
                         ),
                       ),
-                      const SizedBox(width: 6),
+                      const SizedBox(width: AppSizes.cardRadiusXs),
                       Expanded(
                         child: Text(
                           '· ${order.customerName}',
@@ -111,7 +114,7 @@ class _LiveOrderRow extends StatelessWidget {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 2),
+                  const SizedBox(height: AppSizes.xs / 2),
                   Text(
                     '${order.itemCount} item${order.itemCount == 1 ? '' : 's'} · ${DateFormatter.relative(order.placedAt)}',
                     style: theme.textTheme.bodySmall?.copyWith(
@@ -121,7 +124,7 @@ class _LiveOrderRow extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(width: 8),
+            const SizedBox(width: AppSizes.sm),
             Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
@@ -131,7 +134,7 @@ class _LiveOrderRow extends StatelessWidget {
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-                const SizedBox(height: 4),
+                const SizedBox(height: AppSizes.xs),
                 AppStatusBadge(
                   label: order.status.label,
                   color: order.status.color,

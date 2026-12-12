@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 
-import 'package:burrfy_kitchen/core/utils/constants/app_constants.dart';
+import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 
 class ResponsiveHelper {
   ResponsiveHelper._();
 
   static bool isMobile(BuildContext c) =>
-      MediaQuery.sizeOf(c).width < AppConstants.mobileBreakpoint;
+      MediaQuery.sizeOf(c).width < AppSizes.mobileBreakpoint;
   static bool isDesktop(BuildContext c) =>
-      MediaQuery.sizeOf(c).width >= AppConstants.desktopBreakpoint;
+      MediaQuery.sizeOf(c).width >= AppSizes.desktopBreakpoint;
   static bool isTablet(BuildContext c) => !isMobile(c) && !isDesktop(c);
 }
 
@@ -28,7 +28,7 @@ class ContentContainer extends StatelessWidget {
   const ContentContainer({
     super.key,
     required this.child,
-    this.maxWidth = AppConstants.maxContentWidth,
+    this.maxWidth = AppSizes.maxContentWidth,
   });
 
   final Widget child;
@@ -36,7 +36,7 @@ class ContentContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final pad = ResponsiveHelper.isMobile(context) ? 16.0 : 24.0;
+    final pad = ResponsiveHelper.isMobile(context) ? AppSizes.md : AppSizes.lg;
     return SingleChildScrollView(
       padding: EdgeInsets.all(pad),
       child: Center(
@@ -54,8 +54,8 @@ class ResponsiveWrap extends StatelessWidget {
   const ResponsiveWrap({
     super.key,
     required this.children,
-    this.minItemWidth = 320,
-    this.spacing = 14,
+    this.minItemWidth = AppSizes.imgXl * 2,
+    this.spacing = AppSizes.borderRadiusXl,
     this.minColumns = 1,
     this.maxColumns = 4,
   });
@@ -88,8 +88,8 @@ class TwoColumnLayout extends StatelessWidget {
     super.key,
     required this.left,
     required this.right,
-    this.breakpoint = 860,
-    this.gap = 16,
+    this.breakpoint = AppSizes.mobileBreakpoint + AppSizes.imgXXl,
+    this.gap = AppSizes.md,
   });
 
   final List<Widget> left;

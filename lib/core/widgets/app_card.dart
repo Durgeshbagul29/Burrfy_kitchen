@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 
 import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
-import 'package:burrfy_kitchen/core/utils/constants/app_constants.dart';
+import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 
 class AppCard extends StatelessWidget {
   const AppCard({
     super.key,
     required this.child,
-    this.padding = const EdgeInsets.all(16),
+    this.padding = const EdgeInsets.all(AppSizes.md),
     this.onTap,
     this.color,
   });
@@ -20,7 +20,7 @@ class AppCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final radius = BorderRadius.circular(AppConstants.radius);
+    final radius = BorderRadius.circular(AppSizes.borderRadiusXl);
     return Container(
       decoration: BoxDecoration(
         color: color ?? theme.cardColor,
@@ -29,8 +29,8 @@ class AppCard extends StatelessWidget {
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.04),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
+            blurRadius: AppSizes.borderRadiusLg,
+            offset: const Offset(0, AppSizes.xs),
           ),
         ],
       ),
@@ -71,8 +71,10 @@ class AppSection extends StatelessWidget {
           Row(
             children: [
               if (icon != null) ...[
-                Icon(icon, size: 20, color: AppColors.primary),
-                const SizedBox(width: 8),
+                Icon(icon,
+                    size: AppSizes.iconMd - AppSizes.xs,
+                    color: AppColors.primary),
+                const SizedBox(width: AppSizes.sm),
               ],
               Expanded(
                 child: Text(
@@ -86,7 +88,7 @@ class AppSection extends StatelessWidget {
               if (trailing != null) trailing!,
             ],
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppSizes.sm + AppSizes.xs),
           child,
         ],
       ),
@@ -112,7 +114,7 @@ class InfoRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6),
+      padding: const EdgeInsets.symmetric(vertical: AppSizes.cardRadiusXs),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -122,7 +124,7 @@ class InfoRow extends StatelessWidget {
                 style: theme.textTheme.bodyMedium
                     ?.copyWith(color: AppColors.textSecondary)),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: AppSizes.sm + AppSizes.xs),
           Expanded(
             flex: 3,
             child: Align(

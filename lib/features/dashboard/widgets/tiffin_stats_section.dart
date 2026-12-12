@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 
 import 'package:burrfy_kitchen/core/layout/navigation_controller.dart';
 import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
+import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import 'package:burrfy_kitchen/core/utils/helpers/responsive_helper.dart';
 import 'package:burrfy_kitchen/core/widgets/app_card.dart';
 import 'package:burrfy_kitchen/core/widgets/app_stat_card.dart';
@@ -28,8 +29,8 @@ class TiffinStatsSection extends StatelessWidget {
         child: const Text('View all'),
       ),
       child: Obx(() => ResponsiveWrap(
-            minItemWidth: 140,
-            spacing: 12,
+            minItemWidth: AppSizes.imgLg + AppSizes.lg,
+            spacing: AppSizes.sm + AppSizes.xs,
             minColumns: 2,
             maxColumns: 5,
             children: [

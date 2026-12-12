@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
+
 class AppStatusBadge extends StatelessWidget {
   const AppStatusBadge({
     super.key,
@@ -15,17 +17,18 @@ class AppStatusBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      padding: const EdgeInsets.symmetric(
+          horizontal: AppSizes.cardRadiusSm, vertical: AppSizes.xs),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppSizes.lg - AppSizes.xs),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           if (icon != null) ...[
-            Icon(icon, size: 13, color: color),
-            const SizedBox(width: 4),
+            Icon(icon, size: AppSizes.iconXs, color: color),
+            const SizedBox(width: AppSizes.xs),
           ],
           Flexible(
             child: Text(

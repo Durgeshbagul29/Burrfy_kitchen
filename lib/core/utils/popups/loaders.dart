@@ -36,7 +36,7 @@ class AppLoaders {
         icon: Icon(icon, color: Colors.white),
         margin: const EdgeInsets.all(AppSizes.md),
         borderRadius: AppSizes.borderRadiusLg,
-        maxWidth: 420,
+        maxWidth: AppSizes.imgXXl * 2 + AppSizes.lg,
         duration: duration,
       );
       return;

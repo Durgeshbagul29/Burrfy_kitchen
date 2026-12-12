@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
+import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import 'package:burrfy_kitchen/core/utils/formatters/date_formatter.dart';
 import 'package:burrfy_kitchen/core/utils/formatters/price_formatter.dart';
 import 'package:burrfy_kitchen/core/utils/helpers/responsive_helper.dart';
@@ -33,12 +34,12 @@ class SubscriptionDetailsScreen extends StatelessWidget {
               icon: Icons.search_off_rounded, title: 'Subscription not found');
         }
         return ContentContainer(
-          maxWidth: 1100,
+          maxWidth: AppSizes.desktopBreakpoint,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               _Header(s: s),
-              const SizedBox(height: 16),
+              const SizedBox(height: AppSizes.md),
               TwoColumnLayout(
                 left: [
                   AppSection(
@@ -135,11 +136,11 @@ class _Header extends StatelessWidget {
                   color: AppColors.textSecondary,
                   icon: s.fulfilment.icon)),
           if (hasActions) ...[
-            const SizedBox(height: 12),
+            const SizedBox(height: AppSizes.sm + AppSizes.xs),
             Text('Actions',
                 style: theme.textTheme.labelLarge
                     ?.copyWith(color: AppColors.textSecondary)),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSizes.sm),
             SubscriptionActionButtons(subscription: s, showAll: true),
           ],
         ],

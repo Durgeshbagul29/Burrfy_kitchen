@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
+import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import 'package:burrfy_kitchen/core/utils/formatters/date_formatter.dart';
 
 class TimelineItem {
@@ -25,13 +26,13 @@ class AppTimeline extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 SizedBox(
-                  width: 20,
+                  width: AppSizes.md + AppSizes.xs,
                   child: Column(
                     children: [
                       Container(
-                        width: 12,
-                        height: 12,
-                        margin: const EdgeInsets.only(top: 4),
+                        width: AppSizes.sm + AppSizes.xs,
+                        height: AppSizes.sm + AppSizes.xs,
+                        margin: const EdgeInsets.only(top: AppSizes.xs),
                         decoration: BoxDecoration(
                           color: i == items.length - 1
                               ? AppColors.success
@@ -41,16 +42,17 @@ class AppTimeline extends StatelessWidget {
                       ),
                       if (i != items.length - 1)
                         Expanded(
-                            child:
-                                Container(width: 2, color: theme.dividerColor)),
+                            child: Container(
+                                width: AppSizes.cardElevation,
+                                color: theme.dividerColor)),
                     ],
                   ),
                 ),
-                const SizedBox(width: 10),
+                const SizedBox(width: AppSizes.cardRadiusSm),
                 Expanded(
                   child: Padding(
                     padding: EdgeInsets.only(
-                        bottom: i == items.length - 1 ? 0 : 16),
+                        bottom: i == items.length - 1 ? 0 : AppSizes.md),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [

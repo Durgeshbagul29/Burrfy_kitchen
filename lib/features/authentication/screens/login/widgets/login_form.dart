@@ -169,7 +169,7 @@ class LoginForm extends StatelessWidget {
                     text: AppText.needPartnerAccount,
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: AppColors.textSecondary,
-                      fontSize: 13.5,
+                      fontSize: AppSizes.fontSizeSm,
                     ),
                     children: [
                       TextSpan(
@@ -177,7 +177,7 @@ class LoginForm extends StatelessWidget {
                         style: theme.textTheme.bodySmall?.copyWith(
                           fontWeight: FontWeight.w700,
                           color: AppColors.primary,
-                          fontSize: 13.5,
+                          fontSize: AppSizes.fontSizeSm,
                         ),
                       ),
                     ],

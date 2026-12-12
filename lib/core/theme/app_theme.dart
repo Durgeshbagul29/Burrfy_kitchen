@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
+import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 
 class AppTheme {
   AppTheme._();
@@ -28,8 +29,9 @@ class AppTheme {
       brightness: brightness,
       colorScheme: scheme,
     );
-    OutlineInputBorder outline(Color c, [double w = 1]) => OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+    OutlineInputBorder outline(Color c, [double w = AppSizes.xs / 4]) =>
+        OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppSizes.inputFieldRadius),
           borderSide: BorderSide(color: c, width: w),
         );
     return base.copyWith(
@@ -45,7 +47,7 @@ class AppTheme {
         scrolledUnderElevation: 0,
         centerTitle: false,
         titleTextStyle: GoogleFonts.outfit(
-            fontSize: 18, fontWeight: FontWeight.w600, color: text),
+            fontSize: AppSizes.fontSizeLg, fontWeight: FontWeight.w600, color: text),
       ),
       actionIconTheme: ActionIconThemeData(
         backButtonIconBuilder: (BuildContext context) =>
@@ -54,23 +56,25 @@ class AppTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: card,
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+        contentPadding: const EdgeInsets.symmetric(
+            horizontal: AppSizes.borderRadiusXl,
+            vertical: AppSizes.borderRadiusXl),
         hintStyle: GoogleFonts.outfit(color: AppColors.textSecondary),
         border: outline(border),
         enabledBorder: outline(border),
-        focusedBorder: outline(AppColors.primary, 1.5),
+        focusedBorder: outline(AppColors.primary, AppSizes.cardElevation * 0.75),
         errorBorder: outline(AppColors.error),
-        focusedErrorBorder: outline(AppColors.error, 1.5),
+        focusedErrorBorder:
+            outline(AppColors.error, AppSizes.cardElevation * 0.75),
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: card,
-        elevation: 8,
-        height: 68,
+        elevation: AppSizes.sm,
+        height: AppSizes.navBarHeight,
         indicatorColor: AppColors.primary.withValues(alpha: 0.14),
         labelTextStyle: WidgetStateProperty.resolveWith(
           (s) => GoogleFonts.outfit(
-            fontSize: 12,
+            fontSize: AppSizes.fontSizeXs,
             fontWeight: s.contains(WidgetState.selected)
                 ? FontWeight.w600
                 : FontWeight.w500,
@@ -90,13 +94,15 @@ class AppTheme {
       dialogTheme: DialogThemeData(
         backgroundColor: card,
         surfaceTintColor: Colors.transparent,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppSizes.cardRadiusLg)),
       ),
       bottomSheetTheme: BottomSheetThemeData(
         backgroundColor: card,
         surfaceTintColor: Colors.transparent,
         shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+          borderRadius: BorderRadius.vertical(
+              top: Radius.circular(AppSizes.lg - AppSizes.xs)),
         ),
       ),
       switchTheme: SwitchThemeData(
@@ -111,7 +117,8 @@ class AppTheme {
       popupMenuTheme: PopupMenuThemeData(
         color: card,
         surfaceTintColor: Colors.transparent,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppSizes.borderRadiusLg)),
       ),
     );
   }

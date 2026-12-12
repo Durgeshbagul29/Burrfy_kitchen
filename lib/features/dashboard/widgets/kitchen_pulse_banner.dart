@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:burrfy_kitchen/core/routes/app_routes.dart';
-import 'package:burrfy_kitchen/core/utils/constants/app_constants.dart';
 import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
+import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import 'package:burrfy_kitchen/core/utils/formatters/price_formatter.dart';
 import 'package:burrfy_kitchen/features/orders/controllers/orders_controller.dart';
 import 'package:burrfy_kitchen/features/orders/models/order_model.dart';
@@ -34,19 +34,19 @@ class KitchenPulseBanner extends StatelessWidget {
       final activeTiffins = tiffinCtrl.countOf(SubscriptionStatus.active);
 
       return Container(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(AppSizes.md + AppSizes.xs),
         decoration: BoxDecoration(
           gradient: const LinearGradient(
             colors: [AppColors.primary, AppColors.primaryDark],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),
-          borderRadius: BorderRadius.circular(AppConstants.radius),
+          borderRadius: BorderRadius.circular(AppSizes.borderRadiusXl),
           boxShadow: [
             BoxShadow(
               color: AppColors.primary.withValues(alpha: 0.28),
-              blurRadius: 16,
-              offset: const Offset(0, 6),
+              blurRadius: AppSizes.md,
+              offset: const Offset(0, AppSizes.cardRadiusXs),
             ),
           ],
         ),
@@ -56,18 +56,19 @@ class KitchenPulseBanner extends StatelessWidget {
             Row(
               children: [
                 Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: AppSizes.cardRadiusSm, vertical: AppSizes.xs),
                   decoration: BoxDecoration(
                     color: Colors.white.withValues(alpha: 0.2),
-                    borderRadius: BorderRadius.circular(20),
+                    borderRadius:
+                        BorderRadius.circular(AppSizes.lg - AppSizes.xs),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       const Icon(Icons.bolt_rounded,
-                          color: Colors.white, size: 14),
-                      const SizedBox(width: 4),
+                          color: Colors.white, size: AppSizes.fontSizeSm),
+                      const SizedBox(width: AppSizes.xs),
                       Text(
                         'Live Kitchen Pulse',
                         style: theme.textTheme.labelSmall?.copyWith(
@@ -84,24 +85,26 @@ class KitchenPulseBanner extends StatelessWidget {
                   style: TextButton.styleFrom(
                     foregroundColor: Colors.white,
                     backgroundColor: Colors.white.withValues(alpha: 0.16),
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: AppSizes.sm + AppSizes.xs,
+                        vertical: AppSizes.cardRadiusXs),
                     minimumSize: Size.zero,
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   ),
-                  icon: const Icon(Icons.soup_kitchen_rounded, size: 16),
+                  icon:
+                      const Icon(Icons.soup_kitchen_rounded, size: AppSizes.iconSm),
                   label: const Text('Daily Prep'),
                 ),
               ],
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: AppSizes.md),
             Text(
               'Today\'s Earnings',
               style: theme.textTheme.bodySmall?.copyWith(
                 color: Colors.white.withValues(alpha: 0.85),
               ),
             ),
-            const SizedBox(height: 2),
+            const SizedBox(height: AppSizes.xs / 2),
             Text(
               PriceFormatter.format(revenue),
               style: theme.textTheme.headlineMedium?.copyWith(
@@ -109,12 +112,14 @@ class KitchenPulseBanner extends StatelessWidget {
                 fontWeight: FontWeight.w800,
               ),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: AppSizes.md),
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              padding: const EdgeInsets.symmetric(
+                  horizontal: AppSizes.borderRadiusXl,
+                  vertical: AppSizes.cardRadiusSm),
               decoration: BoxDecoration(
                 color: Colors.black.withValues(alpha: 0.14),
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AppSizes.borderRadiusLg),
               ),
               child: Row(
                 children: [
@@ -125,8 +130,9 @@ class KitchenPulseBanner extends StatelessWidget {
                   ),
                   Container(
                     width: 1,
-                    height: 28,
-                    margin: const EdgeInsets.symmetric(horizontal: 12),
+                    height: AppSizes.lg + AppSizes.xs,
+                    margin: const EdgeInsets.symmetric(
+                        horizontal: AppSizes.sm + AppSizes.xs),
                     color: Colors.white.withValues(alpha: 0.22),
                   ),
                   _PulseMetric(
@@ -161,8 +167,8 @@ class _PulseMetric extends StatelessWidget {
     return Expanded(
       child: Row(
         children: [
-          Icon(icon, color: Colors.white, size: 20),
-          const SizedBox(width: 8),
+          Icon(icon, color: Colors.white, size: AppSizes.iconMd - AppSizes.xs),
+          const SizedBox(width: AppSizes.sm),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

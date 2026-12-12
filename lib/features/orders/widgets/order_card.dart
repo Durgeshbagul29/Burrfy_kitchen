@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
+import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import '../../../core/routes/app_routes.dart';
 import 'package:burrfy_kitchen/core/utils/formatters/date_formatter.dart';
 import 'package:burrfy_kitchen/core/utils/formatters/price_formatter.dart';
@@ -38,13 +39,13 @@ class OrderCard extends StatelessWidget {
                   icon: order.status.icon),
             ],
           ),
-          const SizedBox(height: 2),
+          const SizedBox(height: AppSizes.xs / 2),
           Text(DateFormatter.dateTime(order.placedAt), style: secondary),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppSizes.sm + AppSizes.xs),
           Row(children: [
             const Icon(Icons.person_outline_rounded,
-                size: 18, color: AppColors.textSecondary),
-            const SizedBox(width: 6),
+                size: AppSizes.fontSizeLg, color: AppColors.textSecondary),
+            const SizedBox(width: AppSizes.cardRadiusXs),
             Expanded(
               child: Text(order.customerName,
                   overflow: TextOverflow.ellipsis,
@@ -52,24 +53,26 @@ class OrderCard extends StatelessWidget {
                       ?.copyWith(fontWeight: FontWeight.w600)),
             ),
           ]),
-          const SizedBox(height: 4),
+          const SizedBox(height: AppSizes.xs),
           Row(children: [
             const Icon(Icons.phone_outlined,
-                size: 18, color: AppColors.textSecondary),
-            const SizedBox(width: 6),
+                size: AppSizes.fontSizeLg, color: AppColors.textSecondary),
+            const SizedBox(width: AppSizes.cardRadiusXs),
             Text(order.customerPhone, style: theme.textTheme.bodyMedium),
           ]),
-          const Padding(padding: EdgeInsets.symmetric(vertical: 10), child: Divider(height: 1)),
+          const Padding(
+              padding: EdgeInsets.symmetric(vertical: AppSizes.cardRadiusSm),
+              child: Divider(height: 1)),
           for (final i in order.items.take(3))
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: 2),
+              padding: const EdgeInsets.symmetric(vertical: AppSizes.xs / 2),
               child: Row(
                 children: [
                   Text('${i.quantity} ×',
                       style: theme.textTheme.bodyMedium?.copyWith(
                           color: AppColors.primary,
                           fontWeight: FontWeight.w700)),
-                  const SizedBox(width: 8),
+                  const SizedBox(width: AppSizes.sm),
                   Expanded(
                     child: Text(i.name,
                         overflow: TextOverflow.ellipsis,
@@ -83,20 +86,20 @@ class OrderCard extends StatelessWidget {
           if (order.items.length > 3)
             Text('+${order.items.length - 3} more items', style: secondary),
           if (order.hasInstructions) ...[
-            const SizedBox(height: 10),
+            const SizedBox(height: AppSizes.cardRadiusSm),
             Container(
               width: double.infinity,
-              padding: const EdgeInsets.all(10),
+              padding: const EdgeInsets.all(AppSizes.cardRadiusSm),
               decoration: BoxDecoration(
                 color: AppColors.warning.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(AppSizes.cardRadiusSm),
               ),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Icon(Icons.sticky_note_2_outlined,
-                      size: 16, color: AppColors.warning),
-                  const SizedBox(width: 8),
+                      size: AppSizes.iconSm, color: AppColors.warning),
+                  const SizedBox(width: AppSizes.sm),
                   Expanded(
                     child: Text(order.instructions!,
                         maxLines: 2,
@@ -108,18 +111,20 @@ class OrderCard extends StatelessWidget {
               ),
             ),
           ],
-          const Padding(padding: EdgeInsets.symmetric(vertical: 10), child: Divider(height: 1)),
+          const Padding(
+              padding: EdgeInsets.symmetric(vertical: AppSizes.cardRadiusSm),
+              child: Divider(height: 1)),
           Row(
             children: [
               Text(PriceFormatter.format(order.total),
                   style: theme.textTheme.titleMedium
                       ?.copyWith(fontWeight: FontWeight.w800)),
-              const SizedBox(width: 10),
+              const SizedBox(width: AppSizes.cardRadiusSm),
               Expanded(
                 child: Wrap(
                   alignment: WrapAlignment.end,
-                  spacing: 6,
-                  runSpacing: 6,
+                  spacing: AppSizes.cardRadiusXs,
+                  runSpacing: AppSizes.cardRadiusXs,
                   children: [
                     AppStatusBadge(
                         label: order.paymentStatus.label,
@@ -134,7 +139,7 @@ class OrderCard extends StatelessWidget {
             ],
           ),
           if (order.status.hasNextAction) ...[
-            const SizedBox(height: 14),
+            const SizedBox(height: AppSizes.borderRadiusXl),
             OrderActionButtons(order: order),
           ],
         ],

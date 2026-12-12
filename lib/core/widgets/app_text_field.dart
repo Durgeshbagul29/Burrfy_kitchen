@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
+
 class AppTextField extends StatelessWidget {
   const AppTextField({
     super.key,
@@ -50,7 +52,9 @@ class AppTextField extends StatelessWidget {
       textInputAction: textInputAction,
       decoration: InputDecoration(
         hintText: hint,
-        prefixIcon: prefixIcon == null ? null : Icon(prefixIcon, size: 20),
+        prefixIcon: prefixIcon == null
+            ? null
+            : Icon(prefixIcon, size: AppSizes.iconMd - AppSizes.xs),
         suffixIcon: suffixIcon,
       ),
     );
@@ -64,7 +68,7 @@ class AppTextField extends StatelessWidget {
                 .textTheme
                 .labelLarge
                 ?.copyWith(fontWeight: FontWeight.w600)),
-        const SizedBox(height: 6),
+        const SizedBox(height: AppSizes.cardRadiusXs),
         field,
       ],
     );

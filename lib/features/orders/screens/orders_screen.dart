@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import 'package:burrfy_kitchen/core/utils/helpers/responsive_helper.dart';
 import '../../../core/widgets/app_empty_state.dart';
 import '../../../core/widgets/app_filter_bar.dart';
@@ -30,7 +31,7 @@ class OrdersScreen extends GetView<OrdersController> {
         title: const Text('Orders'),
         actions: [
           Padding(
-            padding: const EdgeInsets.only(right: 8),
+            padding: const EdgeInsets.only(right: AppSizes.sm),
             child: IconButton.filledTonal(
               tooltip: 'Refresh',
               onPressed: controller.load,
@@ -50,7 +51,7 @@ class OrdersScreen extends GetView<OrdersController> {
                 prefixIcon: Icons.search_rounded,
                 onChanged: (v) => controller.searchQuery.value = v,
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSizes.sm + AppSizes.xs),
               Obx(() => AppFilterBar(
                     labels: const [
                       'All',
@@ -70,7 +71,7 @@ class OrdersScreen extends GetView<OrdersController> {
                       for (final s in _filters.skip(1)) controller.countOf(s!),
                     ],
                   )),
-              const SizedBox(height: 16),
+              const SizedBox(height: AppSizes.md),
               Obx(() {
                 if (controller.isLoading.value) return const AppShimmerList();
                 final list = controller.filteredOrders;
@@ -82,7 +83,7 @@ class OrdersScreen extends GetView<OrdersController> {
                   );
                 }
                 return ResponsiveWrap(
-                  minItemWidth: 360,
+                  minItemWidth: AppSizes.imgLg * 3,
                   maxColumns: 3,
                   children: [for (final o in list) OrderCard(order: o)],
                 );

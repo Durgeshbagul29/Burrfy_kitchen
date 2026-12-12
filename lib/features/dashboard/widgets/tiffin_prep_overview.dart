@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 
 import 'package:burrfy_kitchen/core/routes/app_routes.dart';
 import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
+import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import 'package:burrfy_kitchen/core/widgets/app_card.dart';
 import 'package:burrfy_kitchen/features/tiffin/controllers/tiffin_controller.dart';
 import 'package:burrfy_kitchen/features/tiffin/models/subscription_model.dart';
@@ -28,7 +29,8 @@ class TiffinPrepOverview extends StatelessWidget {
               meal: MealType.values[i],
               controller: tiffinCtrl,
             ),
-            if (i < MealType.values.length - 1) const SizedBox(height: 12),
+            if (i < MealType.values.length - 1)
+              const SizedBox(height: AppSizes.sm + AppSizes.xs),
           ],
         ],
       ),
@@ -61,8 +63,8 @@ class _MealProgressRow extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(meal.icon, size: 18, color: AppColors.primary),
-              const SizedBox(width: 8),
+              Icon(meal.icon, size: AppSizes.fontSizeLg, color: AppColors.primary),
+              const SizedBox(width: AppSizes.sm),
               Expanded(
                 child: Text(
                   meal.label,
@@ -82,12 +84,12 @@ class _MealProgressRow extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: AppSizes.cardRadiusXs),
           ClipRRect(
-            borderRadius: BorderRadius.circular(6),
+            borderRadius: BorderRadius.circular(AppSizes.cardRadiusXs),
             child: LinearProgressIndicator(
               value: progress,
-              minHeight: 7,
+              minHeight: AppSizes.sm,
               backgroundColor: AppColors.primary.withValues(alpha: 0.12),
               valueColor: AlwaysStoppedAnimation<Color>(
                 done == total && total > 0

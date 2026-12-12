@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
+import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_text_field.dart';
@@ -60,9 +61,10 @@ class _ThemeDialog extends GetView<ProfileController> {
     final theme = Theme.of(context);
     return Dialog(
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 380),
+        constraints: const BoxConstraints(
+            maxWidth: AppSizes.authFormMaxWidth - AppSizes.xl * 3),
         child: Padding(
-          padding: const EdgeInsets.all(24),
+          padding: const EdgeInsets.all(AppSizes.lg),
           child: Obx(() => Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -70,16 +72,17 @@ class _ThemeDialog extends GetView<ProfileController> {
                   Text('Theme Preference',
                       style: theme.textTheme.titleLarge
                           ?.copyWith(fontWeight: FontWeight.w700)),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: AppSizes.sm + AppSizes.xs),
                   for (final m in ThemeMode.values)
                     InkWell(
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(AppSizes.cardRadiusSm),
                       onTap: () {
                         controller.setThemeMode(m);
                         Navigator.of(context).pop();
                       },
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 12),
+                        padding: const EdgeInsets.symmetric(
+                            vertical: AppSizes.sm + AppSizes.xs),
                         child: Row(
                           children: [
                             Icon(
@@ -90,7 +93,7 @@ class _ThemeDialog extends GetView<ProfileController> {
                                   ? AppColors.primary
                                   : AppColors.textSecondary,
                             ),
-                            const SizedBox(width: 12),
+                            const SizedBox(width: AppSizes.sm + AppSizes.xs),
                             Text(AccountSettingsCard._themeLabel(m),
                                 style: theme.textTheme.bodyLarge),
                           ],
@@ -151,9 +154,10 @@ class _PasswordFormState extends State<_PasswordForm> {
     );
     return Dialog(
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 420),
+        constraints:
+            const BoxConstraints(maxWidth: AppSizes.imgXXl * 2 + AppSizes.lg),
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
+          padding: const EdgeInsets.all(AppSizes.lg),
           child: Form(
             key: _formKey,
             child: Column(
@@ -163,7 +167,7 @@ class _PasswordFormState extends State<_PasswordForm> {
                 Text('Change Password',
                     style: theme.textTheme.titleLarge
                         ?.copyWith(fontWeight: FontWeight.w700)),
-                const SizedBox(height: 16),
+                const SizedBox(height: AppSizes.md),
                 AppTextField(
                   label: 'Current password',
                   controller: _current,
@@ -172,7 +176,7 @@ class _PasswordFormState extends State<_PasswordForm> {
                   validator: (v) =>
                       (v == null || v.isEmpty) ? 'Enter your current password' : null,
                 ),
-                const SizedBox(height: 14),
+                const SizedBox(height: AppSizes.borderRadiusXl),
                 AppTextField(
                   label: 'New password',
                   controller: _new,
@@ -183,14 +187,14 @@ class _PasswordFormState extends State<_PasswordForm> {
                     return null;
                   },
                 ),
-                const SizedBox(height: 14),
+                const SizedBox(height: AppSizes.borderRadiusXl),
                 AppTextField(
                   label: 'Confirm new password',
                   controller: _confirm,
                   obscureText: _hide,
                   validator: (v) => v != _new.text ? 'Passwords do not match' : null,
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: AppSizes.md + AppSizes.xs),
                 Row(
                   children: [
                     Expanded(
@@ -201,7 +205,7 @@ class _PasswordFormState extends State<_PasswordForm> {
                         onPressed: () => Navigator.of(context).pop(),
                       ),
                     ),
-                    const SizedBox(width: 12),
+                    const SizedBox(width: AppSizes.sm + AppSizes.xs),
                     Expanded(
                       child: AppButton(
                         label: 'Update',

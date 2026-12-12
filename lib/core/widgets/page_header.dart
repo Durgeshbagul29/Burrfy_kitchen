@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
+import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 
 class PageHeader extends StatelessWidget {
   const PageHeader({
@@ -33,7 +34,7 @@ class PageHeader extends StatelessWidget {
             ],
           ),
         ),
-        for (final a in actions) ...[const SizedBox(width: 8), a],
+        for (final a in actions) ...[const SizedBox(width: AppSizes.sm), a],
       ],
     );
   }

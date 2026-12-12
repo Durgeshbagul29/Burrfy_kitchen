@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
+import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import '../../../core/routes/app_routes.dart';
 import 'package:burrfy_kitchen/core/utils/formatters/date_formatter.dart';
 import 'package:burrfy_kitchen/core/utils/formatters/price_formatter.dart';
@@ -36,29 +37,30 @@ class SubscriptionCard extends StatelessWidget {
               AppStatusBadge(label: s.status.label, color: s.status.color),
             ],
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: AppSizes.cardRadiusSm),
           Text(s.customerName,
               style: theme.textTheme.bodyLarge
                   ?.copyWith(fontWeight: FontWeight.w600)),
           Text(s.phone, style: secondary),
-          const SizedBox(height: 10),
+          const SizedBox(height: AppSizes.cardRadiusSm),
           Text(s.planName,
               style: theme.textTheme.bodyMedium
                   ?.copyWith(color: AppColors.primary, fontWeight: FontWeight.w600)),
-          const SizedBox(height: 4),
+          const SizedBox(height: AppSizes.xs),
           Row(children: [
-            const Icon(Icons.event_rounded, size: 16, color: AppColors.textSecondary),
-            const SizedBox(width: 6),
+            const Icon(Icons.event_rounded,
+                size: AppSizes.iconSm, color: AppColors.textSecondary),
+            const SizedBox(width: AppSizes.cardRadiusXs),
             Expanded(
               child: Text(
                   '${DateFormatter.shortDate(s.startDate)} – ${DateFormatter.date(s.endDate)} · ${s.durationLabel}',
                   style: secondary),
             ),
           ]),
-          const SizedBox(height: 10),
+          const SizedBox(height: AppSizes.cardRadiusSm),
           Wrap(
-            spacing: 6,
-            runSpacing: 6,
+            spacing: AppSizes.cardRadiusXs,
+            runSpacing: AppSizes.cardRadiusXs,
             children: [
               for (final m in s.meals)
                 AppStatusBadge(label: m.label, color: AppColors.info, icon: m.icon),
@@ -70,11 +72,13 @@ class SubscriptionCard extends StatelessWidget {
             ],
           ),
           if (s.preferences.trim().isNotEmpty) ...[
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSizes.sm),
             Text('Preference: ${s.preferences}',
                 maxLines: 2, overflow: TextOverflow.ellipsis, style: secondary),
           ],
-          const Padding(padding: EdgeInsets.symmetric(vertical: 10), child: Divider(height: 1)),
+          const Padding(
+              padding: EdgeInsets.symmetric(vertical: AppSizes.cardRadiusSm),
+              child: Divider(height: 1)),
           Row(
             children: [
               Text(PriceFormatter.format(s.amount),
@@ -94,7 +98,7 @@ class SubscriptionCard extends StatelessWidget {
             SubscriptionStatus.paused,
             SubscriptionStatus.expired,
           ].contains(s.status)) ...[
-            const SizedBox(height: 12),
+            const SizedBox(height: AppSizes.sm + AppSizes.xs),
             SubscriptionActionButtons(subscription: s),
           ],
         ],

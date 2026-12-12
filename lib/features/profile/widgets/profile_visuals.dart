@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
+import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 
 const logoColors = <Color>[
   AppColors.primary,
@@ -19,7 +20,10 @@ const coverGradients = <List<Color>>[
 ];
 
 class LogoAvatar extends StatelessWidget {
-  const LogoAvatar({super.key, required this.variant, this.size = 84});
+  const LogoAvatar(
+      {super.key,
+      required this.variant,
+      this.size = AppSizes.imgMd + AppSizes.sm});
 
   final int variant;
   final double size;
@@ -32,7 +36,8 @@ class LogoAvatar extends StatelessWidget {
       decoration: BoxDecoration(
         color: logoColors[variant % logoColors.length],
         shape: BoxShape.circle,
-        border: Border.all(color: Theme.of(context).cardColor, width: 4),
+        border: Border.all(
+            color: Theme.of(context).cardColor, width: AppSizes.xs),
       ),
       child: Icon(Icons.soup_kitchen_rounded, color: Colors.white, size: size * 0.45),
     );
@@ -40,7 +45,10 @@ class LogoAvatar extends StatelessWidget {
 }
 
 class CoverBanner extends StatelessWidget {
-  const CoverBanner({super.key, required this.variant, this.height = 150});
+  const CoverBanner(
+      {super.key,
+      required this.variant,
+      this.height = AppSizes.imgXl - AppSizes.sm});
 
   final int variant;
   final double height;
@@ -57,7 +65,7 @@ class CoverBanner extends StatelessWidget {
       child: Align(
         alignment: Alignment.centerRight,
         child: Padding(
-          padding: const EdgeInsets.only(right: 24),
+          padding: const EdgeInsets.only(right: AppSizes.lg),
           child: Icon(Icons.ramen_dining_rounded,
               size: height * 0.7, color: Colors.white.withValues(alpha: 0.18)),
         ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
+import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 
 enum AppButtonType { primary, success, danger, outlined, dangerOutlined, neutral, text }
 
@@ -44,21 +45,30 @@ class AppButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final fg = _filled ? Colors.white : _color;
     final pad = EdgeInsets.symmetric(
-        horizontal: compact ? 14 : 20, vertical: compact ? 11 : 14);
-    final shape =
-        RoundedRectangleBorder(borderRadius: BorderRadius.circular(12));
-    final textStyle =
-        GoogleFonts.outfit(fontSize: 14, fontWeight: FontWeight.w600);
+        horizontal: compact
+            ? AppSizes.borderRadiusXl
+            : AppSizes.md + AppSizes.xs,
+        vertical: compact
+            ? AppSizes.sm + AppSizes.xs
+            : AppSizes.borderRadiusXl);
+    final shape = RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppSizes.buttonRadius));
+    final textStyle = GoogleFonts.outfit(
+        fontSize: AppSizes.fontSizeSm, fontWeight: FontWeight.w600);
     final child = isLoading
         ? SizedBox(
-            width: 18,
-            height: 18,
-            child: CircularProgressIndicator(strokeWidth: 2, color: fg))
+            width: AppSizes.fontSizeLg,
+            height: AppSizes.fontSizeLg,
+            child: CircularProgressIndicator(
+                strokeWidth: AppSizes.cardElevation, color: fg))
         : Row(
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              if (icon != null) ...[Icon(icon, size: 18), const SizedBox(width: 8)],
+              if (icon != null) ...[
+                Icon(icon, size: AppSizes.fontSizeLg),
+                const SizedBox(width: AppSizes.sm)
+              ],
               Flexible(child: Text(label, overflow: TextOverflow.ellipsis)),
             ],
           );

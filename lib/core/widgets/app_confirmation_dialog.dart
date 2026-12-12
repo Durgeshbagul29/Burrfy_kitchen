@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
+import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import 'app_button.dart';
 
 class AppConfirmationDialog extends StatelessWidget {
@@ -47,14 +48,14 @@ class AppConfirmationDialog extends StatelessWidget {
     final color = destructive ? AppColors.error : AppColors.primary;
     return Dialog(
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 400),
+        constraints: const BoxConstraints(maxWidth: AppSizes.imgXXl * 2),
         child: Padding(
-          padding: const EdgeInsets.all(24),
+          padding: const EdgeInsets.all(AppSizes.lg),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               Container(
-                padding: const EdgeInsets.all(14),
+                padding: const EdgeInsets.all(AppSizes.borderRadiusXl),
                 decoration: BoxDecoration(
                     color: color.withValues(alpha: 0.12),
                     shape: BoxShape.circle),
@@ -64,20 +65,20 @@ class AppConfirmationDialog extends StatelessWidget {
                           ? Icons.warning_amber_rounded
                           : Icons.help_outline_rounded),
                   color: color,
-                  size: 28,
+                  size: AppSizes.iconMd + AppSizes.xs,
                 ),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: AppSizes.md),
               Text(title,
                   textAlign: TextAlign.center,
                   style: theme.textTheme.titleLarge
                       ?.copyWith(fontWeight: FontWeight.w700)),
-              const SizedBox(height: 8),
+              const SizedBox(height: AppSizes.sm),
               Text(message,
                   textAlign: TextAlign.center,
                   style: theme.textTheme.bodyMedium
                       ?.copyWith(color: AppColors.textSecondary)),
-              const SizedBox(height: 24),
+              const SizedBox(height: AppSizes.lg),
               Row(
                 children: [
                   Expanded(
@@ -88,7 +89,7 @@ class AppConfirmationDialog extends StatelessWidget {
                       onPressed: () => Navigator.of(context).pop(false),
                     ),
                   ),
-                  const SizedBox(width: 12),
+                  const SizedBox(width: AppSizes.sm + AppSizes.xs),
                   Expanded(
                     child: AppButton(
                       label: confirmText,

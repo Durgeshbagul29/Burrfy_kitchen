@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import 'package:burrfy_kitchen/core/utils/helpers/responsive_helper.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_empty_state.dart';
@@ -20,7 +21,7 @@ class NotificationsScreen extends GetView<NotificationsController> {
         title: const Text('Notifications'),
         actions: [
           Padding(
-            padding: const EdgeInsets.only(right: 12),
+            padding: const EdgeInsets.only(right: AppSizes.sm + AppSizes.xs),
             child: Obx(() => AppButton(
                   label: 'Mark all read',
                   icon: Icons.done_all_rounded,
@@ -35,7 +36,7 @@ class NotificationsScreen extends GetView<NotificationsController> {
       body: SafeArea(
         top: false,
         child: ContentContainer(
-          maxWidth: 900,
+          maxWidth: AppSizes.desktopBreakpoint - AppSizes.imgXXl,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -43,7 +44,7 @@ class NotificationsScreen extends GetView<NotificationsController> {
                 title: 'Updates',
                 subtitle: 'Orders, subscriptions and payments',
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: AppSizes.md),
               Obx(() => AppFilterBar(
                     labels: const ['All', 'Unread', 'Read'],
                     selectedIndex: controller.filter.value,
@@ -54,15 +55,16 @@ class NotificationsScreen extends GetView<NotificationsController> {
                       controller.readCount,
                     ],
                   )),
-              const SizedBox(height: 16),
+              const SizedBox(height: AppSizes.md),
               Obx(() {
                 if (controller.isLoading.value) {
                   return Column(
                     children: List.generate(
                         4,
                         (_) => const Padding(
-                            padding: EdgeInsets.only(bottom: 12),
-                            child: AppShimmer(height: 96))),
+                            padding: EdgeInsets.only(
+                                bottom: AppSizes.sm + AppSizes.xs),
+                            child: AppShimmer(height: AppSizes.xl * 3))),
                   );
                 }
                 final list = controller.filtered;
@@ -77,7 +79,8 @@ class NotificationsScreen extends GetView<NotificationsController> {
                   children: [
                     for (final n in list)
                       Padding(
-                        padding: const EdgeInsets.only(bottom: 12),
+                        padding:
+                            const EdgeInsets.only(bottom: AppSizes.sm + AppSizes.xs),
                         child:
                             NotificationTile(notification: n, controller: controller),
                       ),

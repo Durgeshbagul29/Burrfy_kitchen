@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
+import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import 'package:burrfy_kitchen/core/utils/formatters/date_formatter.dart';
 import 'package:burrfy_kitchen/core/utils/formatters/price_formatter.dart';
 import 'package:burrfy_kitchen/core/utils/helpers/responsive_helper.dart';
@@ -33,12 +34,12 @@ class OrderDetailsScreen extends StatelessWidget {
               icon: Icons.search_off_rounded, title: 'Order not found');
         }
         return ContentContainer(
-          maxWidth: 1100,
+          maxWidth: AppSizes.desktopBreakpoint,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               _HeaderCard(order: order),
-              const SizedBox(height: 16),
+              const SizedBox(height: AppSizes.md),
               TwoColumnLayout(
                 left: [_ItemsCard(order: order), _BillCard(order: order)],
                 right: [
@@ -99,15 +100,16 @@ class _HeaderCard extends StatelessWidget {
           if (order.rejectionReason != null)
             InfoRow(label: 'Rejection reason', value: order.rejectionReason),
           if (order.status.hasNextAction) ...[
-            const SizedBox(height: 12),
+            const SizedBox(height: AppSizes.sm + AppSizes.xs),
             Text('Actions',
                 style: theme.textTheme.labelLarge
                     ?.copyWith(color: AppColors.textSecondary)),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSizes.sm),
             Align(
               alignment: Alignment.centerLeft,
               child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 420),
+                constraints: const BoxConstraints(
+                    maxWidth: AppSizes.imgXXl * 2 + AppSizes.lg),
                 child: OrderActionButtons(order: order, compact: false),
               ),
             ),
@@ -130,21 +132,22 @@ class _ItemsCard extends StatelessWidget {
     final rows = <Widget>[];
     for (var n = 0; n < order.items.length; n++) {
       final i = order.items[n];
-      if (n > 0) rows.add(const Divider(height: 20));
+      if (n > 0) rows.add(const Divider(height: AppSizes.md + AppSizes.xs));
       rows.add(Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            padding: const EdgeInsets.symmetric(
+                horizontal: AppSizes.sm, vertical: AppSizes.xs),
             decoration: BoxDecoration(
               color: AppColors.primary.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadius.circular(AppSizes.borderRadiusMd),
             ),
             child: Text('${i.quantity}×',
                 style: theme.textTheme.labelLarge?.copyWith(
                     color: AppColors.primary, fontWeight: FontWeight.w700)),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: AppSizes.sm + AppSizes.xs),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -194,7 +197,7 @@ class _BillCard extends StatelessWidget {
               value: order.deliveryCharge == 0
                   ? 'Free'
                   : PriceFormatter.format(order.deliveryCharge)),
-          const Divider(height: 20),
+          const Divider(height: AppSizes.md + AppSizes.xs),
           InfoRow(label: 'Total', value: PriceFormatter.format(order.total), bold: true),
         ],
       ),

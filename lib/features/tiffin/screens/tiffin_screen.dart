@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../core/routes/app_routes.dart';
+import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import 'package:burrfy_kitchen/core/utils/helpers/responsive_helper.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_empty_state.dart';
@@ -31,7 +32,7 @@ class TiffinScreen extends GetView<TiffinController> {
         title: const Text('Tiffin Subscriptions'),
         actions: [
           Padding(
-            padding: const EdgeInsets.only(right: 12),
+            padding: const EdgeInsets.only(right: AppSizes.sm + AppSizes.xs),
             child: AppButton(
               label: 'Daily Prep',
               icon: Icons.checklist_rounded,
@@ -52,7 +53,7 @@ class TiffinScreen extends GetView<TiffinController> {
                 prefixIcon: Icons.search_rounded,
                 onChanged: (v) => controller.searchQuery.value = v,
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSizes.sm + AppSizes.xs),
               Obx(() => AppFilterBar(
                     labels: const [
                       'All',
@@ -71,7 +72,7 @@ class TiffinScreen extends GetView<TiffinController> {
                       for (final s in _filters.skip(1)) controller.countOf(s!),
                     ],
                   )),
-              const SizedBox(height: 16),
+              const SizedBox(height: AppSizes.md),
               Obx(() {
                 if (controller.isLoading.value) return const AppShimmerList();
                 final list = controller.filtered;
@@ -83,7 +84,7 @@ class TiffinScreen extends GetView<TiffinController> {
                   );
                 }
                 return ResponsiveWrap(
-                  minItemWidth: 360,
+                  minItemWidth: AppSizes.imgLg * 3,
                   maxColumns: 3,
                   children: [
                     for (final s in list) SubscriptionCard(subscription: s)
