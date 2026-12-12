@@ -56,12 +56,14 @@ class ResponsiveWrap extends StatelessWidget {
     required this.children,
     this.minItemWidth = 320,
     this.spacing = 14,
+    this.minColumns = 1,
     this.maxColumns = 4,
   });
 
   final List<Widget> children;
   final double minItemWidth;
   final double spacing;
+  final int minColumns;
   final int maxColumns;
 
   @override
@@ -69,7 +71,7 @@ class ResponsiveWrap extends StatelessWidget {
     return LayoutBuilder(builder: (context, cons) {
       final w = cons.maxWidth;
       var cols = ((w + spacing) / (minItemWidth + spacing)).floor();
-      cols = cols.clamp(1, maxColumns);
+      cols = cols.clamp(minColumns, maxColumns);
       final itemW = (w - spacing * (cols - 1)) / cols;
       return Wrap(
         spacing: spacing,

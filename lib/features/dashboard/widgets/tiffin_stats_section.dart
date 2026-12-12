@@ -28,7 +28,9 @@ class TiffinStatsSection extends StatelessWidget {
         child: const Text('View all'),
       ),
       child: Obx(() => ResponsiveWrap(
-            minItemWidth: 165,
+            minItemWidth: 140,
+            spacing: 12,
+            minColumns: 2,
             maxColumns: 5,
             children: [
               AppStatCard(
