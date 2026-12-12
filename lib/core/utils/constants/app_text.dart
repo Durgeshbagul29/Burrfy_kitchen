@@ -11,6 +11,8 @@ class AppText {
   static const String navDailyPrep = 'Daily Prep';
   static const String navNotifications = 'Notifications';
   static const String navProfile = 'Profile';
+  static const String exitAppTitle = 'Want to exit the app?';
+  static const String pressBackAgainToExit = 'Press back again to exit';
 
   // Common Actions
   static const String ok = 'OK';

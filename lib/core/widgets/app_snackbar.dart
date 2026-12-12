@@ -12,10 +12,26 @@ class AppSnackbar {
   static void error(String title, String message) =>
       _show(title, message, AppColors.error, Icons.error_rounded);
 
-  static void info(String title, String message) =>
-      _show(title, message, AppColors.info, Icons.info_rounded);
+  static void info(
+    String title,
+    String message, {
+    Duration duration = const Duration(seconds: 3),
+  }) =>
+      _show(
+        title,
+        message,
+        AppColors.info,
+        Icons.info_rounded,
+        duration: duration,
+      );
 
-  static void _show(String title, String message, Color color, IconData icon) {
+  static void _show(
+    String title,
+    String message,
+    Color color,
+    IconData icon, {
+    Duration duration = const Duration(seconds: 3),
+  }) {
     if (Get.isSnackbarOpen) Get.closeCurrentSnackbar();
     Get.snackbar(
       title,
@@ -27,7 +43,7 @@ class AppSnackbar {
       margin: const EdgeInsets.all(16),
       borderRadius: 12,
       maxWidth: 420,
-      duration: const Duration(seconds: 3),
+      duration: duration,
     );
   }
 }
