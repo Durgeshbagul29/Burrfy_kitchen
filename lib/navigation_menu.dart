@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
+import 'core/layout/animated_tab_view.dart';
+import 'core/layout/curved_bottom_nav_bar.dart';
 import 'core/layout/navigation_controller.dart';
 import 'core/utils/constants/app_text.dart';
 import 'core/widgets/app_snackbar.dart';
@@ -44,26 +46,20 @@ class NavigationMenu extends StatelessWidget {
         }
       },
       child: Scaffold(
+        extendBody: true,
         body: Obx(() {
           final safeIndex = nav.index.value.clamp(0, _screens.length - 1);
-          return IndexedStack(
-            index: safeIndex,
+          return AnimatedTabView(
+            currentIndex: safeIndex,
             children: _screens,
           );
         }),
         bottomNavigationBar: Obx(() {
           final safeIndex = nav.index.value.clamp(0, _screens.length - 1);
-          return NavigationBar(
-            selectedIndex: safeIndex,
-            onDestinationSelected: nav.go,
-            destinations: [
-              for (final item in navItems)
-                NavigationDestination(
-                  label: item.label,
-                  icon: Icon(item.icon),
-                  selectedIcon: Icon(item.selectedIcon),
-                ),
-            ],
+          return CurvedBottomNavBar(
+            items: navItems,
+            currentIndex: safeIndex,
+            onTap: nav.go,
           );
         }),
       ),
