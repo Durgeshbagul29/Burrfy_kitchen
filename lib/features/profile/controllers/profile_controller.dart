@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import 'package:burrfy_kitchen/core/layout/navigation_controller.dart';
 import 'package:burrfy_kitchen/core/routes/app_routes.dart';
 import 'package:burrfy_kitchen/core/services/auth_session_service.dart';
 import '../../../core/widgets/app_confirmation_dialog.dart';
@@ -95,6 +96,9 @@ class ProfileController extends GetxController {
     if (ok) {
       if (Get.isRegistered<AuthSessionService>()) {
         await Get.find<AuthSessionService>().clearSession();
+      }
+      if (Get.isRegistered<NavigationController>()) {
+        Get.find<NavigationController>().resetToDashboard();
       }
       Get.offAllNamed(Routes.login);
       AppSnackbar.info('Logged out', 'You have been signed out.');

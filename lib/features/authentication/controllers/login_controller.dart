@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import 'package:burrfy_kitchen/core/layout/navigation_controller.dart';
 import 'package:burrfy_kitchen/core/routes/app_routes.dart';
 import 'package:burrfy_kitchen/core/services/auth_session_service.dart';
 import 'package:burrfy_kitchen/core/services/local_storage_service.dart';
@@ -89,6 +90,9 @@ class LoginController extends GetxController {
         );
       }
 
+      if (Get.isRegistered<NavigationController>()) {
+        Get.find<NavigationController>().resetToDashboard();
+      }
       AppLoaders.successSnackBar(
         title: 'Welcome back!',
         message: 'Signed in as $trimmedEmail',
