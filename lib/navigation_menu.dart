@@ -12,10 +12,10 @@ class NavigationMenu extends StatelessWidget {
   const NavigationMenu({super.key});
 
   static const List<Widget> _screens = <Widget>[
-    DashboardScreen(),
+    SafeArea(bottom: false, child: DashboardScreen()),
     OrdersScreen(),
-    TiffinScreen(),
-    ProfileScreen(),
+    SafeArea(bottom: false, child: TiffinScreen()),
+    SafeArea(bottom: false, child: ProfileScreen()),
   ];
 
   @override
@@ -23,16 +23,13 @@ class NavigationMenu extends StatelessWidget {
     final nav = Get.find<NavigationController>();
 
     return Scaffold(
-      body: SafeArea(
-        bottom: false,
-        child: Obx(() {
-          final safeIndex = nav.index.value.clamp(0, _screens.length - 1);
-          return IndexedStack(
-            index: safeIndex,
-            children: _screens,
-          );
-        }),
-      ),
+      body: Obx(() {
+        final safeIndex = nav.index.value.clamp(0, _screens.length - 1);
+        return IndexedStack(
+          index: safeIndex,
+          children: _screens,
+        );
+      }),
       bottomNavigationBar: Obx(() {
         final safeIndex = nav.index.value.clamp(0, _screens.length - 1);
         return NavigationBar(
