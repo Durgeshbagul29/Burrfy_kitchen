@@ -17,10 +17,10 @@ class NavigationMenu extends StatelessWidget {
   const NavigationMenu({super.key});
 
   static const List<Widget> _screens = <Widget>[
-    SafeArea(bottom: false, child: DashboardScreen()),
+    DashboardScreen(),
     OrdersScreen(),
     TiffinScreen(),
-    SafeArea(bottom: false, child: ProfileScreen()),
+    ProfileScreen(),
   ];
 
   @override

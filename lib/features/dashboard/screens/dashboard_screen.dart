@@ -28,52 +28,54 @@ class DashboardScreen extends StatelessWidget {
     final ordersCtrl = Get.find<OrdersController>();
     final tiffinCtrl = Get.find<TiffinController>();
 
-    return RefreshIndicator(
-      onRefresh: _refresh,
-      child: ContentContainer(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const DashboardHeader(),
-            const SizedBox(height: AppSizes.md + AppSizes.xs),
-            Obx(() {
-              if (ordersCtrl.isLoading.value && tiffinCtrl.isLoading.value) {
-                return const Column(
+    return SafeArea(
+      child: RefreshIndicator(
+        onRefresh: _refresh,
+        child: ContentContainer(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const DashboardHeader(),
+              const SizedBox(height: AppSizes.md + AppSizes.xs),
+              Obx(() {
+                if (ordersCtrl.isLoading.value && tiffinCtrl.isLoading.value) {
+                  return const Column(
+                    children: [
+                      AppShimmer(height: AppSizes.imgXl),
+                      SizedBox(height: AppSizes.md),
+                      AppShimmerList(),
+                    ],
+                  );
+                }
+
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    AppShimmer(height: AppSizes.imgXl),
-                    SizedBox(height: AppSizes.md),
-                    AppShimmerList(),
+                    const KitchenPulseBanner(),
+                    const SizedBox(height: AppSizes.md + AppSizes.xs),
+                    const DashboardMetricsGrid(),
+                    const SizedBox(height: AppSizes.md + AppSizes.xs),
+                    const TiffinStatsSection(),
+                    const SizedBox(height: AppSizes.md + AppSizes.xs),
+                    if (ResponsiveHelper.isDesktop(context))
+                      const Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(flex: 3, child: LiveOrdersSection()),
+                          SizedBox(width: AppSizes.md),
+                          Expanded(flex: 2, child: TiffinPrepOverview()),
+                        ],
+                      )
+                    else ...[
+                      const LiveOrdersSection(),
+                      const SizedBox(height: AppSizes.md),
+                      const TiffinPrepOverview(),
+                    ],
                   ],
                 );
-              }
-
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  const KitchenPulseBanner(),
-                  const SizedBox(height: AppSizes.md + AppSizes.xs),
-                  const DashboardMetricsGrid(),
-                  const SizedBox(height: AppSizes.md + AppSizes.xs),
-                  const TiffinStatsSection(),
-                  const SizedBox(height: AppSizes.md + AppSizes.xs),
-                  if (ResponsiveHelper.isDesktop(context))
-                    const Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(flex: 3, child: LiveOrdersSection()),
-                        SizedBox(width: AppSizes.md),
-                        Expanded(flex: 2, child: TiffinPrepOverview()),
-                      ],
-                    )
-                  else ...[
-                    const LiveOrdersSection(),
-                    const SizedBox(height: AppSizes.md),
-                    const TiffinPrepOverview(),
-                  ],
-                ],
-              );
-            }),
-          ],
+              }),
+            ],
+          ),
         ),
       ),
     );

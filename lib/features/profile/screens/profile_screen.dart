@@ -21,10 +21,11 @@ class ProfileScreen extends GetView<ProfileController> {
 
   @override
   Widget build(BuildContext context) {
-    return Obx(() {
-      if (controller.isLoading.value) return const AppLoader();
-      final p = controller.profile.value;
-      return ContentContainer(
+    return SafeArea(
+      child: Obx(() {
+        if (controller.isLoading.value) return const AppLoader();
+        final p = controller.profile.value;
+        return ContentContainer(
         maxWidth: AppSizes.imgXXl * 5,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -80,7 +81,8 @@ class ProfileScreen extends GetView<ProfileController> {
           ],
         ),
       );
-    });
+    }),
+    );
   }
 }
 
