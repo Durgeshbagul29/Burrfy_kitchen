@@ -8,7 +8,6 @@
             android:name=".SplashActivity"
             android:exported="true"
             android:noHistory="true"
-            android:excludeFromRecents="true"
             android:theme="@style/LaunchTheme">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
