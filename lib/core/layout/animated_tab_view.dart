@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 
 /// Preserves state for all tab children like an [IndexedStack] while animating
-/// smoothly between tabs with a subtle directional slide and fade.
+/// smoothly between tabs using hardware-composited slide and fade transitions.
 class AnimatedTabView extends StatefulWidget {
   const AnimatedTabView({
     super.key,
     required this.currentIndex,
     required this.children,
-    this.duration = const Duration(milliseconds: 280),
-    this.curve = Curves.easeOutCubic,
+    this.duration = const Duration(milliseconds: 340),
+    this.curve = Curves.fastOutSlowIn,
   });
 
   final int currentIndex;
@@ -24,6 +24,8 @@ class _AnimatedTabViewState extends State<AnimatedTabView>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
   late Animation<double> _animation;
+  late Animation<Offset> _inSlide;
+  late Animation<Offset> _outSlide;
   late int _currentIndex;
   int? _previousIndex;
   double _direction = 1.0;
@@ -39,27 +41,43 @@ class _AnimatedTabViewState extends State<AnimatedTabView>
           setState(() => _previousIndex = null);
         }
       });
+    _setupAnimations();
+  }
+
+  void _setupAnimations() {
     _animation = CurvedAnimation(parent: _controller, curve: widget.curve);
+    _inSlide = Tween<Offset>(
+      begin: Offset(0.08 * _direction, 0),
+      end: Offset.zero,
+    ).animate(_animation);
+    _outSlide = Tween<Offset>(
+      begin: Offset.zero,
+      end: Offset(-0.04 * _direction, 0),
+    ).animate(_animation);
   }
 
   @override
   void didUpdateWidget(covariant AnimatedTabView oldWidget) {
     super.didUpdateWidget(oldWidget);
+    var needsSetup = false;
     if (oldWidget.duration != widget.duration) {
       _controller.duration = widget.duration;
     }
     if (oldWidget.curve != widget.curve) {
-      _animation = CurvedAnimation(parent: _controller, curve: widget.curve);
+      needsSetup = true;
     }
 
     final nextIndex = widget.currentIndex.clamp(0, widget.children.length - 1);
     if (nextIndex != _currentIndex) {
-      setState(() {
-        _previousIndex = _currentIndex;
-        _direction = nextIndex > _currentIndex ? 1.0 : -1.0;
-        _currentIndex = nextIndex;
-      });
+      _previousIndex = _currentIndex;
+      _direction = nextIndex > _currentIndex ? 1.0 : -1.0;
+      _currentIndex = nextIndex;
+      needsSetup = true;
       _controller.forward(from: 0);
+    }
+
+    if (needsSetup) {
+      _setupAnimations();
     }
   }
 
@@ -71,54 +89,38 @@ class _AnimatedTabViewState extends State<AnimatedTabView>
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _animation,
-      builder: (context, _) {
-        final t = _animation.value;
-        final isTransitioning =
-            _previousIndex != null && _controller.isAnimating;
+    final isTransitioning = _previousIndex != null && _controller.isAnimating;
 
-        return Stack(
-          fit: StackFit.expand,
-          children: [
-            for (int i = 0; i < widget.children.length; i++)
-              _buildChild(i, t, isTransitioning),
-          ],
-        );
-      },
-    );
-  }
-
-  Widget _buildChild(int index, double t, bool isTransitioning) {
-    final isCurrent = index == _currentIndex;
-    final isPrevious = isTransitioning && index == _previousIndex;
-
-    if (!isCurrent && !isPrevious) {
-      return Offstage(
-        offstage: true,
-        child: TickerMode(
-          enabled: false,
-          child: widget.children[index],
-        ),
-      );
-    }
-
-    if (isCurrent && !isTransitioning) {
-      return widget.children[index];
-    }
-
-    final opacity = isCurrent ? t : (1.0 - t);
-    final dx = isCurrent ? (1.0 - t) * 0.04 * _direction : -t * 0.04 * _direction;
-
-    return IgnorePointer(
-      ignoring: !isCurrent,
-      child: Opacity(
-        opacity: opacity.clamp(0.0, 1.0),
-        child: FractionalTranslation(
-          translation: Offset(dx, 0),
-          child: widget.children[index],
-        ),
-      ),
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        for (int i = 0; i < widget.children.length; i++)
+          if (i != _currentIndex && (!isTransitioning || i != _previousIndex))
+            Offstage(
+              offstage: true,
+              child: TickerMode(
+                enabled: false,
+                child: RepaintBoundary(child: widget.children[i]),
+              ),
+            ),
+        if (isTransitioning)
+          IgnorePointer(
+            child: SlideTransition(
+              position: _outSlide,
+              child: RepaintBoundary(child: widget.children[_previousIndex!]),
+            ),
+          ),
+        if (isTransitioning)
+          FadeTransition(
+            opacity: _animation,
+            child: SlideTransition(
+              position: _inSlide,
+              child: RepaintBoundary(child: widget.children[_currentIndex]),
+            ),
+          )
+        else
+          RepaintBoundary(child: widget.children[_currentIndex]),
+      ],
     );
   }
 }
