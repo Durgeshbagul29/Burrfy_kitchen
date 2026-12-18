@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.abracadabra.burrfy_kitchen"
+    namespace = "com.abracadabra.burrfykitchentest"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -19,7 +19,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.abracadabra.burrfy_kitchen"
+        applicationId = "com.abracadabra.burrfykitchentest"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

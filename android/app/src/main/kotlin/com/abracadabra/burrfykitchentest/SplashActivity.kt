@@ -1,4 +1,4 @@
-package com.abracadabra.burrfy_kitchen
+package com.abracadabra.burrfykitchentest
 
 import android.annotation.SuppressLint
 import android.content.Intent
