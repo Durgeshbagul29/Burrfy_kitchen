@@ -9,7 +9,7 @@ import 'package:burrfy_kitchen/core/utils/formatters/price_formatter.dart';
 import 'package:burrfy_kitchen/core/widgets/app_card.dart';
 import 'package:burrfy_kitchen/core/widgets/app_status_badge.dart';
 import '../../../models/order_model.dart';
-import '../../../widgets/order_action_buttons.dart';
+import 'order_action_buttons.dart';
 
 class OrderCard extends StatelessWidget {
   const OrderCard({super.key, required this.order});

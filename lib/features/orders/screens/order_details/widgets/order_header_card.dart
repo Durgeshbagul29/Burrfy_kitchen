@@ -6,7 +6,7 @@ import 'package:burrfy_kitchen/core/utils/formatters/date_formatter.dart';
 import 'package:burrfy_kitchen/core/widgets/app_card.dart';
 import 'package:burrfy_kitchen/core/widgets/app_status_badge.dart';
 import '../../../models/order_model.dart';
-import '../../../widgets/order_action_buttons.dart';
+import '../../orders/widgets/order_action_buttons.dart';
 
 class OrderHeaderCard extends StatelessWidget {
   const OrderHeaderCard({super.key, required this.order});
