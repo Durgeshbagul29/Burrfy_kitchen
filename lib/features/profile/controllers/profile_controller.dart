@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import 'package:burrfy_kitchen/core/config/app_config.dart';
 import 'package:burrfy_kitchen/core/layout/navigation_controller.dart';
+import 'package:burrfy_kitchen/core/network/api_exceptions.dart';
 import 'package:burrfy_kitchen/core/routes/app_routes.dart';
 import 'package:burrfy_kitchen/core/services/auth_session_service.dart';
+import 'package:burrfy_kitchen/features/authentication/models/auth_models.dart';
+import 'package:burrfy_kitchen/features/authentication/repositories/auth_repository.dart';
 import '../../../core/widgets/app_confirmation_dialog.dart';
 import '../../../core/widgets/app_snackbar.dart';
-import '../../../data/mock/mock_restaurant_profile.dart';
+import '../models/profile_api_models.dart';
 import '../models/restaurant_profile.dart';
 import '../repositories/profile_repository.dart';
 
@@ -15,11 +19,22 @@ class ProfileController extends GetxController {
 
   final ProfileRepository _repo;
 
-  // Starts with mock data so the shell can render before the "fetch" completes.
-  final profile = buildMockProfile().obs;
+  final profile = Rxn<RestaurantProfile>();
   final isLoading = true.obs;
   final isSaving = false.obs;
+  final isDownloadingDoc = false.obs;
+  final errorMessage = RxnString();
   final themeMode = ThemeMode.light.obs;
+
+  // Edit Shop Form state
+  final editFormKey = GlobalKey<FormState>();
+  final shopNameController = TextEditingController();
+  final shopPhoneController = TextEditingController();
+  final shopAddressController = TextEditingController();
+  final shopTaxController = TextEditingController();
+  final shopFoodLicenceController = TextEditingController();
+  final shopGstNoController = TextEditingController();
+  final shopAadharController = TextEditingController();
 
   @override
   void onInit() {
@@ -27,14 +42,146 @@ class ProfileController extends GetxController {
     load();
   }
 
+  @override
+  void onClose() {
+    for (final c in [
+      shopNameController,
+      shopPhoneController,
+      shopAddressController,
+      shopTaxController,
+      shopFoodLicenceController,
+      shopGstNoController,
+      shopAadharController,
+    ]) {
+      c.dispose();
+    }
+    super.onClose();
+  }
+
+  void openEditProfile() {
+    final p = profile.value;
+    if (p == null) return;
+    shopNameController.text = p.name;
+    shopPhoneController.text = p.phone;
+    shopAddressController.text = p.address;
+    shopTaxController.text =
+        p.tax % 1 == 0 ? p.tax.toInt().toString() : p.tax.toString();
+    shopFoodLicenceController.text = p.foodLicenceNo ?? '';
+    shopGstNoController.text = p.gstNo ?? '';
+    shopAadharController.text = p.aadharNumber ?? '';
+    Get.toNamed(Routes.editProfile);
+  }
+
+  String? validateRequired(String? v, String label) =>
+      (v == null || v.trim().isEmpty) ? '$label is required' : null;
+
+  String? validateAddress(String? v) =>
+      (v == null || v.trim().length < 5) ? 'Enter the full address' : null;
+
+  Future<void> submitEditShopForm() async {
+    if (!(editFormKey.currentState?.validate() ?? false)) return;
+    final ok = await updateShopProfile(
+      UpdateShopRequest(
+        name: shopNameController.text.trim(),
+        address: shopAddressController.text.trim(),
+        contact: shopPhoneController.text.trim(),
+        tax: shopTaxController.text.trim().isEmpty
+            ? '0'
+            : shopTaxController.text.trim(),
+        foodLicenceNo: shopFoodLicenceController.text.trim(),
+        gstNo: shopGstNoController.text.trim(),
+        aadharNumber: shopAadharController.text.trim(),
+      ),
+      showSuccessSnackbar: false,
+    );
+    if (ok) {
+      if (Get.isSnackbarOpen) Get.closeCurrentSnackbar();
+      Get.back<void>();
+      AppSnackbar.success('Saved', 'Kitchen data updated successfully!');
+    }
+  }
+
   Future<void> load() async {
     isLoading.value = true;
+    errorMessage.value = null;
     try {
-      profile.value = await _repo.fetchProfile();
-    } catch (e) {
+      final shop = await _repo.fetchShopProfile();
+      profile.value = RestaurantProfile.fromShop(shop);
+    } on ApiException catch (e) {
+      errorMessage.value = e.message;
+      AppSnackbar.error('Could not load profile', e.message);
+    } catch (_) {
+      errorMessage.value = 'Could not load profile. Please try again.';
       AppSnackbar.error('Could not load profile', 'Please try again.');
     } finally {
       isLoading.value = false;
+    }
+  }
+
+  Future<bool> updateShopProfile(
+    UpdateShopRequest request, {
+    String? message,
+    bool showSuccessSnackbar = true,
+  }) async {
+    isSaving.value = true;
+    try {
+      final shop = await _repo.updateShopProfile(request);
+      final current = profile.value;
+      profile.value = current != null
+          ? current.mergeShop(shop)
+          : RestaurantProfile.fromShop(shop);
+      if (showSuccessSnackbar) {
+        AppSnackbar.success(
+          'Saved',
+          message ?? 'Kitchen data updated successfully!',
+        );
+      }
+      return true;
+    } on ApiException catch (e) {
+      AppSnackbar.error('Update failed', e.message);
+      return false;
+    } catch (_) {
+      AppSnackbar.error('Update failed', 'Could not update shop profile.');
+      return false;
+    } finally {
+      isSaving.value = false;
+    }
+  }
+
+  Future<KycDocumentData> fetchKycDocument(String url) {
+    return _repo.fetchKycDocumentByUrl(url);
+  }
+
+  Future<void> downloadKycDocument({
+    required String title,
+    required KycDocumentData doc,
+  }) async {
+    if (isDownloadingDoc.value) return;
+    isDownloadingDoc.value = true;
+    try {
+      final allowed = await _repo.requestStoragePermission();
+      if (!allowed) {
+        AppSnackbar.error(
+          'Permission required',
+          'Please allow storage permission to save the document.',
+        );
+        return;
+      }
+      final savedLocation = await _repo.saveKycDocumentToStorage(
+        title: title,
+        doc: doc,
+      );
+      AppSnackbar.success(
+        'Downloaded',
+        'Saved to internal storage: $savedLocation',
+      );
+    } catch (_) {
+      AppSnackbar.error(
+        'Download failed',
+        'Could not save document to internal storage.',
+      );
+    } finally {
+      isDownloadingDoc.value = false;
     }
   }
 
@@ -62,18 +209,40 @@ class ProfileController extends GetxController {
       );
       if (!ok) return;
     }
-    profile.value = await _repo.saveProfile(profile.value.copyWith(isOpen: open));
-    AppSnackbar.info(open ? 'Restaurant is open' : 'Restaurant is closed',
-        open ? 'You are now accepting orders.' : 'New orders are paused.');
+    try {
+      await _repo.toggleActiveStatus();
+      final current = profile.value;
+      if (current != null) {
+        profile.value = current.copyWith(isOpen: open);
+      }
+      AppSnackbar.info(
+        open ? 'Restaurant is open' : 'Restaurant is closed',
+        open ? 'You are now accepting orders.' : 'New orders are paused.',
+      );
+    } on ApiException catch (e) {
+      AppSnackbar.error('Update failed', e.message);
+    } catch (_) {
+      AppSnackbar.error('Update failed', 'Could not update restaurant status.');
+    }
   }
 
-  Future<void> cycleLogo(int variants) => saveProfile(
-      profile.value.copyWith(logoVariant: (profile.value.logoVariant + 1) % variants),
-      message: 'Logo updated.');
+  Future<void> cycleLogo(int variants) {
+    final current = profile.value;
+    if (current == null) return Future.value();
+    return saveProfile(
+      current.copyWith(logoVariant: (current.logoVariant + 1) % variants),
+      message: 'Logo updated.',
+    );
+  }
 
-  Future<void> cycleCover(int variants) => saveProfile(
-      profile.value.copyWith(coverVariant: (profile.value.coverVariant + 1) % variants),
-      message: 'Cover image updated.');
+  Future<void> cycleCover(int variants) {
+    final current = profile.value;
+    if (current == null) return Future.value();
+    return saveProfile(
+      current.copyWith(coverVariant: (current.coverVariant + 1) % variants),
+      message: 'Cover image updated.',
+    );
+  }
 
   void setThemeMode(ThemeMode mode) {
     themeMode.value = mode;
@@ -81,8 +250,27 @@ class ProfileController extends GetxController {
   }
 
   Future<void> changePassword(String current, String next) async {
-    await Future<void>.delayed(const Duration(milliseconds: 500));
-    AppSnackbar.success('Password changed', 'Your password has been updated.');
+    try {
+      if (AppConfig.isBaseUrlConfigured && Get.isRegistered<AuthRepository>()) {
+        await Get.find<AuthRepository>().changePassword(
+          ChangePasswordRequest(
+            currentPassword: current,
+            password: next,
+            confirmPassword: next,
+          ),
+        );
+      } else {
+        await Future<void>.delayed(const Duration(milliseconds: 500));
+      }
+      AppSnackbar.success('Password changed', 'Your password has been updated.');
+    } on ApiException catch (e) {
+      AppSnackbar.error('Password change failed', e.message);
+    } catch (_) {
+      AppSnackbar.error(
+        'Password change failed',
+        'Could not update your password.',
+      );
+    }
   }
 
   Future<void> logout() async {
@@ -94,7 +282,15 @@ class ProfileController extends GetxController {
       icon: Icons.logout_rounded,
     );
     if (ok) {
-      if (Get.isRegistered<AuthSessionService>()) {
+      if (AppConfig.isBaseUrlConfigured && Get.isRegistered<AuthRepository>()) {
+        try {
+          await Get.find<AuthRepository>().logout();
+        } catch (_) {
+          if (Get.isRegistered<AuthSessionService>()) {
+            await Get.find<AuthSessionService>().clearSession();
+          }
+        }
+      } else if (Get.isRegistered<AuthSessionService>()) {
         await Get.find<AuthSessionService>().clearSession();
       }
       if (Get.isRegistered<NavigationController>()) {
