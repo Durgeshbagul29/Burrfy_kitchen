@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
-import '../../../core/widgets/app_button.dart';
-import '../controllers/tiffin_controller.dart';
-import '../models/subscription_model.dart';
+import 'package:burrfy_kitchen/core/widgets/app_button.dart';
+import '../../../controllers/tiffin_controller.dart';
+import '../../../models/subscription_enums.dart';
+import '../../../models/subscription_model.dart';
 
 class SubscriptionActionButtons extends StatelessWidget {
   const SubscriptionActionButtons({
