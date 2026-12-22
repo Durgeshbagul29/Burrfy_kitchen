@@ -3,10 +3,10 @@ import 'package:get/get.dart';
 
 import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
 import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
-import '../../../core/widgets/app_button.dart';
-import '../../../core/widgets/app_card.dart';
-import '../../../core/widgets/app_text_field.dart';
-import '../controllers/profile_controller.dart';
+import 'package:burrfy_kitchen/core/widgets/app_button.dart';
+import 'package:burrfy_kitchen/core/widgets/app_card.dart';
+import 'package:burrfy_kitchen/core/widgets/app_text_field.dart';
+import '../../../controllers/profile_controller.dart';
 
 class AccountSettingsCard extends GetView<ProfileController> {
   const AccountSettingsCard({super.key});

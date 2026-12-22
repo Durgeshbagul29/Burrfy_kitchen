@@ -6,7 +6,7 @@ import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import 'package:burrfy_kitchen/core/widgets/app_button.dart';
 import '../../../controllers/profile_controller.dart';
 import '../../../models/restaurant_profile.dart';
-import '../../../widgets/profile_visuals.dart';
+import 'profile_visuals.dart';
 
 class ProfileHeaderCard extends StatelessWidget {
   const ProfileHeaderCard({super.key, required this.profile});

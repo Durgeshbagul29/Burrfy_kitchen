@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import 'package:burrfy_kitchen/core/routes/app_routes.dart';
+import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
 import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import 'package:burrfy_kitchen/core/utils/helpers/responsive_helper.dart';
 import 'package:burrfy_kitchen/core/widgets/app_button.dart';
+import 'package:burrfy_kitchen/core/widgets/app_card.dart';
 import 'package:burrfy_kitchen/core/widgets/app_empty_state.dart';
 import '../../controllers/profile_controller.dart';
 import 'widgets/kyc_details_section.dart';
@@ -49,6 +52,28 @@ class ProfileScreen extends GetView<ProfileController> {
                 TwoColumnLayout(
                   left: [
                     ShopInfoSection(profile: p),
+                    AppSection(
+                      title: 'Tiffin Plans',
+                      icon: Icons.lunch_dining_rounded,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Text(
+                            'Create, edit, and manage your kitchen tiffin plans and pause rules.',
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodySmall
+                                ?.copyWith(color: AppColors.textSecondary),
+                          ),
+                          const SizedBox(height: AppSizes.sm + AppSizes.xs),
+                          AppButton(
+                            label: 'Manage Tiffin Plans',
+                            icon: Icons.restaurant_menu_rounded,
+                            onPressed: () => Get.toNamed(Routes.tiffinPlans),
+                          ),
+                        ],
+                      ),
+                    ),
                   ],
                   right: [
                     KycDetailsSection(profile: p),

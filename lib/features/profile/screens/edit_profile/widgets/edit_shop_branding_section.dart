@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import 'package:burrfy_kitchen/core/widgets/app_card.dart';
 import '../../../models/restaurant_profile.dart';
-import '../../../widgets/profile_visuals.dart';
+import '../../profile/widgets/profile_visuals.dart';
 
 class EditShopBrandingSection extends StatelessWidget {
   const EditShopBrandingSection({super.key, required this.profile});
