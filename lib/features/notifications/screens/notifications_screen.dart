@@ -35,8 +35,10 @@ class NotificationsScreen extends GetView<NotificationsController> {
       ),
       body: SafeArea(
         top: false,
-        child: ContentContainer(
-          maxWidth: AppSizes.desktopBreakpoint - AppSizes.imgXXl,
+        child: RefreshIndicator(
+          onRefresh: controller.load,
+          child: ContentContainer(
+            maxWidth: AppSizes.desktopBreakpoint - AppSizes.imgXXl,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -67,6 +69,19 @@ class NotificationsScreen extends GetView<NotificationsController> {
                             child: AppShimmer(height: AppSizes.xl * 3))),
                   );
                 }
+                final error = controller.errorMessage.value;
+                if (error != null && controller.items.isEmpty) {
+                  return AppEmptyState(
+                    icon: Icons.error_outline_rounded,
+                    title: 'Could not load notifications',
+                    message: error,
+                    action: AppButton(
+                      label: 'Retry',
+                      icon: Icons.refresh_rounded,
+                      onPressed: controller.load,
+                    ),
+                  );
+                }
                 final list = controller.filtered;
                 if (list.isEmpty) {
                   return const AppEmptyState(
@@ -89,6 +104,7 @@ class NotificationsScreen extends GetView<NotificationsController> {
               }),
             ],
           ),
+        ),
         ),
       ),
     );

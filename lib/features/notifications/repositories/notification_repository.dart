@@ -1,31 +1,54 @@
-import '../../../core/services/mock_data_service.dart';
-import '../../../data/mock/mock_notifications.dart';
 import '../models/notification_model.dart';
+import '../services/notification_service.dart';
 
 abstract class NotificationRepository {
-  Future<List<NotificationModel>> fetchNotifications();
+  Future<List<NotificationModel>> fetchNotifications({
+    int limit = 25,
+    int offset = 1,
+  });
+  Future<List<NotificationModel>> fetchVendorNotifications();
   Future<void> save(NotificationModel notification);
   Future<void> delete(String id);
 }
 
-class MockNotificationRepository implements NotificationRepository {
-  final List<NotificationModel> _items = buildMockNotifications();
+class ApiNotificationRepository implements NotificationRepository {
+  ApiNotificationRepository(this._service);
+
+  final NotificationService _service;
+  final Map<String, bool> _localReadOverrides = <String, bool>{};
+  final Set<String> _locallyDismissed = <String>{};
 
   @override
-  Future<List<NotificationModel>> fetchNotifications() async {
-    await MockDataService.delay();
-    return List.of(_items);
+  Future<List<NotificationModel>> fetchNotifications({
+    int limit = 25,
+    int offset = 1,
+  }) async {
+    final response = await _service.getNotifications(
+      limit: limit,
+      offset: offset,
+    );
+    final items = response.data?.items ?? const <NotificationModel>[];
+    return items
+        .where((n) => !_locallyDismissed.contains(n.id))
+        .map((n) => _localReadOverrides.containsKey(n.id)
+            ? n.copyWith(isRead: _localReadOverrides[n.id])
+            : n)
+        .toList();
+  }
+
+  @override
+  Future<List<NotificationModel>> fetchVendorNotifications() async {
+    final response = await _service.getVendorNotifications();
+    return response.data?.items ?? const <NotificationModel>[];
   }
 
   @override
   Future<void> save(NotificationModel notification) async {
-    final i = _items.indexWhere((n) => n.id == notification.id);
-    if (i != -1) _items[i] = notification;
+    _localReadOverrides[notification.id] = notification.isRead;
   }
 
   @override
   Future<void> delete(String id) async {
-    await MockDataService.shortDelay();
-    _items.removeWhere((n) => n.id == id);
+    _locallyDismissed.add(id);
   }
 }

@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 
+import '../../../core/network/api_exceptions.dart';
 import '../../../core/routes/app_routes.dart';
 import '../../../core/widgets/app_confirmation_dialog.dart';
 import '../../../core/widgets/app_snackbar.dart';
@@ -13,6 +14,7 @@ class NotificationsController extends GetxController {
 
   final items = <NotificationModel>[].obs;
   final isLoading = true.obs;
+  final errorMessage = RxnString();
 
   /// 0 = All, 1 = Unread, 2 = Read
   final filter = 0.obs;
@@ -25,9 +27,14 @@ class NotificationsController extends GetxController {
 
   Future<void> load() async {
     isLoading.value = true;
+    errorMessage.value = null;
     try {
       items.assignAll(await _repo.fetchNotifications());
-    } catch (e) {
+    } on ApiException catch (e) {
+      errorMessage.value = e.message;
+      AppSnackbar.error('Could not load notifications', e.message);
+    } catch (_) {
+      errorMessage.value = 'Could not load notifications. Please try again.';
       AppSnackbar.error('Could not load notifications', 'Please try again.');
     } finally {
       isLoading.value = false;

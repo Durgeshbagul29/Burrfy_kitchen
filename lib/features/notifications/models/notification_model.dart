@@ -74,4 +74,51 @@ class NotificationModel {
         referenceId: referenceId,
         isRead: isRead ?? this.isRead,
       );
+
+  factory NotificationModel.fromJson(Map<String, dynamic> json) {
+    final rawType = (json['type'] ?? json['notification_type'] ?? '').toString().toLowerCase();
+    final type = _parseType(rawType);
+    final rawDate = json['created_at']?.toString();
+    final parsedDate = rawDate != null ? DateTime.tryParse(rawDate) : null;
+
+    return NotificationModel(
+      id: (json['id'] ?? '').toString(),
+      type: type,
+      title: (json['title'] ?? type.label).toString(),
+      description: (json['description'] ?? json['message'] ?? '').toString(),
+      createdAt: parsedDate ?? DateTime.now(),
+      referenceId: (json['order_id'] ??
+              json['subscription_id'] ??
+              json['reference_id'] ??
+              json['id'] ??
+              '')
+          .toString(),
+      isRead: json['is_read'] == true ||
+          json['is_read'] == 1 ||
+          json['read_at'] != null,
+    );
+  }
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'id': id,
+        'type': type.name,
+        'title': title,
+        'description': description,
+        'created_at': createdAt.toIso8601String(),
+        'reference_id': referenceId,
+        'is_read': isRead,
+      };
+
+  static NotificationType _parseType(String raw) {
+    if (raw.contains('cancel')) return NotificationType.orderCancelled;
+    if (raw.contains('tiffin') && raw.contains('renew')) {
+      return NotificationType.tiffinRenewed;
+    }
+    if (raw.contains('tiffin')) return NotificationType.newTiffin;
+    if (raw.contains('pause')) return NotificationType.subscriptionPaused;
+    if (raw.contains('payment') || raw.contains('withdraw')) {
+      return NotificationType.paymentReceived;
+    }
+    return NotificationType.newOrder;
+  }
 }
