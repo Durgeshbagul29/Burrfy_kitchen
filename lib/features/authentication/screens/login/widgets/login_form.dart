@@ -149,13 +149,6 @@ class LoginForm extends StatelessWidget {
               onPressed: controller.login,
             ),
           ),
-          const SizedBox(height: AppSizes.sm),
-          AppButton(
-            label: AppText.useDemoCredentials,
-            type: AppButtonType.text,
-            expand: true,
-            onPressed: controller.fillDemoCredentials,
-          ),
           const SizedBox(height: AppSizes.lg),
 
           // Partner support footer

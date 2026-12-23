@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:burrfy_kitchen/core/layout/navigation_controller.dart';
+import 'package:burrfy_kitchen/core/network/api_exceptions.dart';
 import 'package:burrfy_kitchen/core/routes/app_routes.dart';
-import 'package:burrfy_kitchen/core/services/auth_session_service.dart';
 import 'package:burrfy_kitchen/core/services/local_storage_service.dart';
-import 'package:burrfy_kitchen/core/utils/constants/app_constants.dart';
+import 'package:burrfy_kitchen/core/services/push_notification_service.dart';
 import 'package:burrfy_kitchen/core/utils/popups/loaders.dart';
+import '../models/auth_models.dart';
+import '../repositories/auth_repository.dart';
 
 class LoginController extends GetxController {
   static LoginController get instance => Get.find<LoginController>();
@@ -20,15 +22,7 @@ class LoginController extends GetxController {
   final password = TextEditingController();
   final loginFormKey = GlobalKey<FormState>();
 
-  String _savedEmail = 'spicegarden@burrfy.com';
-  String _savedPassword = 'Password@123';
-
-  @override
-  void onInit() {
-    super.onInit();
-    email.text = _savedEmail;
-    password.text = _savedPassword;
-  }
+  String _savedEmail = '';
 
   void clearFormErrors() {
     autoValidateMode.value = AutovalidateMode.disabled;
@@ -36,14 +30,7 @@ class LoginController extends GetxController {
     final currentPassword = password.text;
     loginFormKey.currentState?.reset();
     email.text = currentEmail.isNotEmpty ? currentEmail : _savedEmail;
-    password.text =
-        currentPassword.isNotEmpty ? currentPassword : _savedPassword;
-  }
-
-  void fillDemoCredentials() {
-    email.text = 'spicegarden@burrfy.com';
-    password.text = 'Password@123';
-    autoValidateMode.value = AutovalidateMode.disabled;
+    password.text = currentPassword;
   }
 
   void onPartnerSupportTap() {
@@ -59,35 +46,46 @@ class LoginController extends GetxController {
 
     isLoading.value = true;
     try {
-      await Future<void>.delayed(AppConstants.mockDelay);
-
       final trimmedEmail = email.text.trim();
-      if (rememberMe.value) {
-        _savedEmail = trimmedEmail;
-        _savedPassword = password.text.trim();
-      } else {
-        _savedEmail = '';
-        _savedPassword = '';
-      }
+      final trimmedPassword = password.text.trim();
 
       if (Get.isRegistered<LocalStorageService>()) {
         final localStorage = Get.find<LocalStorageService>();
         await localStorage.init();
-        await localStorage.setOnboardingCompleted(true);
       }
 
-      if (Get.isRegistered<AuthSessionService>()) {
-        final sessionService = Get.find<AuthSessionService>();
-        final sessionDuration = rememberMe.value
-            ? const Duration(days: 30)
-            : const Duration(days: 1);
-        final token =
-            'burrfy_session_${DateTime.now().toUtc().millisecondsSinceEpoch}';
-        await sessionService.saveSession(
-          token: token,
-          expiresAt: DateTime.now().toUtc().add(sessionDuration),
+      final sessionDuration = rememberMe.value
+          ? const Duration(days: 30)
+          : const Duration(days: 1);
+      final pushService = PushNotificationService();
+      final device = await pushService.getDeviceIdentity();
+      final fcmToken = await pushService.getAndCacheFcmToken();
+
+      final authRepo = Get.find<AuthRepository>();
+      await authRepo.login(
+        LoginRequest(
           email: trimmedEmail,
-        );
+          password: trimmedPassword,
+          deviceId: device.deviceId,
+          deviceName: device.deviceName,
+          fcmToken: fcmToken,
+        ),
+        fallbackSessionDuration: sessionDuration,
+      );
+
+      // Fetch full kitchen profile, modules, settings, and image base_urls.
+      try {
+        await authRepo.fetchAndSaveMe();
+      } catch (_) {
+        // Keep login flow resilient if /kitchen/me fails transiently.
+      }
+
+      await pushService.syncFcmTokenWithBackend(tokenOverride: fcmToken);
+
+      _savedEmail = rememberMe.value ? trimmedEmail : '';
+
+      if (Get.isRegistered<LocalStorageService>()) {
+        await Get.find<LocalStorageService>().setOnboardingCompleted(true);
       }
 
       if (Get.isRegistered<NavigationController>()) {
@@ -98,7 +96,23 @@ class LoginController extends GetxController {
         message: 'Signed in as $trimmedEmail',
       );
       Get.offAllNamed(Routes.shell);
-    } catch (e) {
+    } on UnauthorizedException catch (e) {
+      final normalized = e.message.trim().toLowerCase().replaceAll('.', '');
+      final isGeneric = normalized.isEmpty ||
+          normalized == 'unauthorized' ||
+          normalized == 'your session has expired please sign in again';
+      AppLoaders.errorSnackBar(
+        title: 'Invalid Credentials',
+        message: isGeneric
+            ? 'The email or password you entered is incorrect. Please try again.'
+            : e.message,
+      );
+    } on ApiException catch (e) {
+      AppLoaders.errorSnackBar(
+        title: 'Sign in failed',
+        message: e.message,
+      );
+    } catch (_) {
       AppLoaders.errorSnackBar(
         title: 'Sign in failed',
         message: 'Please check your credentials and try again.',

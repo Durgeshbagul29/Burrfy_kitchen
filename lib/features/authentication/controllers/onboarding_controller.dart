@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 
 import 'package:burrfy_kitchen/core/layout/navigation_controller.dart';
 import 'package:burrfy_kitchen/core/routes/app_routes.dart';
+import 'package:burrfy_kitchen/core/services/auth_session_service.dart';
 import 'package:burrfy_kitchen/core/services/local_storage_service.dart';
 import 'package:burrfy_kitchen/core/utils/constants/app_constants.dart';
 
@@ -53,7 +54,9 @@ class OnBoardingController extends GetxController {
     if (Get.isRegistered<NavigationController>()) {
       Get.find<NavigationController>().resetToDashboard();
     }
-    Get.offAllNamed(Routes.shell);
+    final isAuthenticated = Get.isRegistered<AuthSessionService>() &&
+        Get.find<AuthSessionService>().isAuthenticated.value;
+    Get.offAllNamed(isAuthenticated ? Routes.shell : Routes.login);
   }
 
   @override
