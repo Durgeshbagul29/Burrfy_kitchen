@@ -1,11 +1,14 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get/get.dart';
 
+import '../layout/navigation_controller.dart';
+import '../routes/app_routes.dart';
 import 'local_storage_service.dart';
 
 /// Manages the authenticated session using secure token storage.
 ///
-/// Login state is derived strictly from a valid, non-expired token.
+/// Login state is derived strictly from a valid, non-expired token AND
+/// persisted local user metadata.
 class AuthSessionService extends GetxService {
   AuthSessionService({
     FlutterSecureStorage? secureStorage,
@@ -22,16 +25,18 @@ class AuthSessionService extends GetxService {
   LocalStorageService get _localStorage =>
       _localStorageOverride ?? Get.find<LocalStorageService>();
 
-  /// Reactive authentication state derived from token validation.
+  /// Reactive authentication state derived from token and local user data validation.
   final isAuthenticated = false.obs;
 
-  /// Reads and validates any persisted token without making unnecessary API calls.
+  /// Reads and validates any persisted token and local user data.
   Future<bool> restoreAndValidateSession() async {
     try {
+      await _localStorage.init();
       final token = await _secureStorage.read(key: _keyAuthToken);
       final expiresAtRaw = await _secureStorage.read(key: _keyTokenExpiresAt);
 
-      if (!_isTokenValid(token, expiresAtRaw)) {
+      if (!_isTokenValid(token, expiresAtRaw) ||
+          !_localStorage.hasUserSessionData) {
         await clearSession();
         return false;
       }
@@ -51,6 +56,10 @@ class AuthSessionService extends GetxService {
     String? email,
     String? name,
     String? restaurantId,
+    String? userType,
+    String? role,
+    List<String>? modules,
+    String? zoneWiseTopic,
   }) async {
     final trimmedToken = token.trim();
     final utcExpiry = expiresAt.toUtc();
@@ -60,6 +69,7 @@ class AuthSessionService extends GetxService {
     }
 
     try {
+      await _localStorage.init();
       await _secureStorage.write(key: _keyAuthToken, value: trimmedToken);
       await _secureStorage.write(
         key: _keyTokenExpiresAt,
@@ -69,6 +79,10 @@ class AuthSessionService extends GetxService {
         email: email,
         name: name,
         restaurantId: restaurantId,
+        userType: userType,
+        role: role,
+        modules: modules,
+        zoneWiseTopic: zoneWiseTopic,
       );
       isAuthenticated.value = true;
     } catch (_) {
@@ -77,7 +91,7 @@ class AuthSessionService extends GetxService {
     }
   }
 
-  /// Returns the current token only if the session is valid, or null otherwise.
+  /// Returns the current token only if the session and local user data are valid, or null otherwise.
   Future<String?> getValidToken() async {
     final valid = await restoreAndValidateSession();
     if (!valid) return null;
@@ -97,8 +111,20 @@ class AuthSessionService extends GetxService {
     } catch (_) {
       // Fail safely on secure storage delete errors.
     }
+    await _localStorage.init();
     await _localStorage.clearUserInfo();
     isAuthenticated.value = false;
+  }
+
+  /// Clears the session and redirects the user to [Routes.login].
+  Future<void> forceLogout() async {
+    await clearSession();
+    if (Get.isRegistered<NavigationController>()) {
+      Get.find<NavigationController>().resetToDashboard();
+    }
+    if (Get.key.currentState != null && Get.currentRoute != Routes.login) {
+      Get.offAllNamed(Routes.login);
+    }
   }
 
   bool _isTokenValid(String? token, String? expiresAtRaw) {
