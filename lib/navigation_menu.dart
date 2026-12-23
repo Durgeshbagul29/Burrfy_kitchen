@@ -8,9 +8,9 @@ import 'core/layout/navigation_controller.dart';
 import 'core/utils/constants/app_text.dart';
 import 'core/widgets/app_snackbar.dart';
 import 'features/dashboard/screens/dashboard_screen.dart';
-import 'features/orders/screens/orders_screen.dart';
-import 'features/profile/screens/profile_screen.dart';
-import 'features/tiffin/screens/tiffin_screen.dart';
+import 'features/orders/screens/orders/orders_screen.dart';
+import 'features/profile/screens/profile/profile_screen.dart';
+import 'features/tiffin/screens/tiffin/tiffin_screen.dart';
 
 /// Hosts bottom-navigation tabs: Dashboard, Orders, Tiffins, Profile.
 class NavigationMenu extends StatelessWidget {
@@ -46,6 +46,7 @@ class NavigationMenu extends StatelessWidget {
         }
       },
       child: Scaffold(
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         extendBody: true,
         body: Obx(() {
           final safeIndex = nav.index.value.clamp(0, _screens.length - 1);

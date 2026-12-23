@@ -39,10 +39,12 @@ class DashboardScreen extends StatelessWidget {
         isDark ? const Color(0xFF32241C) : const Color(0xFFF1CFC0);
     final topInset = MediaQuery.paddingOf(context).top;
 
-    return SafeArea(
-      top: false,
-      child: Column(
-        children: [
+    return Scaffold(
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      body: SafeArea(
+        top: false,
+        child: Column(
+          children: [
           if (topInset > 0)
             Container(
               height: topInset,
@@ -134,6 +136,7 @@ class DashboardScreen extends StatelessWidget {
           ),
         ],
       ),
+    ),
     );
   }
 }

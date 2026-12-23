@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 
-/// Preserves state for all tab children like an [IndexedStack] while animating
-/// smoothly between tabs using hardware-composited slide and fade transitions.
+/// Lazily mounts tab children and preserves their state across switches without
+/// remounting subtrees or letting the previous tab bleed through.
 class AnimatedTabView extends StatefulWidget {
   const AnimatedTabView({
     super.key,
     required this.currentIndex,
     required this.children,
-    this.duration = const Duration(milliseconds: 340),
-    this.curve = Curves.fastOutSlowIn,
+    this.duration = const Duration(milliseconds: 220),
+    this.curve = Curves.easeOutCubic,
   });
 
   final int currentIndex;
@@ -22,56 +22,80 @@ class AnimatedTabView extends StatefulWidget {
 
 class _AnimatedTabViewState extends State<AnimatedTabView>
     with SingleTickerProviderStateMixin {
+  static const Animation<Offset> _identitySlide =
+      AlwaysStoppedAnimation<Offset>(Offset.zero);
+  static const Animation<double> _identityOpacity =
+      AlwaysStoppedAnimation<double>(1.0);
+
   late final AnimationController _controller;
-  late Animation<double> _animation;
+  late CurvedAnimation _curvedAnimation;
   late Animation<Offset> _inSlide;
-  late Animation<Offset> _outSlide;
+  late Animation<double> _inOpacity;
   late int _currentIndex;
-  int? _previousIndex;
+  final Set<int> _activatedIndices = <int>{};
   double _direction = 1.0;
 
   @override
   void initState() {
     super.initState();
-    _currentIndex = widget.currentIndex.clamp(0, widget.children.length - 1);
+    _currentIndex = _safeIndex(widget.currentIndex);
+    if (widget.children.isNotEmpty) {
+      _activatedIndices.add(_currentIndex);
+    }
     _controller = AnimationController(vsync: this, duration: widget.duration)
-      ..value = 1.0
-      ..addStatusListener((status) {
-        if (status == AnimationStatus.completed && _previousIndex != null) {
-          setState(() => _previousIndex = null);
-        }
-      });
+      ..value = 1.0;
+    _curvedAnimation = CurvedAnimation(
+      parent: _controller,
+      curve: widget.curve,
+    );
     _setupAnimations();
   }
 
+  int _safeIndex(int index) {
+    if (widget.children.isEmpty) return 0;
+    return index.clamp(0, widget.children.length - 1);
+  }
+
   void _setupAnimations() {
-    _animation = CurvedAnimation(parent: _controller, curve: widget.curve);
     _inSlide = Tween<Offset>(
-      begin: Offset(0.08 * _direction, 0),
+      begin: Offset(0.03 * _direction, 0),
       end: Offset.zero,
-    ).animate(_animation);
-    _outSlide = Tween<Offset>(
-      begin: Offset.zero,
-      end: Offset(-0.04 * _direction, 0),
-    ).animate(_animation);
+    ).animate(_curvedAnimation);
+    _inOpacity = Tween<double>(
+      begin: 0.35,
+      end: 1.0,
+    ).animate(_curvedAnimation);
   }
 
   @override
   void didUpdateWidget(covariant AnimatedTabView oldWidget) {
     super.didUpdateWidget(oldWidget);
     var needsSetup = false;
+
     if (oldWidget.duration != widget.duration) {
       _controller.duration = widget.duration;
     }
+
     if (oldWidget.curve != widget.curve) {
+      _curvedAnimation.dispose();
+      _curvedAnimation = CurvedAnimation(
+        parent: _controller,
+        curve: widget.curve,
+      );
       needsSetup = true;
     }
 
-    final nextIndex = widget.currentIndex.clamp(0, widget.children.length - 1);
+    if (widget.children.length < oldWidget.children.length) {
+      _activatedIndices.removeWhere((i) => i >= widget.children.length);
+    }
+
+    final nextIndex = _safeIndex(widget.currentIndex);
     if (nextIndex != _currentIndex) {
-      _previousIndex = _currentIndex;
       _direction = nextIndex > _currentIndex ? 1.0 : -1.0;
       _currentIndex = nextIndex;
+      if (widget.children.isNotEmpty) {
+        _activatedIndices.add(_currentIndex);
+      }
       needsSetup = true;
       _controller.forward(from: 0);
     }
@@ -83,44 +107,49 @@ class _AnimatedTabViewState extends State<AnimatedTabView>
 
   @override
   void dispose() {
+    _curvedAnimation.dispose();
     _controller.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final isTransitioning = _previousIndex != null && _controller.isAnimating;
+    final backgroundColor = Theme.of(context).scaffoldBackgroundColor;
 
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        for (int i = 0; i < widget.children.length; i++)
-          if (i != _currentIndex && (!isTransitioning || i != _previousIndex))
+    return ColoredBox(
+      color: backgroundColor,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          for (int i = 0; i < widget.children.length; i++)
             Offstage(
-              offstage: true,
+              key: ValueKey<int>(i),
+              offstage: i != _currentIndex,
               child: TickerMode(
-                enabled: false,
-                child: RepaintBoundary(child: widget.children[i]),
+                enabled: i == _currentIndex,
+                child: IgnorePointer(
+                  ignoring: i != _currentIndex,
+                  child: RepaintBoundary(
+                    child: ColoredBox(
+                      color: backgroundColor,
+                      child: SlideTransition(
+                        position:
+                            i == _currentIndex ? _inSlide : _identitySlide,
+                        child: FadeTransition(
+                          opacity:
+                              i == _currentIndex ? _inOpacity : _identityOpacity,
+                          child: _activatedIndices.contains(i)
+                              ? widget.children[i]
+                              : const SizedBox.shrink(),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
               ),
             ),
-        if (isTransitioning)
-          IgnorePointer(
-            child: SlideTransition(
-              position: _outSlide,
-              child: RepaintBoundary(child: widget.children[_previousIndex!]),
-            ),
-          ),
-        if (isTransitioning)
-          FadeTransition(
-            opacity: _animation,
-            child: SlideTransition(
-              position: _inSlide,
-              child: RepaintBoundary(child: widget.children[_currentIndex]),
-            ),
-          )
-        else
-          RepaintBoundary(child: widget.children[_currentIndex]),
-      ],
+        ],
+      ),
     );
   }
 }

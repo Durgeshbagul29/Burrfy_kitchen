@@ -10,7 +10,7 @@ class AppDeviceHelpers {
 
   /// Hide keyboard if open.
   static void hideKeyboard(BuildContext context) {
-    FocusScope.of(context).requestFocus(FocusNode());
+    FocusScope.of(context).unfocus();
   }
 
   /// Set status bar color.

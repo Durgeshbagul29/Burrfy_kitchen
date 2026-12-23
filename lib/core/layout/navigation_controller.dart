@@ -22,11 +22,14 @@ class NavigationController extends GetxController {
   DateTime? _lastBackPressTime;
 
   void go(int i) {
+    if (i < 0 || i >= navItems.length) return;
+    if (index.value == i) return;
     index.value = i;
     _lastBackPressTime = null;
   }
 
   void resetToDashboard() {
+    if (index.value == 0) return;
     index.value = 0;
     _lastBackPressTime = null;
   }

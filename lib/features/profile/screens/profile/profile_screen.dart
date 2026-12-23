@@ -19,8 +19,10 @@ class ProfileScreen extends GetView<ProfileController> {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Obx(() {
+    return Scaffold(
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      body: SafeArea(
+        child: Obx(() {
         if (controller.isLoading.value && controller.profile.value == null) {
           return const ProfileShimmer();
         }
@@ -106,6 +108,7 @@ class ProfileScreen extends GetView<ProfileController> {
           ),
         );
       }),
+    ),
     );
   }
 }

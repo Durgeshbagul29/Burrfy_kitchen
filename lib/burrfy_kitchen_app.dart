@@ -32,6 +32,8 @@ class BurrfyKitchenApp extends StatelessWidget {
       },
       initialBinding: AppBinding(),
       initialRoute: initialRoute,
+      defaultTransition: Transition.cupertino,
+      transitionDuration: const Duration(milliseconds: 260),
       getPages: AppPages.pages,
     );
   }

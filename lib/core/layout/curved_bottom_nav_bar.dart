@@ -35,15 +35,21 @@ class _CurvedBottomNavBarState extends State<CurvedBottomNavBar>
   static const double _innerPadV = 6.0;
 
   late final AnimationController _controller;
+  late CurvedAnimation _curvedAnimation;
   late Animation<double> _positionAnim;
-  double _currentPosition = 0;
 
   @override
   void initState() {
     super.initState();
-    _currentPosition = widget.currentIndex.toDouble();
+    final initial = widget.items.isEmpty
+        ? 0.0
+        : widget.currentIndex.clamp(0, widget.items.length - 1).toDouble();
     _controller = AnimationController(vsync: this, duration: widget.duration);
-    _positionAnim = AlwaysStoppedAnimation<double>(_currentPosition);
+    _curvedAnimation = CurvedAnimation(
+      parent: _controller,
+      curve: widget.curve,
+    );
+    _positionAnim = AlwaysStoppedAnimation<double>(initial);
   }
 
   @override
@@ -52,23 +58,34 @@ class _CurvedBottomNavBarState extends State<CurvedBottomNavBar>
     if (oldWidget.duration != widget.duration) {
       _controller.duration = widget.duration;
     }
-    if (oldWidget.currentIndex != widget.currentIndex) {
-      _animateTo(widget.currentIndex.toDouble());
+    if (oldWidget.curve != widget.curve) {
+      final current = _positionAnim.value;
+      _curvedAnimation.dispose();
+      _curvedAnimation = CurvedAnimation(
+        parent: _controller,
+        curve: widget.curve,
+      );
+      _positionAnim = AlwaysStoppedAnimation<double>(current);
+    }
+    if (oldWidget.currentIndex != widget.currentIndex && widget.items.isNotEmpty) {
+      _animateTo(
+        widget.currentIndex.clamp(0, widget.items.length - 1).toDouble(),
+      );
     }
   }
 
   void _animateTo(double target) {
     final start = _positionAnim.value;
+    if (start == target) return;
     _positionAnim = Tween<double>(begin: start, end: target).animate(
-      CurvedAnimation(parent: _controller, curve: widget.curve),
-    )..addListener(() {
-        _currentPosition = _positionAnim.value;
-      });
+      _curvedAnimation,
+    );
     _controller.forward(from: 0);
   }
 
   @override
   void dispose() {
+    _curvedAnimation.dispose();
     _controller.dispose();
     super.dispose();
   }
