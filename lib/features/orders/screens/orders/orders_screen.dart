@@ -64,16 +64,6 @@ class _OrdersScreenState extends State<OrdersScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Orders'),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: AppSizes.sm),
-            child: IconButton.filledTonal(
-              tooltip: 'Refresh',
-              onPressed: controller.load,
-              icon: const Icon(Icons.refresh_rounded),
-            ),
-          ),
-        ],
       ),
       body: SafeArea(
         top: false,

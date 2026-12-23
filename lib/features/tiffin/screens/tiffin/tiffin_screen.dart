@@ -65,12 +65,6 @@ class _TiffinScreenState extends State<TiffinScreen> {
       appBar: AppBar(
         title: const Text('Tiffin Subscriptions'),
         actions: [
-          IconButton.filledTonal(
-            tooltip: 'Refresh',
-            onPressed: controller.load,
-            icon: const Icon(Icons.refresh_rounded),
-          ),
-          const SizedBox(width: AppSizes.xs),
           Padding(
             padding: const EdgeInsets.only(right: AppSizes.sm + AppSizes.xs),
             child: AppButton(
