@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
-import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
 import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import 'package:burrfy_kitchen/core/widgets/app_button.dart';
 import '../../../controllers/profile_controller.dart';
@@ -59,14 +57,9 @@ class ProfileHeaderCard extends StatelessWidget {
                       children: [
                         Text(
                           profile.name,
-                          style: theme.textTheme.titleLarge
-                              ?.copyWith(fontWeight: FontWeight.w800),
-                        ),
-                        const SizedBox(height: AppSizes.xs),
-                        Text(
-                          'Shop ID: ${profile.id}',
-                          style: theme.textTheme.bodyMedium
-                              ?.copyWith(color: AppColors.textSecondary),
+                          style: theme.textTheme.titleLarge?.copyWith(
+                            fontWeight: FontWeight.w800,
+                          ),
                         ),
                       ],
                     ),

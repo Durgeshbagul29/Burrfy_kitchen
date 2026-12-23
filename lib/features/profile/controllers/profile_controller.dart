@@ -36,6 +36,13 @@ class ProfileController extends GetxController {
   final shopGstNoController = TextEditingController();
   final shopAadharController = TextEditingController();
 
+  // Edit Shop image/document local file paths
+  final selectedLogoPath = RxnString();
+  final selectedCoverPath = RxnString();
+  final selectedAadharFrontPath = RxnString();
+  final selectedAadharBackPath = RxnString();
+  final selectedFoodLicenseDocPath = RxnString();
+
   @override
   void onInit() {
     super.onInit();
@@ -69,7 +76,16 @@ class ProfileController extends GetxController {
     shopFoodLicenceController.text = p.foodLicenceNo ?? '';
     shopGstNoController.text = p.gstNo ?? '';
     shopAadharController.text = p.aadharNumber ?? '';
+    clearSelectedShopFiles();
     Get.toNamed(Routes.editProfile);
+  }
+
+  void clearSelectedShopFiles() {
+    selectedLogoPath.value = null;
+    selectedCoverPath.value = null;
+    selectedAadharFrontPath.value = null;
+    selectedAadharBackPath.value = null;
+    selectedFoodLicenseDocPath.value = null;
   }
 
   String? validateRequired(String? v, String label) =>
@@ -91,10 +107,16 @@ class ProfileController extends GetxController {
         foodLicenceNo: shopFoodLicenceController.text.trim(),
         gstNo: shopGstNoController.text.trim(),
         aadharNumber: shopAadharController.text.trim(),
+        imagePath: selectedLogoPath.value,
+        photoPath: selectedCoverPath.value,
+        aadharFrontPath: selectedAadharFrontPath.value,
+        aadharBackPath: selectedAadharBackPath.value,
+        foodLicenseDocumentPath: selectedFoodLicenseDocPath.value,
       ),
       showSuccessSnackbar: false,
     );
     if (ok) {
+      clearSelectedShopFiles();
       if (Get.isSnackbarOpen) Get.closeCurrentSnackbar();
       Get.back<void>();
       AppSnackbar.success('Saved', 'Kitchen data updated successfully!');

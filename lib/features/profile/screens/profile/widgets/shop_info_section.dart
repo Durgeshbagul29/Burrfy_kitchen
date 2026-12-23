@@ -19,7 +19,6 @@ class ShopInfoSection extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          InfoRow(label: 'Shop ID', value: profile.id),
           InfoRow(label: 'Shop Name', value: profile.name),
           InfoRow(label: 'Phone', value: profile.phone),
           if (profile.email.isNotEmpty)
