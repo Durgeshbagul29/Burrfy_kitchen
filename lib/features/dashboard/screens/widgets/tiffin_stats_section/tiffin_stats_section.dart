@@ -8,7 +8,7 @@ import 'package:burrfy_kitchen/core/utils/helpers/responsive_helper.dart';
 import 'package:burrfy_kitchen/core/widgets/app_card.dart';
 import 'package:burrfy_kitchen/core/widgets/app_stat_card.dart';
 import 'package:burrfy_kitchen/features/tiffin/controllers/tiffin_controller.dart';
-import 'package:burrfy_kitchen/features/tiffin/models/subscription_model.dart';
+import 'package:burrfy_kitchen/features/tiffin/models/subscription_enums.dart';
 
 class TiffinStatsSection extends StatelessWidget {
   const TiffinStatsSection({super.key});

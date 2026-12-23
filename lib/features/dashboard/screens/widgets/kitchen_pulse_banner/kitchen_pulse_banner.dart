@@ -8,7 +8,8 @@ import 'package:burrfy_kitchen/core/utils/formatters/price_formatter.dart';
 import 'package:burrfy_kitchen/features/orders/controllers/orders_controller.dart';
 import 'package:burrfy_kitchen/features/orders/models/order_model.dart';
 import 'package:burrfy_kitchen/features/tiffin/controllers/tiffin_controller.dart';
-import 'package:burrfy_kitchen/features/tiffin/models/subscription_model.dart';
+import 'package:burrfy_kitchen/features/tiffin/models/subscription_enums.dart';
+import 'pulse_metric.dart';
 
 class KitchenPulseBanner extends StatelessWidget {
   const KitchenPulseBanner({super.key});
@@ -123,7 +124,7 @@ class KitchenPulseBanner extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  _PulseMetric(
+                  PulseMetric(
                     icon: Icons.receipt_long_rounded,
                     label: 'Active Orders',
                     value: '$activeOrders',
@@ -135,7 +136,7 @@ class KitchenPulseBanner extends StatelessWidget {
                         horizontal: AppSizes.sm + AppSizes.xs),
                     color: Colors.white.withValues(alpha: 0.22),
                   ),
-                  _PulseMetric(
+                  PulseMetric(
                     icon: Icons.lunch_dining_rounded,
                     label: 'Active Tiffins',
                     value: '$activeTiffins',
@@ -147,53 +148,5 @@ class KitchenPulseBanner extends StatelessWidget {
         ),
       );
     });
-  }
-}
-
-class _PulseMetric extends StatelessWidget {
-  const _PulseMetric({
-    required this.icon,
-    required this.label,
-    required this.value,
-  });
-
-  final IconData icon;
-  final String label;
-  final String value;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Expanded(
-      child: Row(
-        children: [
-          Icon(icon, color: Colors.white, size: AppSizes.iconMd - AppSizes.xs),
-          const SizedBox(width: AppSizes.sm),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  value,
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w800,
-                    height: 1.1,
-                  ),
-                ),
-                Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.labelSmall?.copyWith(
-                    color: Colors.white.withValues(alpha: 0.85),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
   }
 }
