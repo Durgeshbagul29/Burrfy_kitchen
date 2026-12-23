@@ -67,12 +67,21 @@ class ProductRequest {
         'discount': discount.toString(),
         'discount_type': discountType,
         'veg': veg.toString(),
-        'available_time_starts': availableTimeStarts,
-        'available_time_ends': availableTimeEnds,
+        'available_time_starts': _formatTimeHm(availableTimeStarts),
+        'available_time_ends': _formatTimeHm(availableTimeEnds),
         'status': status.toString(),
         'addon_ids': addonIds.isNotEmpty ? addonIds.join(',') : '',
         'attribute_id': jsonEncode(attributeIds),
         'variations': jsonEncode(variations.map((v) => v.toJson()).toList()),
         'translations': jsonEncode(translations.map((t) => t.toJson()).toList()),
       };
+
+  static String _formatTimeHm(String time) {
+    final trimmed = time.trim();
+    final parts = trimmed.split(':');
+    if (parts.length >= 2) {
+      return '${parts[0].padLeft(2, '0')}:${parts[1].padLeft(2, '0')}';
+    }
+    return trimmed;
+  }
 }

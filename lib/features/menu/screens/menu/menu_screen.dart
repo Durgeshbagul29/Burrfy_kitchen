@@ -9,8 +9,8 @@ import '../../models/product_model.dart';
 import 'tabs/addons/addons_tab.dart';
 import 'tabs/addons/widgets/addon_form_sheet.dart';
 import 'tabs/items/items_tab.dart';
+import 'tabs/items/product_form_screen.dart';
 import 'tabs/items/widgets/product_details_sheet.dart';
-import 'tabs/items/widgets/product_form_sheet.dart';
 import 'tabs/reviews/reviews_tab.dart';
 import 'widgets/categories_sheet.dart';
 
@@ -88,14 +88,14 @@ class _MenuScreenState extends State<MenuScreen>
   Future<void> _openCreateProduct() async {
     if (c.categories.isEmpty) await c.loadCategories();
     if (!mounted) return;
-    await ProductFormSheet.show(context, controller: c);
+    await ProductFormScreen.open(context, controller: c);
   }
 
   Future<void> _openEditProduct(ProductModel product) async {
     if (c.categories.isEmpty) await c.loadCategories();
     final fresh = await c.fetchProductDetails(product.id) ?? product;
     if (!mounted) return;
-    await ProductFormSheet.show(context, controller: c, existing: fresh);
+    await ProductFormScreen.open(context, controller: c, existing: fresh);
   }
 
   Future<void> _openProductDetails(ProductModel product) async {

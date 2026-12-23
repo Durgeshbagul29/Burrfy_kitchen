@@ -136,15 +136,13 @@ class ApiMenuRepository implements MenuRepository {
     int productId,
     ProductRequest request,
   ) async {
-    final res = request.imagePath != null
-        ? await _service.updateProductMultipart(productId, request)
-        : await _service.updateProductLegacy(request);
+    final res = await _service.updateProductMultipart(productId, request);
     return res.data!;
   }
 
   @override
   Future<void> toggleProductStatus(int productId, int status) async {
-    await _service.toggleProductStatus(productId, status);
+    await _service.toggleProductStatusLegacy(productId, status);
   }
 
   @override

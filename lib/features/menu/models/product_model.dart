@@ -53,6 +53,33 @@ class ProductModel {
   bool get isAvailable => status == 1;
   bool get isVeg => veg == 1;
 
+  ProductModel copyWith({
+    int? status,
+  }) =>
+      ProductModel(
+        id: id,
+        name: name,
+        description: description,
+        price: price,
+        categoryId: categoryId,
+        subCategoryId: subCategoryId,
+        foodQty: foodQty,
+        discount: discount,
+        discountType: discountType,
+        veg: veg,
+        status: status ?? this.status,
+        availableTimeStarts: availableTimeStarts,
+        availableTimeEnds: availableTimeEnds,
+        image: image,
+        avgRating: avgRating,
+        ratingCount: ratingCount,
+        ratingBreakdown: ratingBreakdown,
+        addonIds: addonIds,
+        attributeIds: attributeIds,
+        variations: variations,
+        translations: translations,
+      );
+
   double get discountedPrice {
     if (discount <= 0) return price;
     if (discountType == 'percent') {

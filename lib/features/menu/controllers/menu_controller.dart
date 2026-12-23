@@ -35,6 +35,7 @@ class KitchenMenuController extends GetxController {
   final hasMoreProducts = false.obs;
   final totalProducts = 0.obs;
   int _productsOffset = 1;
+  final Set<int> _togglingProductIds = <int>{};
 
   // Product filters
   final selectedCategoryId = 'all'.obs;
@@ -267,23 +268,38 @@ class KitchenMenuController extends GetxController {
   }
 
   Future<bool> toggleProductStatus(ProductModel product, bool active) async {
-    isProductSaving.value = true;
+    if (_togglingProductIds.contains(product.id)) return false;
+    final index = products.indexWhere((p) => p.id == product.id);
+    final previousStatus = index != -1 ? products[index].status : product.status;
+    final nextStatus = active ? 1 : 0;
+    if (previousStatus == nextStatus) return true;
+
+    _togglingProductIds.add(product.id);
+    if (index != -1) {
+      products[index] = products[index].copyWith(status: nextStatus);
+    }
+
     try {
-      await _repo.toggleProductStatus(product.id, active ? 1 : 0);
-      AppSnackbar.success(
-        active ? 'Item enabled' : 'Item disabled',
-        '${product.name} is now ${active ? 'available' : 'hidden'}.',
-      );
-      await loadProducts();
+      await _repo.toggleProductStatus(product.id, nextStatus);
       return true;
     } on ApiException catch (e) {
+      final revertIdx = products.indexWhere((p) => p.id == product.id);
+      if (revertIdx != -1) {
+        products[revertIdx] =
+            products[revertIdx].copyWith(status: previousStatus);
+      }
       AppSnackbar.error('Update failed', e.message);
       return false;
     } catch (_) {
+      final revertIdx = products.indexWhere((p) => p.id == product.id);
+      if (revertIdx != -1) {
+        products[revertIdx] =
+            products[revertIdx].copyWith(status: previousStatus);
+      }
       AppSnackbar.error('Update failed', 'Could not update item status.');
       return false;
     } finally {
-      isProductSaving.value = false;
+      _togglingProductIds.remove(product.id);
     }
   }
 

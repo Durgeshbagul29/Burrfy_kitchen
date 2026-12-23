@@ -174,7 +174,10 @@ class MenuService {
   }
 
   Future<ApiResponse<void>> deleteProduct(dynamic productId) {
-    return _client.delete<void>(ApiEndpoints.deleteProduct(productId));
+    return _client.post<void>(
+      ApiEndpoints.deleteProduct(productId),
+      data: const <String, dynamic>{'_method': 'DELETE'},
+    );
   }
 
   Future<ApiResponse<void>> deleteProductLegacy(dynamic productId) {
