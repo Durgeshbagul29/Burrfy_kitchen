@@ -1,5 +1,7 @@
 import 'package:get/get.dart';
 
+import '../config/app_config.dart';
+import '../network/api_client.dart';
 import '../routes/app_routes.dart';
 import '../services/auth_session_service.dart';
 import '../services/local_storage_service.dart';
@@ -30,11 +32,15 @@ class StartupController extends GetxController {
 
   /// Registers core storage/session services once and resolves the initial route.
   static Future<String> bootstrap() async {
+    AppConfig.validate();
     if (!Get.isRegistered<LocalStorageService>()) {
       Get.put(LocalStorageService(), permanent: true);
     }
     if (!Get.isRegistered<AuthSessionService>()) {
       Get.put(AuthSessionService(), permanent: true);
+    }
+    if (!Get.isRegistered<ApiClient>()) {
+      Get.put(ApiClient(), permanent: true);
     }
     final controller = Get.isRegistered<StartupController>()
         ? Get.find<StartupController>()
@@ -71,8 +77,7 @@ class StartupController extends GetxController {
     } else if (hasValidSession) {
       _resolvedInitialRoute = Routes.shell;
     } else {
-      // Guest mode: allow direct entry to main home without forcing login.
-      _resolvedInitialRoute = Routes.shell;
+      _resolvedInitialRoute = Routes.login;
     }
 
     return _resolvedInitialRoute!;
