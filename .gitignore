@@ -7,4 +7,21 @@ build/
 *.iml
 pubspec.lock
 lib/core/utils/constants/app_constants.dart
+lib/core/config/app_config.dart
+Kitchen-App-APIs.postman_collection.json
+Kitchen-App-APIs.postman_environment.json
+
+# Environment and local secret configuration files
+.env
+.env.*
+!.env.example
+*.env.local
+secrets/
+*.key
+*.pem
+*.p12
+*.jks
+google-services.json
+GoogleService-Info.plist
+
 
