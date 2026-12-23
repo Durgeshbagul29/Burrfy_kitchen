@@ -1,10 +1,10 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
 import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
 import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import 'package:burrfy_kitchen/core/utils/formatters/price_formatter.dart';
 import 'package:burrfy_kitchen/core/widgets/app_button.dart';
+import 'package:burrfy_kitchen/core/widgets/app_cached_image.dart';
 import 'package:burrfy_kitchen/core/widgets/app_card.dart';
 import 'package:burrfy_kitchen/core/widgets/app_status_badge.dart';
 import '../../../../../models/product_model.dart';
@@ -109,13 +109,9 @@ class ProductDetailsSheet extends StatelessWidget {
                   borderRadius: BorderRadius.circular(AppSizes.cardRadiusMd),
                   child: AspectRatio(
                     aspectRatio: 16 / 9,
-                    child: CachedNetworkImage(
-                      imageUrl: product.image!,
+                    child: AppCachedImage(
+                      imageUrl: product.image,
                       fit: BoxFit.cover,
-                      errorWidget: (_, __, ___) => Container(
-                        color: theme.dividerColor.withValues(alpha: 0.2),
-                        child: const Icon(Icons.broken_image_outlined),
-                      ),
                     ),
                   ),
                 ),
