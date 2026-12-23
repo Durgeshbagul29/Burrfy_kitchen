@@ -97,7 +97,6 @@ class AppText {
   static const String signIn = 'Sign In';
   static const String needPartnerAccount = 'Need a partner account? ';
   static const String contactSupport = 'Contact Support';
-  static const String useDemoCredentials = 'Fill Demo Credentials';
 
   // Forgot & Reset Password
   static const String forgetPasswordTitle = 'Forgot Password?';
