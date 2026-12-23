@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 
-import 'package:burrfy_kitchen/core/config/app_config.dart';
+import 'package:burrfy_kitchen/core/utils/helpers/image_url_helper.dart';
 
 class KycDocumentData {
   const KycDocumentData({
@@ -170,13 +170,9 @@ class ShopProfileModel {
       address: (data['address'] ?? '').toString(),
       contact: (data['phone'] ?? data['contact'] ?? '').toString(),
       email: _nonEmpty(data['email']),
-      logoUrl: _resolveImageUrl(
-        _nonEmpty(data['logo']),
-        subFolder: 'restaurant',
-      ),
-      coverPhotoUrl: _resolveImageUrl(
+      logoUrl: ImageUrlHelper.restaurant(_nonEmpty(data['logo'])),
+      coverPhotoUrl: ImageUrlHelper.restaurantCover(
         _nonEmpty(data['cover_photo']),
-        subFolder: 'restaurant/cover',
       ),
       adminCommission: _asDouble(data['admin_commission'] ?? data['comission']),
       tax: _asDouble(data['tax']),
@@ -197,19 +193,6 @@ class ShopProfileModel {
     final s = v.toString().trim();
     if (s.isEmpty || s == 'null') return null;
     return s;
-  }
-
-  static String? _resolveImageUrl(String? raw, {required String subFolder}) {
-    if (raw == null) return null;
-    if (raw.startsWith('http://') || raw.startsWith('https://')) {
-      return raw;
-    }
-    final base = AppConfig.baseUrl.replaceAll(RegExp(r'/+$'), '');
-    final clean = raw.replaceAll(RegExp(r'^/+'), '');
-    if (clean.startsWith('storage/')) {
-      return '$base/$clean';
-    }
-    return '$base/storage/app/public/$subFolder/$clean';
   }
 
   static double _asDouble(dynamic v) {

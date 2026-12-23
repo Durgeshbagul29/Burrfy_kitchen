@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:burrfy_kitchen/core/utils/helpers/image_url_helper.dart';
 import 'profile_api_models.dart';
 
 class KitchenSchedule {
@@ -423,9 +424,12 @@ class RestaurantProfile {
       workingDays: workingDays,
       avgPrepMinutes: avgPrep,
       isOpen: _asBool(restaurant['active']) || _asBool(restaurant['is_open']),
-      logoUrl: _nonEmpty(restaurant['logo']) ?? _nonEmpty(data['image']),
-      coverPhotoUrl:
-          _nonEmpty(restaurant['cover_photo']) ?? _nonEmpty(data['cover_photo']),
+      logoUrl: ImageUrlHelper.restaurant(
+        _nonEmpty(restaurant['logo']) ?? _nonEmpty(data['image']),
+      ),
+      coverPhotoUrl: ImageUrlHelper.restaurantCover(
+        _nonEmpty(restaurant['cover_photo']) ?? _nonEmpty(data['cover_photo']),
+      ),
       restaurantPhone: _nonEmpty(restaurant['phone']),
       restaurantEmail: _nonEmpty(restaurant['email']),
       zoneName: _nonEmpty(zone?['name']),

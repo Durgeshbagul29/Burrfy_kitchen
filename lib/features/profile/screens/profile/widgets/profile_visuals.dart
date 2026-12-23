@@ -1,9 +1,8 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
 import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
 import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
-import 'package:burrfy_kitchen/core/widgets/app_shimmer.dart';
+import 'package:burrfy_kitchen/core/widgets/app_cached_image.dart';
 
 const logoColors = <Color>[
   AppColors.primary,
@@ -68,17 +67,13 @@ class LogoAvatar extends StatelessWidget {
       ),
       child: ClipOval(
         child: hasImage
-            ? CachedNetworkImage(
-                imageUrl: imageUrl!,
+            ? AppCachedImage(
+                imageUrl: imageUrl,
                 width: size,
                 height: size,
                 fit: BoxFit.cover,
-                placeholder: (_, __) => AppShimmer(
-                  height: size,
-                  width: size,
-                  radius: size / 2,
-                ),
-                errorWidget: (_, __, ___) => fallback,
+                borderRadius: size / 2,
+                errorWidget: fallback,
               )
             : fallback,
       ),
@@ -130,15 +125,10 @@ class CoverBanner extends StatelessWidget {
           ? Stack(
               fit: StackFit.expand,
               children: [
-                CachedNetworkImage(
-                  imageUrl: imageUrl!,
+                AppCachedImage(
+                  imageUrl: imageUrl,
                   fit: BoxFit.cover,
-                  placeholder: (_, __) => const AppShimmer(
-                    height: double.infinity,
-                    width: double.infinity,
-                    radius: 0,
-                  ),
-                  errorWidget: (_, __, ___) => fallback,
+                  errorWidget: fallback,
                 ),
                 DecoratedBox(
                   decoration: BoxDecoration(
