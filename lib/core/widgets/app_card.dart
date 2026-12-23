@@ -85,7 +85,10 @@ class AppSection extends StatelessWidget {
                       ?.copyWith(fontWeight: FontWeight.w700),
                 ),
               ),
-              if (trailing != null) trailing!,
+              if (trailing != null) ...[
+                const SizedBox(width: AppSizes.sm),
+                trailing!,
+              ],
             ],
           ),
           const SizedBox(height: AppSizes.sm + AppSizes.xs),

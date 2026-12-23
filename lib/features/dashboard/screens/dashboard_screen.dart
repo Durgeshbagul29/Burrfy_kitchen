@@ -105,26 +105,15 @@ class DashboardScreen extends StatelessWidget {
                     children: [
                       const DashboardMetricsGrid(),
                       const SizedBox(height: AppSizes.md + AppSizes.xs),
-                      const EarningsChartSection(),
-                      const SizedBox(height: AppSizes.md + AppSizes.xs),
-                      const Phase5MoneySection(),
-                      const SizedBox(height: AppSizes.md + AppSizes.xs),
                       const TiffinStatsSection(),
                       const SizedBox(height: AppSizes.md + AppSizes.xs),
-                      if (ResponsiveHelper.isDesktop(context))
-                        const Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Expanded(flex: 3, child: LiveOrdersSection()),
-                            SizedBox(width: AppSizes.md),
-                            Expanded(flex: 2, child: TiffinPrepOverview()),
-                          ],
-                        )
-                      else ...[
-                        const LiveOrdersSection(),
-                        const SizedBox(height: AppSizes.md),
-                        const TiffinPrepOverview(),
-                      ],
+                      const TiffinPrepOverview(),
+                      const SizedBox(height: AppSizes.md + AppSizes.xs),
+                      const EarningsChartSection(),
+                      const SizedBox(height: AppSizes.md + AppSizes.xs),
+                      const LiveOrdersSection(),
+                      const SizedBox(height: AppSizes.md + AppSizes.xs),
+                      const Phase5MoneySection(),
                     ],
                   ),
                 ),

@@ -27,45 +27,53 @@ class MetricTile extends StatelessWidget {
     final theme = Theme.of(context);
     return AppCard(
       onTap: onTap,
-      padding: const EdgeInsets.all(AppSizes.borderRadiusXl),
-      child: Row(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSizes.borderRadiusXl,
+        vertical: AppSizes.cardRadiusSm,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Container(
-            width: AppSizes.buttonHeight - AppSizes.xs,
-            height: AppSizes.buttonHeight - AppSizes.xs,
-            decoration: BoxDecoration(
-              color: color.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(AppSizes.cardRadiusMd),
-            ),
-            child: Icon(icon, color: color, size: AppSizes.fontSizeXl),
-          ),
-          const SizedBox(width: AppSizes.sm + AppSizes.xs),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
+          Row(
+            children: [
+              Container(
+                width: AppSizes.xl,
+                height: AppSizes.xl,
+                decoration: BoxDecoration(
+                  color: color.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(AppSizes.borderRadiusMd),
+                ),
+                child: Icon(icon, color: color, size: AppSizes.fontSizeLg),
+              ),
+              const SizedBox(width: AppSizes.sm),
+              Expanded(
+                child: Text(
                   valueText ?? '$value',
-                  style: theme.textTheme.headlineSmall?.copyWith(
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.titleLarge?.copyWith(
                     fontWeight: FontWeight.w700,
                     height: 1.1,
                   ),
                 ),
-                Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: AppColors.textSecondary,
-                  ),
-                ),
-              ],
-            ),
+              ),
+              Icon(
+                Icons.chevron_right_rounded,
+                size: AppSizes.fontSizeLg,
+                color: AppColors.textSecondary.withValues(alpha: 0.7),
+              ),
+            ],
           ),
-          Icon(
-            Icons.chevron_right_rounded,
-            size: AppSizes.fontSizeLg,
-            color: AppColors.textSecondary.withValues(alpha: 0.7),
+          const SizedBox(height: AppSizes.xs),
+          Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: AppColors.textSecondary,
+              height: 1.2,
+            ),
           ),
         ],
       ),

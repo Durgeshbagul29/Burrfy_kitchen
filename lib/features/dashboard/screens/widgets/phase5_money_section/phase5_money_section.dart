@@ -108,10 +108,13 @@ class Phase5MoneySection extends StatelessWidget {
           ),
           const SizedBox(height: AppSizes.md + AppSizes.xs),
           AppSection(
-            title: 'Order Overview & Top Foods',
+            title: 'Order Overview',
             icon: Icons.insights_rounded,
             trailing: Container(
-              padding: const EdgeInsets.symmetric(horizontal: AppSizes.sm),
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSizes.sm,
+                vertical: AppSizes.xs / 2,
+              ),
               decoration: BoxDecoration(
                 border: Border.all(color: Theme.of(context).dividerColor),
                 borderRadius: BorderRadius.circular(AppSizes.buttonRadius),
@@ -120,6 +123,13 @@ class Phase5MoneySection extends StatelessWidget {
                 child: DropdownButton<String>(
                   value: controller.selectedStatsType.value,
                   isDense: true,
+                  icon: const Icon(
+                    Icons.keyboard_arrow_down_rounded,
+                    size: 18,
+                  ),
+                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
                   items: const [
                     DropdownMenuItem(value: 'overall', child: Text('Overall')),
                     DropdownMenuItem(value: 'today', child: Text('Today')),
@@ -168,6 +178,13 @@ class Phase5MoneySection extends StatelessWidget {
                     ],
                   ),
                 const SizedBox(height: AppSizes.md),
+                Text(
+                  'Top Foods',
+                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                ),
+                const SizedBox(height: AppSizes.xs),
                 if (controller.topFoodsError.value != null &&
                     !controller.hasTopFoodsLoaded.value)
                   AppEmptyState(
