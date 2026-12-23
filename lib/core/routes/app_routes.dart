@@ -9,6 +9,9 @@ class Routes {
   static const orderDetails = '/order-details';
   static const subscriptionDetails = '/subscription-details';
   static const tiffinPrep = '/tiffin-prep';
+  static const tiffinPlans = '/tiffin-plans';
+  static const menu = '/menu';
   static const notifications = '/notifications';
   static const editProfile = '/edit-profile';
+  static const withdraw = '/withdraw';
 }

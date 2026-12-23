@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import 'package:burrfy_kitchen/core/routes/app_routes.dart';
 import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
 import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import 'package:burrfy_kitchen/core/utils/formatters/price_formatter.dart';
@@ -9,29 +10,13 @@ import 'package:burrfy_kitchen/core/widgets/app_button.dart';
 import 'package:burrfy_kitchen/core/widgets/app_card.dart';
 import 'package:burrfy_kitchen/core/widgets/app_empty_state.dart';
 import 'package:burrfy_kitchen/core/widgets/app_loader.dart';
-import 'package:burrfy_kitchen/core/widgets/app_status_badge.dart';
 import '../../../controllers/dashboard_controller.dart';
 import '../phase5_settings_sheets/phase5_settings_sheets.dart';
 import 'money_tile.dart';
 import 'stat_chip.dart';
-import 'withdraw_dialog.dart';
 
 class Phase5MoneySection extends StatelessWidget {
   const Phase5MoneySection({super.key});
-
-  Future<void> _showWithdrawDialog(
-    BuildContext context,
-    DashboardController controller,
-  ) async {
-    final amount = await showDialog<double>(
-      context: context,
-      builder: (_) => const WithdrawDialog(),
-    );
-
-    if (amount != null && amount > 0) {
-      await controller.requestWithdraw(amount);
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +27,6 @@ class Phase5MoneySection extends StatelessWidget {
       final info = controller.earningInfo.value;
       final stats = controller.orderStats.value;
       final topFoods = controller.topFoods;
-      final withdrawals = controller.withdrawals;
 
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -50,7 +34,19 @@ class Phase5MoneySection extends StatelessWidget {
           AppSection(
             title: 'Wallet & Money',
             icon: Icons.account_balance_wallet_rounded,
-            child: Column(
+            child: (controller.walletError.value != null &&
+                    !controller.hasWalletLoaded.value)
+                ? AppEmptyState(
+                    icon: Icons.error_outline_rounded,
+                    title: 'Could not load wallet',
+                    message: controller.walletError.value!,
+                    action: AppButton(
+                      label: 'Retry',
+                      icon: Icons.refresh_rounded,
+                      onPressed: controller.loadDashboard,
+                    ),
+                  )
+                : Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 ResponsiveWrap(
@@ -102,56 +98,11 @@ class Phase5MoneySection extends StatelessWidget {
                       child: AppButton(
                         label: 'Withdraw',
                         icon: Icons.arrow_upward_rounded,
-                        isLoading: controller.isSubmitting.value,
-                        onPressed: () => _showWithdrawDialog(context, controller),
+                        onPressed: () => Get.toNamed(Routes.withdraw),
                       ),
                     ),
                   ],
                 ),
-                if (withdrawals.isNotEmpty) ...[
-                  const SizedBox(height: AppSizes.md),
-                  Text(
-                    'Recent Withdrawals',
-                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.w700,
-                        ),
-                  ),
-                  const SizedBox(height: AppSizes.sm),
-                  for (final w in withdrawals.take(5))
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: AppSizes.xs),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              PriceFormatter.format(w.amount),
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodyMedium
-                                  ?.copyWith(fontWeight: FontWeight.w700),
-                            ),
-                          ),
-                          AppStatusBadge(
-                            label: w.status.toUpperCase(),
-                            color: w.status.toLowerCase() == 'approved'
-                                ? AppColors.success
-                                : w.status.toLowerCase() == 'pending'
-                                    ? AppColors.warning
-                                    : AppColors.textSecondary,
-                          ),
-                          if (w.status.toLowerCase() == 'pending') ...[
-                            const SizedBox(width: AppSizes.sm),
-                            TextButton(
-                              onPressed: controller.isSubmitting.value
-                                  ? null
-                                  : () => controller.cancelWithdraw(w.id),
-                              child: const Text('Cancel'),
-                            ),
-                          ],
-                        ],
-                      ),
-                    ),
-                ],
               ],
             ),
           ),
@@ -188,21 +139,48 @@ class Phase5MoneySection extends StatelessWidget {
                 : Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Wrap(
-                  spacing: AppSizes.sm,
-                  runSpacing: AppSizes.sm,
-                  children: [
-                    StatChip(label: 'All', count: stats.all),
-                    StatChip(label: 'Pending', count: stats.pending),
-                    StatChip(label: 'Confirmed', count: stats.confirmed),
-                    StatChip(label: 'Cooking', count: stats.cooking),
-                    StatChip(label: 'Ready', count: stats.readyForDelivery),
-                    StatChip(label: 'Delivered', count: stats.delivered),
-                    StatChip(label: 'Refunded', count: stats.refunded),
-                  ],
-                ),
+                if (controller.orderStatsError.value != null &&
+                    !controller.hasOrderStatsLoaded.value)
+                  AppEmptyState(
+                    icon: Icons.error_outline_rounded,
+                    title: 'Could not load order stats',
+                    message: controller.orderStatsError.value!,
+                    action: AppButton(
+                      label: 'Retry',
+                      icon: Icons.refresh_rounded,
+                      onPressed: () => controller.changeStatisticsType(
+                        controller.selectedStatsType.value,
+                      ),
+                    ),
+                  )
+                else
+                  Wrap(
+                    spacing: AppSizes.sm,
+                    runSpacing: AppSizes.sm,
+                    children: [
+                      StatChip(label: 'All', count: stats.all),
+                      StatChip(label: 'Pending', count: stats.pending),
+                      StatChip(label: 'Confirmed', count: stats.confirmed),
+                      StatChip(label: 'Cooking', count: stats.cooking),
+                      StatChip(label: 'Ready', count: stats.readyForDelivery),
+                      StatChip(label: 'Delivered', count: stats.delivered),
+                      StatChip(label: 'Refunded', count: stats.refunded),
+                    ],
+                  ),
                 const SizedBox(height: AppSizes.md),
-                if (topFoods.isEmpty)
+                if (controller.topFoodsError.value != null &&
+                    !controller.hasTopFoodsLoaded.value)
+                  AppEmptyState(
+                    icon: Icons.error_outline_rounded,
+                    title: 'Could not load top foods',
+                    message: controller.topFoodsError.value!,
+                    action: AppButton(
+                      label: 'Retry',
+                      icon: Icons.refresh_rounded,
+                      onPressed: controller.loadDashboard,
+                    ),
+                  )
+                else if (topFoods.isEmpty)
                   const AppEmptyState(
                     icon: Icons.fastfood_outlined,
                     title: 'No top foods yet',

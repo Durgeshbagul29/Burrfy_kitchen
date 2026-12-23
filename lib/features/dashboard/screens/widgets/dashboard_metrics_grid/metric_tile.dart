@@ -9,6 +9,7 @@ class MetricTile extends StatelessWidget {
     super.key,
     required this.label,
     required this.value,
+    this.valueText,
     required this.icon,
     required this.color,
     required this.onTap,
@@ -16,6 +17,7 @@ class MetricTile extends StatelessWidget {
 
   final String label;
   final int value;
+  final String? valueText;
   final IconData icon;
   final Color color;
   final VoidCallback onTap;
@@ -43,7 +45,7 @@ class MetricTile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '$value',
+                  valueText ?? '$value',
                   style: theme.textTheme.headlineSmall?.copyWith(
                     fontWeight: FontWeight.w700,
                     height: 1.1,

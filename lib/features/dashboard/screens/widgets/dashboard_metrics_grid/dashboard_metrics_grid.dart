@@ -21,6 +21,11 @@ class DashboardMetricsGrid extends StatelessWidget {
     final navCtrl = Get.find<NavigationController>();
 
     return Obx(() {
+      final ordersFailed =
+          ordersCtrl.errorMessage.value != null && ordersCtrl.orders.isEmpty;
+      final tiffinFailed = tiffinCtrl.errorMessage.value != null &&
+          tiffinCtrl.subscriptions.isEmpty;
+
       final newOrders = ordersCtrl.countOf(OrderStatus.newOrder);
       final preparing = ordersCtrl.countOf(OrderStatus.preparing);
       final ready = ordersCtrl.countOf(OrderStatus.ready);
@@ -33,6 +38,7 @@ class DashboardMetricsGrid extends StatelessWidget {
           MetricTile(
             label: 'New Orders',
             value: newOrders,
+            valueText: ordersFailed ? '—' : null,
             icon: Icons.notifications_active_rounded,
             color: AppColors.primary,
             onTap: () {
@@ -43,6 +49,7 @@ class DashboardMetricsGrid extends StatelessWidget {
           MetricTile(
             label: 'Preparing',
             value: preparing,
+            valueText: ordersFailed ? '—' : null,
             icon: Icons.soup_kitchen_rounded,
             color: AppColors.warning,
             onTap: () {
@@ -53,6 +60,7 @@ class DashboardMetricsGrid extends StatelessWidget {
           MetricTile(
             label: 'Ready',
             value: ready,
+            valueText: ordersFailed ? '—' : null,
             icon: Icons.takeout_dining_rounded,
             color: AppColors.success,
             onTap: () {
@@ -63,6 +71,7 @@ class DashboardMetricsGrid extends StatelessWidget {
           MetricTile(
             label: 'Tiffin Requests',
             value: tiffinRequests,
+            valueText: tiffinFailed ? '—' : null,
             icon: Icons.lunch_dining_rounded,
             color: AppColors.info,
             onTap: () {

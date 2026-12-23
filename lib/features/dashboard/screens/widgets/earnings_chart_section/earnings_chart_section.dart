@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
 import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import 'package:burrfy_kitchen/core/utils/formatters/price_formatter.dart';
+import 'package:burrfy_kitchen/core/widgets/app_button.dart';
 import 'package:burrfy_kitchen/core/widgets/app_card.dart';
 import 'package:burrfy_kitchen/core/widgets/app_empty_state.dart';
 import 'package:burrfy_kitchen/core/widgets/app_loader.dart';
@@ -88,6 +89,21 @@ class _EarningsChartSectionState extends State<EarningsChartSection> {
           return const SizedBox(
             height: 220,
             child: AppLoader(),
+          );
+        }
+
+        final earningsErr = controller.earningsError.value;
+        if (earningsErr != null) {
+          return AppEmptyState(
+            icon: Icons.error_outline_rounded,
+            title: 'Could not load earnings',
+            message: earningsErr,
+            action: AppButton(
+              label: 'Retry',
+              icon: Icons.refresh_rounded,
+              onPressed: () =>
+                  controller.loadDashboard(year: controller.selectedYear.value),
+            ),
           );
         }
 

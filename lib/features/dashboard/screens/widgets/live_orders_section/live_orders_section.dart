@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 
 import 'package:burrfy_kitchen/core/layout/navigation_controller.dart';
 import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
+import 'package:burrfy_kitchen/core/widgets/app_button.dart';
 import 'package:burrfy_kitchen/core/widgets/app_card.dart';
 import 'package:burrfy_kitchen/core/widgets/app_empty_state.dart';
 import 'package:burrfy_kitchen/features/orders/controllers/orders_controller.dart';
@@ -29,6 +30,20 @@ class LiveOrdersSection extends StatelessWidget {
         child: const Text('View all'),
       ),
       child: Obx(() {
+        final ordersErr = ordersCtrl.errorMessage.value;
+        if (ordersErr != null && ordersCtrl.orders.isEmpty) {
+          return AppEmptyState(
+            icon: Icons.error_outline_rounded,
+            title: 'Could not load live orders',
+            message: ordersErr,
+            action: AppButton(
+              label: 'Retry',
+              icon: Icons.refresh_rounded,
+              onPressed: ordersCtrl.load,
+            ),
+          );
+        }
+
         final active = ordersCtrl.orders
             .where((o) =>
                 o.status != OrderStatus.completed &&
