@@ -6,6 +6,7 @@ class Routes {
   static const forgotPassword = '/forgot-password';
   static const resetPassword = '/reset-password';
   static const shell = '/';
+  static const orderSearch = '/order-search';
   static const orderDetails = '/order-details';
   static const subscriptionDetails = '/subscription-details';
   static const tiffinPrep = '/tiffin-prep';

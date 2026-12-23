@@ -112,8 +112,8 @@ class DashboardHeader extends StatelessWidget {
                       ),
                       const Spacer(),
                       IconButton(
-                        tooltip: 'Search menu',
-                        onPressed: () => Get.toNamed(Routes.menu),
+                        tooltip: 'Search orders',
+                        onPressed: () => Get.toNamed(Routes.orderSearch),
                         icon: Icon(
                           Icons.search_rounded,
                           color: textPrimary,

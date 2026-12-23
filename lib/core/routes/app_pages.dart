@@ -7,7 +7,10 @@ import '../../features/authentication/screens/onboarding/onboarding_screen.dart'
 import '../../features/dashboard/screens/withdraw_screen.dart';
 import '../../features/menu/screens/menu/menu_screen.dart';
 import '../../features/notifications/screens/notifications_screen.dart';
+import '../../features/orders/controllers/order_search_controller.dart';
+import '../../features/orders/repositories/order_repository.dart';
 import '../../features/orders/screens/order_details/order_details_screen.dart';
+import '../../features/orders/screens/order_search/order_search_screen.dart';
 import '../../features/profile/screens/edit_profile/edit_profile_screen.dart';
 import '../../features/tiffin/screens/daily_prep/daily_prep_screen.dart';
 import '../../features/tiffin/screens/subscription_details/subscription_details_screen.dart';
@@ -26,6 +29,15 @@ class AppPages {
     GetPage(
         name: Routes.resetPassword, page: () => const ResetPasswordScreen()),
     GetPage(name: Routes.shell, page: () => const NavigationMenu()),
+    GetPage(
+      name: Routes.orderSearch,
+      page: () => const OrderSearchScreen(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut<OrderSearchController>(
+          () => OrderSearchController(Get.find<OrderRepository>()),
+        );
+      }),
+    ),
     GetPage(
         name: Routes.orderDetails, page: () => const OrderDetailsScreen()),
     GetPage(

@@ -36,6 +36,11 @@ abstract class OrderRepository {
   });
   Future<UnseenOrdersCount> fetchUnseenOrders();
   Future<void> markOrdersSeen(List<int> orderIds);
+  Future<PaginatedResponse<OrderModel>> searchOrdersPage(
+    String query, {
+    int limit = 10,
+    int offset = 1,
+  });
   Future<List<OrderModel>> searchOrders(
     String query, {
     int limit = 25,
@@ -133,9 +138,9 @@ class ApiOrderRepository implements OrderRepository {
   }
 
   @override
-  Future<List<OrderModel>> searchOrders(
+  Future<PaginatedResponse<OrderModel>> searchOrdersPage(
     String query, {
-    int limit = 25,
+    int limit = 10,
     int offset = 1,
   }) async {
     final res = await _service.searchOrders(
@@ -143,7 +148,26 @@ class ApiOrderRepository implements OrderRepository {
       limit: limit,
       offset: offset,
     );
-    return res.data?.items ?? const <OrderModel>[];
+    return res.data ??
+        PaginatedResponse<OrderModel>(
+          items: const <OrderModel>[],
+          limit: limit,
+          offset: offset,
+        );
+  }
+
+  @override
+  Future<List<OrderModel>> searchOrders(
+    String query, {
+    int limit = 25,
+    int offset = 1,
+  }) async {
+    final page = await searchOrdersPage(
+      query,
+      limit: limit,
+      offset: offset,
+    );
+    return page.items;
   }
 
   @override
