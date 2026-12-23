@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:burrfy_kitchen/core/utils/helpers/image_url_helper.dart';
+
 class TiffinPlanModel {
   const TiffinPlanModel({
     required this.id,
@@ -67,7 +69,7 @@ class TiffinPlanModel {
       description: (json['description'] ?? '').toString(),
       image: (rawImage == null || rawImage.isEmpty || rawImage == 'null')
           ? null
-          : rawImage,
+          : ImageUrlHelper.tiffin(rawImage),
       isApproved: isApproved,
       maxPauseDays: pauseMap,
       createdAt: json['created_at'] != null

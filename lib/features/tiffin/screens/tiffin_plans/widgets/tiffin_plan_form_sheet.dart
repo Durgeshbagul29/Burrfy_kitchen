@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:burrfy_kitchen/core/widgets/app_cached_image.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 
@@ -449,16 +449,10 @@ class _ImageSelector extends StatelessWidget {
                 if (hasLocal)
                   Image.file(File(selectedPath!), fit: BoxFit.cover)
                 else if (hasRemote)
-                  CachedNetworkImage(
-                    imageUrl: existingUrl!,
+                  AppCachedImage(
+                    imageUrl: existingUrl,
                     fit: BoxFit.cover,
-                    placeholder: (_, __) => const Center(
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2.2,
-                        color: AppColors.primary,
-                      ),
-                    ),
-                    errorWidget: (_, __, ___) => _placeholder(theme),
+                    errorWidget: _placeholder(theme),
                   )
                 else
                   _placeholder(theme),
