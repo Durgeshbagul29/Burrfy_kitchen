@@ -18,6 +18,22 @@ class AddonModel {
 
   bool get isActive => status == 1;
 
+  AddonModel copyWith({
+    int? id,
+    String? name,
+    double? price,
+    int? status,
+    List<TranslationEntry>? translations,
+  }) {
+    return AddonModel(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      price: price ?? this.price,
+      status: status ?? this.status,
+      translations: translations ?? this.translations,
+    );
+  }
+
   factory AddonModel.fromJson(Map<String, dynamic> json) {
     final rawTrans = json['translations'];
     final translations = rawTrans is List

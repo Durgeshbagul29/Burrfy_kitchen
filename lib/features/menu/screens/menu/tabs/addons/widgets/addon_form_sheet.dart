@@ -97,100 +97,129 @@ class _AddonFormSheetState extends State<AddonFormSheet> {
     final theme = Theme.of(context);
     final bottomInset = MediaQuery.of(context).viewInsets.bottom;
 
-    return Padding(
-      padding: EdgeInsets.only(bottom: bottomInset),
-      child: SafeArea(
-        top: false,
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(
-            AppSizes.lg,
-            AppSizes.sm + AppSizes.xs,
-            AppSizes.lg,
-            AppSizes.lg,
-          ),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Center(
-                  child: Container(
-                    width: 40,
-                    height: 4,
-                    margin: const EdgeInsets.only(bottom: AppSizes.sm),
-                    decoration: BoxDecoration(
-                      color: theme.dividerColor,
-                      borderRadius: BorderRadius.circular(2),
-                    ),
-                  ),
-                ),
-                Row(
+    return Obx(() {
+      final isSaving = widget.controller.isAddonSaving.value;
+
+      return PopScope(
+        canPop: !isSaving,
+        child: Padding(
+          padding: EdgeInsets.only(bottom: bottomInset),
+          child: SafeArea(
+            top: false,
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(
+                AppSizes.lg,
+                AppSizes.sm + AppSizes.xs,
+                AppSizes.lg,
+                AppSizes.lg,
+              ),
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Expanded(
-                      child: Text(
-                        _isEdit ? 'Edit Add-on' : 'Create Add-on',
-                        style: theme.textTheme.titleLarge?.copyWith(
-                          fontWeight: FontWeight.w800,
+                    Center(
+                      child: Container(
+                        width: 40,
+                        height: 4,
+                        margin: const EdgeInsets.only(bottom: AppSizes.sm),
+                        decoration: BoxDecoration(
+                          color: theme.dividerColor,
+                          borderRadius: BorderRadius.circular(2),
                         ),
                       ),
                     ),
-                    IconButton(
-                      onPressed: () => Navigator.of(context).pop(),
-                      icon: const Icon(Icons.close_rounded),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            _isEdit ? 'Edit Add-on' : 'Create Add-on',
+                            style: theme.textTheme.titleLarge?.copyWith(
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ),
+                        IconButton(
+                          onPressed: isSaving
+                              ? null
+                              : () => Navigator.of(context).pop(),
+                          icon: const Icon(Icons.close_rounded),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: AppSizes.md),
+                    AbsorbPointer(
+                      absorbing: isSaving,
+                      child: AnimatedOpacity(
+                        duration: const Duration(milliseconds: 180),
+                        opacity: isSaving ? 0.6 : 1.0,
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            AppTextField(
+                              controller: _nameCtrl,
+                              label: 'Add-on name',
+                              hint: 'e.g. Extra Butter',
+                              readOnly: isSaving,
+                              validator: (v) =>
+                                  (v == null || v.trim().isEmpty)
+                                      ? 'Name is required'
+                                      : null,
+                            ),
+                            const SizedBox(height: AppSizes.md),
+                            AppTextField(
+                              controller: _priceCtrl,
+                              label: 'Price (₹)',
+                              hint: 'e.g. 30',
+                              readOnly: isSaving,
+                              keyboardType:
+                                  const TextInputType.numberWithOptions(
+                                decimal: true,
+                              ),
+                              validator: (v) {
+                                final n = double.tryParse(v?.trim() ?? '');
+                                if (n == null || n < 0) {
+                                  return 'Enter a valid price';
+                                }
+                                return null;
+                              },
+                            ),
+                            const SizedBox(height: AppSizes.sm),
+                            SwitchListTile.adaptive(
+                              contentPadding: EdgeInsets.zero,
+                              title: const Text('Active'),
+                              subtitle: Text(
+                                'Make this add-on selectable on menu items.',
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  color: AppColors.textSecondary,
+                                ),
+                              ),
+                              activeThumbColor: AppColors.primary,
+                              value: _active,
+                              onChanged: isSaving
+                                  ? null
+                                  : (v) => setState(() => _active = v),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: AppSizes.md),
+                    AppButton(
+                      label: _isEdit ? 'Save Changes' : 'Create Add-on',
+                      icon: _isEdit ? Icons.save_rounded : Icons.add_rounded,
+                      isLoading: isSaving,
+                      onPressed: isSaving ? null : _submit,
                     ),
                   ],
                 ),
-                const SizedBox(height: AppSizes.md),
-                AppTextField(
-                  controller: _nameCtrl,
-                  label: 'Add-on name',
-                  hint: 'e.g. Extra Butter',
-                  validator: (v) => (v == null || v.trim().isEmpty)
-                      ? 'Name is required'
-                      : null,
-                ),
-                const SizedBox(height: AppSizes.md),
-                AppTextField(
-                  controller: _priceCtrl,
-                  label: 'Price (₹)',
-                  hint: 'e.g. 30',
-                  keyboardType:
-                      const TextInputType.numberWithOptions(decimal: true),
-                  validator: (v) {
-                    final n = double.tryParse(v?.trim() ?? '');
-                    if (n == null || n < 0) return 'Enter a valid price';
-                    return null;
-                  },
-                ),
-                const SizedBox(height: AppSizes.sm),
-                SwitchListTile.adaptive(
-                  contentPadding: EdgeInsets.zero,
-                  title: const Text('Active'),
-                  subtitle: Text(
-                    'Make this add-on selectable on menu items.',
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: AppColors.textSecondary,
-                    ),
-                  ),
-                  activeThumbColor: AppColors.primary,
-                  value: _active,
-                  onChanged: (v) => setState(() => _active = v),
-                ),
-                const SizedBox(height: AppSizes.md),
-                Obx(
-                  () => AppButton(
-                    label: _isEdit ? 'Save Changes' : 'Create Add-on',
-                    icon: _isEdit ? Icons.save_rounded : Icons.add_rounded,
-                    isLoading: widget.controller.isAddonSaving.value,
-                    onPressed: _submit,
-                  ),
-                ),
-              ],
+              ),
             ),
           ),
         ),
-      ),
-    );
+      );
+    });
   }
 }

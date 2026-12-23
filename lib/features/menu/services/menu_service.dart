@@ -222,11 +222,14 @@ class MenuService {
     AddonRequest request, {
     bool useVendorEndpoint = false,
   }) {
-    return _client.put<void>(
+    return _client.post<void>(
       useVendorEndpoint
           ? ApiEndpoints.vendorUpdateAddon
           : ApiEndpoints.updateAddon,
-      data: request.toJson(),
+      data: <String, dynamic>{
+        ...request.toJson(),
+        '_method': 'PUT',
+      },
     );
   }
 
@@ -247,11 +250,12 @@ class MenuService {
     dynamic addonId, {
     bool useVendorEndpoint = false,
   }) {
-    return _client.delete<void>(
+    return _client.post<void>(
       useVendorEndpoint
           ? ApiEndpoints.vendorDeleteAddon
           : ApiEndpoints.deleteAddon,
       queryParameters: <String, dynamic>{'id': addonId},
+      data: const <String, dynamic>{'_method': 'DELETE'},
     );
   }
 

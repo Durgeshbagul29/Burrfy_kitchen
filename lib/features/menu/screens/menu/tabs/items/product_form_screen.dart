@@ -49,7 +49,7 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
   @override
   void initState() {
     super.initState();
-    _tag = 'product_form_${widget.existing?.id ?? 'new'}_${hashCode}';
+    _tag = 'product_form_${widget.existing?.id ?? 'new'}_$hashCode';
     form = Get.put(
       ProductFormController(
         menuController: widget.controller,

@@ -52,6 +52,7 @@ class KitchenMenuController extends GetxController {
   final hasMoreAddons = false.obs;
   final totalAddons = 0.obs;
   int _addonsOffset = 1;
+  final Set<int> _togglingAddonIds = <int>{};
 
   // Reviews
   final reviews = <ReviewModel>[].obs;
@@ -432,23 +433,36 @@ class KitchenMenuController extends GetxController {
   }
 
   Future<bool> toggleAddonStatus(AddonModel addon, bool active) async {
-    isAddonSaving.value = true;
+    if (_togglingAddonIds.contains(addon.id)) return false;
+    final index = addons.indexWhere((a) => a.id == addon.id);
+    final previousStatus = index != -1 ? addons[index].status : addon.status;
+    final nextStatus = active ? 1 : 0;
+    if (previousStatus == nextStatus) return true;
+
+    _togglingAddonIds.add(addon.id);
+    if (index != -1) {
+      addons[index] = addons[index].copyWith(status: nextStatus);
+    }
+
     try {
-      await _repo.toggleAddonStatus(addon.id, active ? 1 : 0);
-      AppSnackbar.success(
-        active ? 'Add-on enabled' : 'Add-on disabled',
-        '${addon.name} is now ${active ? 'active' : 'inactive'}.',
-      );
-      await loadAddons();
+      await _repo.toggleAddonStatus(addon.id, nextStatus);
       return true;
     } on ApiException catch (e) {
+      final revertIdx = addons.indexWhere((a) => a.id == addon.id);
+      if (revertIdx != -1) {
+        addons[revertIdx] = addons[revertIdx].copyWith(status: previousStatus);
+      }
       AppSnackbar.error('Update failed', e.message);
       return false;
     } catch (_) {
+      final revertIdx = addons.indexWhere((a) => a.id == addon.id);
+      if (revertIdx != -1) {
+        addons[revertIdx] = addons[revertIdx].copyWith(status: previousStatus);
+      }
       AppSnackbar.error('Update failed', 'Could not update add-on status.');
       return false;
     } finally {
-      isAddonSaving.value = false;
+      _togglingAddonIds.remove(addon.id);
     }
   }
 
