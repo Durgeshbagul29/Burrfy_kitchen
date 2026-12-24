@@ -1,6 +1,6 @@
 import '../../../core/network/api_response.dart';
 import '../models/dashboard_models.dart';
-import '../services/dashboard_service.dart';
+import '../../../core/services/dashboard_service.dart';
 
 abstract class DashboardRepository {
   Future<OrderStatsModel> fetchOrderStats({String statisticsType = 'overall'});

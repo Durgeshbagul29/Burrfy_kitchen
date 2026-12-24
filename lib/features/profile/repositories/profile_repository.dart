@@ -5,7 +5,7 @@ import 'package:path_provider/path_provider.dart';
 
 import '../models/profile_api_models.dart';
 import '../models/restaurant_profile.dart';
-import '../services/profile_service.dart';
+import '../../../core/services/profile_service.dart';
 
 abstract class ProfileRepository {
   Future<RestaurantProfile> fetchProfile();

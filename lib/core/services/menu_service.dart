@@ -1,13 +1,13 @@
-import '../../../core/network/api_client.dart';
-import '../../../core/network/api_endpoints.dart';
-import '../../../core/network/api_response.dart';
-import '../models/addon_model.dart';
-import '../models/addon_request.dart';
-import '../models/attribute_model.dart';
-import '../models/category_model.dart';
-import '../models/product_model.dart';
-import '../models/product_request.dart';
-import '../models/review_model.dart';
+import '../../features/menu/models/addon_model.dart';
+import '../../features/menu/models/addon_request.dart';
+import '../../features/menu/models/attribute_model.dart';
+import '../../features/menu/models/category_model.dart';
+import '../../features/menu/models/product_model.dart';
+import '../../features/menu/models/product_request.dart';
+import '../../features/menu/models/review_model.dart';
+import '../network/api_client.dart';
+import '../network/api_endpoints.dart';
+import '../network/api_response.dart';
 
 /// Handles all Phase 3 Menu API endpoints via [ApiClient].
 class MenuService {

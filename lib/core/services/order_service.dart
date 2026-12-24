@@ -1,8 +1,8 @@
-import '../../../core/network/api_client.dart';
-import '../../../core/network/api_endpoints.dart';
-import '../../../core/network/api_response.dart';
-import '../models/order_api_models.dart';
-import '../models/order_model.dart';
+import '../../features/orders/models/order_api_models.dart';
+import '../../features/orders/models/order_model.dart';
+import '../network/api_client.dart';
+import '../network/api_endpoints.dart';
+import '../network/api_response.dart';
 
 /// Handles all Phase 2 Order & Alert API endpoints via [ApiClient].
 class OrderService {

@@ -1,10 +1,10 @@
 import 'dart:typed_data';
 
-import '../../../core/network/api_client.dart';
-import '../../../core/network/api_endpoints.dart';
-import '../../../core/network/api_response.dart';
-import '../models/profile_api_models.dart';
-import '../models/restaurant_profile.dart';
+import '../../features/profile/models/profile_api_models.dart';
+import '../../features/profile/models/restaurant_profile.dart';
+import '../network/api_client.dart';
+import '../network/api_endpoints.dart';
+import '../network/api_response.dart';
 
 /// Handles Phase 1 Profile & Phase 5 Settings, Schedule, Shop & KYC endpoints.
 class ProfileService {

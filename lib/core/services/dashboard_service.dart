@@ -1,7 +1,7 @@
-import '../../../core/network/api_client.dart';
-import '../../../core/network/api_endpoints.dart';
-import '../../../core/network/api_response.dart';
-import '../models/dashboard_models.dart';
+import '../../features/dashboard/models/dashboard_models.dart';
+import '../network/api_client.dart';
+import '../network/api_endpoints.dart';
+import '../network/api_response.dart';
 
 /// Handles Phase 5 Dashboard, Earnings & Wallet API endpoints via [ApiClient].
 class DashboardService {

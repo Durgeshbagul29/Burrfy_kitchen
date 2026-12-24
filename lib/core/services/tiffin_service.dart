@@ -1,11 +1,11 @@
-import '../../../core/network/api_client.dart';
-import '../../../core/network/api_endpoints.dart';
-import '../../../core/network/api_response.dart';
-import '../models/daily_tiffin_deliveries_model.dart';
-import '../models/subscription_model.dart';
-import '../models/tiffin_duration_model.dart';
-import '../models/tiffin_plan_model.dart';
-import '../models/tiffin_plan_request.dart';
+import '../../features/tiffin/models/daily_tiffin_deliveries_model.dart';
+import '../../features/tiffin/models/subscription_model.dart';
+import '../../features/tiffin/models/tiffin_duration_model.dart';
+import '../../features/tiffin/models/tiffin_plan_model.dart';
+import '../../features/tiffin/models/tiffin_plan_request.dart';
+import '../network/api_client.dart';
+import '../network/api_endpoints.dart';
+import '../network/api_response.dart';
 
 /// Handles all Phase 4 Tiffin Service API endpoints via [ApiClient].
 class TiffinService {

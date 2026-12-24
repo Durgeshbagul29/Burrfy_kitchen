@@ -6,7 +6,7 @@ import '../models/category_model.dart';
 import '../models/product_model.dart';
 import '../models/product_request.dart';
 import '../models/review_model.dart';
-import '../services/menu_service.dart';
+import '../../../core/services/menu_service.dart';
 
 abstract class MenuRepository {
   Future<List<CategoryModel>> fetchCategories({String? search});

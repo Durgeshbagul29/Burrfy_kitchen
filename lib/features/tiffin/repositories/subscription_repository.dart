@@ -4,7 +4,7 @@ import '../models/subscription_model.dart';
 import '../models/tiffin_duration_model.dart';
 import '../models/tiffin_plan_model.dart';
 import '../models/tiffin_plan_request.dart';
-import '../services/tiffin_service.dart';
+import '../../../core/services/tiffin_service.dart';
 
 abstract class SubscriptionRepository {
   Future<List<SubscriptionModel>> fetchSubscriptions({

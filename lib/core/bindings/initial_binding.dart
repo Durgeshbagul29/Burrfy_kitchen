@@ -4,34 +4,34 @@ import '../../features/authentication/controllers/forgot_password_controller.dar
 import '../../features/authentication/controllers/login_controller.dart';
 import '../../features/authentication/controllers/onboarding_controller.dart';
 import '../../features/authentication/repositories/auth_repository.dart';
-import '../../features/authentication/services/auth_service.dart';
 import '../../features/dashboard/controllers/dashboard_controller.dart';
 import '../../features/dashboard/repositories/dashboard_repository.dart';
-import '../../features/dashboard/services/dashboard_service.dart';
 import '../../features/menu/controllers/menu_controller.dart';
 import '../../features/menu/repositories/menu_repository.dart';
-import '../../features/menu/services/menu_service.dart';
 import '../../features/notifications/controllers/notifications_controller.dart';
 import '../../features/notifications/repositories/notification_repository.dart';
-import '../../features/notifications/services/notification_service.dart';
 import '../../features/orders/controllers/order_search_controller.dart';
 import '../../features/orders/controllers/orders_controller.dart';
 import '../../features/orders/repositories/order_repository.dart';
-import '../../features/orders/services/order_service.dart';
 import '../../features/profile/controllers/kitchen_reviews_controller.dart';
 import '../../features/profile/controllers/profile_controller.dart';
 import '../../features/profile/repositories/profile_repository.dart';
-import '../../features/profile/services/profile_service.dart';
 import '../../features/tiffin/controllers/tiffin_controller.dart';
 import '../../features/tiffin/repositories/subscription_repository.dart';
-import '../../features/tiffin/services/tiffin_service.dart';
 import '../controllers/startup_controller.dart';
 import '../layout/navigation_controller.dart';
 import '../network/api_client.dart';
 import '../network/network_manager.dart';
+import '../services/auth_service.dart';
 import '../services/auth_session_service.dart';
+import '../services/dashboard_service.dart';
 import '../services/local_storage_service.dart';
+import '../services/menu_service.dart';
+import '../services/notification_service.dart';
+import '../services/order_service.dart';
+import '../services/profile_service.dart';
 import '../services/push_notification_service.dart';
+import '../services/tiffin_service.dart';
 
 /// Centralized root binding that registers all core services, feature services,
 /// repositories, and lazy-loaded controllers once at app start.

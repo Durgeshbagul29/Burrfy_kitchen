@@ -1,8 +1,8 @@
-import '../../../core/network/api_client.dart';
-import '../../../core/network/api_endpoints.dart';
-import '../../../core/network/api_response.dart';
-import '../models/auth_models.dart';
-import '../models/kitchen_me_model.dart';
+import '../../features/authentication/models/auth_models.dart';
+import '../../features/authentication/models/kitchen_me_model.dart';
+import '../network/api_client.dart';
+import '../network/api_endpoints.dart';
+import '../network/api_response.dart';
 
 /// Handles all authentication and account-session API requests via [ApiClient].
 class AuthService {
