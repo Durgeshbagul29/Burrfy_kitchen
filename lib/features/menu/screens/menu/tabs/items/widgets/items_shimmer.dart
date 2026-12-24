@@ -7,7 +7,7 @@ import 'package:burrfy_kitchen/core/widgets/app_shimmer.dart';
 
 /// Shimmer placeholder matching the layout of [ProductCard] in a responsive grid.
 class ItemsShimmer extends StatelessWidget {
-  const ItemsShimmer({super.key, this.itemCount = 4});
+  const ItemsShimmer({super.key, this.itemCount = 6});
 
   final int itemCount;
 
@@ -27,82 +27,58 @@ class _ProductCardShimmer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const AppCard(
-      child: Column(
+      padding: EdgeInsets.all(10),
+      child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          AspectRatio(
-            aspectRatio: 16 / 9,
-            child: AppShimmer(
-              height: double.infinity,
-              width: double.infinity,
-              radius: AppSizes.cardRadiusSm,
-            ),
+          AppShimmer(
+            height: 96,
+            width: 96,
+            radius: AppSizes.cardRadiusSm,
           ),
-          SizedBox(height: AppSizes.sm + AppSizes.xs),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: Column(
+          SizedBox(width: AppSizes.sm + 4),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    AppShimmer(height: 18, width: 150, radius: 6),
-                    SizedBox(height: 6),
-                    AppShimmer(height: 12, width: 96, radius: 6),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          AppShimmer(height: 16, width: 140, radius: 6),
+                          SizedBox(height: 4),
+                          AppShimmer(height: 12, width: 88, radius: 6),
+                        ],
+                      ),
+                    ),
+                    SizedBox(width: 8),
+                    AppShimmer(height: 22, width: 18, radius: 6),
                   ],
                 ),
-              ),
-              SizedBox(width: AppSizes.xs),
-              AppShimmer(height: 28, width: 48, radius: 14),
-            ],
-          ),
-          SizedBox(height: AppSizes.sm),
-          Row(
-            children: [
-              AppShimmer(height: 22, width: 80, radius: 6),
-              SizedBox(width: AppSizes.sm),
-              AppShimmer(height: 12, width: 46, radius: 4),
-              SizedBox(width: AppSizes.sm),
-              AppShimmer(height: 20, width: 62, radius: 12),
-            ],
-          ),
-          SizedBox(height: AppSizes.sm),
-          AppShimmer(height: 12, width: double.infinity, radius: 6),
-          SizedBox(height: 6),
-          AppShimmer(height: 12, width: 180, radius: 6),
-          SizedBox(height: AppSizes.sm),
-          Row(
-            children: [
-              AppShimmer(height: 22, width: 58, radius: 12),
-              SizedBox(width: AppSizes.xs),
-              AppShimmer(height: 22, width: 52, radius: 12),
-              SizedBox(width: AppSizes.xs),
-              AppShimmer(height: 22, width: 66, radius: 12),
-            ],
-          ),
-          SizedBox(height: AppSizes.md),
-          Row(
-            children: [
-              Expanded(
-                child: AppShimmer(
-                  height: 36,
-                  width: double.infinity,
-                  radius: AppSizes.buttonRadius,
+                SizedBox(height: 10),
+                Row(
+                  children: [
+                    AppShimmer(height: 18, width: 68, radius: 6),
+                    SizedBox(width: 6),
+                    AppShimmer(height: 12, width: 42, radius: 4),
+                  ],
                 ),
-              ),
-              SizedBox(width: AppSizes.xs),
-              AppShimmer(
-                height: 36,
-                width: 38,
-                radius: AppSizes.buttonRadius,
-              ),
-              SizedBox(width: AppSizes.xs),
-              AppShimmer(
-                height: 36,
-                width: 38,
-                radius: AppSizes.buttonRadius,
-              ),
-            ],
+                SizedBox(height: 10),
+                Row(
+                  children: [
+                    AppShimmer(height: 18, width: 48, radius: 6),
+                    SizedBox(width: 6),
+                    AppShimmer(height: 14, width: 54, radius: 4),
+                    Spacer(),
+                    AppShimmer(height: 28, width: 48, radius: 14),
+                  ],
+                ),
+              ],
+            ),
           ),
         ],
       ),
