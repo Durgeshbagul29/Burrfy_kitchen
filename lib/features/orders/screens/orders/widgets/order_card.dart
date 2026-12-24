@@ -284,7 +284,7 @@ class OrderCard extends StatelessWidget {
                                       ),
                                     ),
                                     child: Text(
-                                      '${item.quantity}Ã—',
+                                      '${item.quantity} X',
                                       style:
                                           theme.textTheme.labelSmall?.copyWith(
                                         color: AppColors.primary,

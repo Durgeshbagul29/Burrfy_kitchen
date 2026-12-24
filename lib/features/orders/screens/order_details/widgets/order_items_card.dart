@@ -72,7 +72,7 @@ class OrderItemsCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(AppSizes.borderRadiusMd),
               ),
               child: Text(
-                '${i.quantity}Ã—',
+                '${i.quantity} x ',
                 style: theme.textTheme.labelLarge?.copyWith(
                   color: AppColors.primary,
                   fontWeight: FontWeight.w700,
