@@ -10,6 +10,9 @@ import 'package:burrfy_kitchen/core/widgets/app_empty_state.dart';
 import 'package:burrfy_kitchen/features/tiffin/controllers/tiffin_controller.dart';
 import 'package:burrfy_kitchen/features/tiffin/models/subscription_enums.dart';
 
+import 'segmented_status_bar.dart';
+import 'tiffin_breakdown_tile.dart';
+
 class TiffinStatsSection extends StatelessWidget {
   const TiffinStatsSection({super.key});
 
@@ -214,7 +217,7 @@ class TiffinStatsSection extends StatelessWidget {
                         ],
                       ),
                       const SizedBox(height: AppSizes.sm + 2),
-                      _SegmentedStatusBar(
+                      SegmentedStatusBar(
                         active: active,
                         newRequests: newRequests,
                         paused: paused,
@@ -229,7 +232,7 @@ class TiffinStatsSection extends StatelessWidget {
                 Row(
                   children: [
                     Expanded(
-                      child: _TiffinBreakdownTile(
+                      child: TiffinBreakdownTile(
                         label: 'Requests',
                         value: newRequests,
                         icon: Icons.mark_email_unread_rounded,
@@ -239,7 +242,7 @@ class TiffinStatsSection extends StatelessWidget {
                     ),
                     const SizedBox(width: AppSizes.sm),
                     Expanded(
-                      child: _TiffinBreakdownTile(
+                      child: TiffinBreakdownTile(
                         label: 'Active',
                         value: active,
                         icon: Icons.check_circle_rounded,
@@ -253,7 +256,7 @@ class TiffinStatsSection extends StatelessWidget {
                 Row(
                   children: [
                     Expanded(
-                      child: _TiffinBreakdownTile(
+                      child: TiffinBreakdownTile(
                         label: 'Paused',
                         value: paused,
                         icon: Icons.pause_circle_rounded,
@@ -263,7 +266,7 @@ class TiffinStatsSection extends StatelessWidget {
                     ),
                     const SizedBox(width: AppSizes.sm),
                     Expanded(
-                      child: _TiffinBreakdownTile(
+                      child: TiffinBreakdownTile(
                         label: 'Expired',
                         value: expired,
                         icon: Icons.history_toggle_off_rounded,
@@ -277,157 +280,6 @@ class TiffinStatsSection extends StatelessWidget {
             );
           }),
         ],
-      ),
-    );
-  }
-}
-
-class _SegmentedStatusBar extends StatelessWidget {
-  const _SegmentedStatusBar({
-    required this.active,
-    required this.newRequests,
-    required this.paused,
-    required this.expired,
-    required this.isDark,
-  });
-
-  final int active;
-  final int newRequests;
-  final int paused;
-  final int expired;
-  final bool isDark;
-
-  @override
-  Widget build(BuildContext context) {
-    final sum = active + newRequests + paused + expired;
-    if (sum == 0) {
-      return Container(
-        height: 7,
-        decoration: BoxDecoration(
-          color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.08),
-          borderRadius: BorderRadius.circular(999),
-        ),
-      );
-    }
-
-    final segments = <(int, Color)>[
-      (active, AppColors.success),
-      (newRequests, AppColors.primary),
-      (paused, AppColors.warning),
-      (expired, AppColors.textSecondary.withValues(alpha: 0.55)),
-    ].where((s) => s.$1 > 0).toList();
-
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(999),
-      child: SizedBox(
-        height: 7,
-        child: Row(
-          children: [
-            for (var i = 0; i < segments.length; i++) ...[
-              if (i > 0) const SizedBox(width: 2),
-              Expanded(
-                flex: segments[i].$1,
-                child: ColoredBox(color: segments[i].$2),
-              ),
-            ],
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _TiffinBreakdownTile extends StatelessWidget {
-  const _TiffinBreakdownTile({
-    required this.label,
-    required this.value,
-    required this.icon,
-    required this.color,
-    required this.onTap,
-  });
-
-  final String label;
-  final int value;
-  final IconData icon;
-  final Color color;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-    final tileBg = isDark
-        ? Colors.white.withValues(alpha: 0.04)
-        : Colors.black.withValues(alpha: 0.025);
-    final radius = BorderRadius.circular(AppSizes.borderRadiusMd + 2);
-
-    return Material(
-      color: tileBg,
-      borderRadius: radius,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: radius,
-        splashColor: color.withValues(alpha: 0.14),
-        child: Container(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSizes.sm + 2,
-            vertical: AppSizes.sm + 2,
-          ),
-          decoration: BoxDecoration(
-            borderRadius: radius,
-            border: Border.all(
-              color: theme.dividerColor.withValues(alpha: isDark ? 0.6 : 0.7),
-            ),
-          ),
-          child: Row(
-            children: [
-              Container(
-                width: 8,
-                height: 28,
-                decoration: BoxDecoration(
-                  color: color,
-                  borderRadius: BorderRadius.circular(4),
-                ),
-              ),
-              const SizedBox(width: AppSizes.sm),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      label,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: AppColors.textSecondary,
-                        fontWeight: FontWeight.w500,
-                        fontSize: 11.5,
-                        height: 1.15,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      '$value',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w800,
-                        height: 1.1,
-                        fontFeatures: const [FontFeature.tabularFigures()],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Icon(
-                icon,
-                size: 18,
-                color: color.withValues(alpha: 0.8),
-              ),
-            ],
-          ),
-        ),
       ),
     );
   }
