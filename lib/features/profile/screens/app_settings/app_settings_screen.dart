@@ -251,7 +251,6 @@ class _SettingsTile extends StatelessWidget {
     required this.iconColor,
     required this.title,
     required this.subtitle,
-    this.trailing,
     this.onTap,
   });
 
@@ -259,7 +258,6 @@ class _SettingsTile extends StatelessWidget {
   final Color iconColor;
   final String title;
   final String subtitle;
-  final Widget? trailing;
   final VoidCallback? onTap;
 
   @override
@@ -306,13 +304,12 @@ class _SettingsTile extends StatelessWidget {
               ),
             ),
             const SizedBox(width: AppSizes.sm),
-            trailing ??
-                (onTap != null
-                    ? const Icon(
-                        Icons.chevron_right_rounded,
-                        color: AppColors.textSecondary,
-                      )
-                    : const SizedBox.shrink()),
+            onTap != null
+                ? const Icon(
+                    Icons.chevron_right_rounded,
+                    color: AppColors.textSecondary,
+                  )
+                : const SizedBox.shrink(),
           ],
         ),
       ),

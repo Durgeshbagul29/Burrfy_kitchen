@@ -11,7 +11,7 @@ class HeaderPillButton extends StatelessWidget {
 
   final Color backgroundColor;
   final Color shadowColor;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
   final Widget child;
 
   @override

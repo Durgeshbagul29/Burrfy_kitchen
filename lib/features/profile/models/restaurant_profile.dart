@@ -227,7 +227,11 @@ class RestaurantProfile {
         closeTime: const TimeOfDay(hour: 21, minute: 0),
         workingDays: const [1, 2, 3, 4, 5, 6, 7],
         avgPrepMinutes: 25,
-        isOpen: true,
+        isOpen: shop.raw.containsKey('active')
+            ? _asBool(shop.raw['active'])
+            : shop.raw.containsKey('is_open')
+                ? _asBool(shop.raw['is_open'])
+                : false,
         logoUrl: shop.logoUrl,
         coverPhotoUrl: shop.coverPhotoUrl,
         restaurantPhone: shop.contact,

@@ -170,16 +170,17 @@ class AppSettingsController extends GetxController {
     try {
       await _profileRepo.toggleActiveStatus();
       await loadSettingsData(silent: true);
+      final actualOpen = restaurant?.active ?? open;
       if (Get.isRegistered<ProfileController>()) {
         final pc = Get.find<ProfileController>();
         final current = pc.profile.value;
         if (current != null) {
-          pc.profile.value = current.copyWith(isOpen: open);
+          pc.profile.value = current.copyWith(isOpen: actualOpen);
         }
       }
       AppSnackbar.info(
-        open ? 'Kitchen is open' : 'Kitchen is closed',
-        open ? 'You are now accepting orders.' : 'New orders are paused.',
+        actualOpen ? 'Kitchen is open' : 'Kitchen is closed',
+        actualOpen ? 'You are now accepting orders.' : 'New orders are paused.',
       );
     } on ApiException catch (e) {
       AppSnackbar.error('Status update failed', e.message);

@@ -136,7 +136,21 @@ class ProfileController extends GetxController {
     errorMessage.value = null;
     try {
       final shop = await _repo.fetchShopProfile();
-      profile.value = RestaurantProfile.fromShop(shop);
+      var loaded = RestaurantProfile.fromShop(shop);
+      try {
+        final kitchenProfile = await _repo.fetchKitchenProfile();
+        final restaurant = kitchenProfile.restaurant;
+        if (restaurant != null) {
+          loaded = loaded.copyWith(isOpen: restaurant.active);
+        }
+        if (Get.isRegistered<KitchenProfileController>()) {
+          Get.find<KitchenProfileController>().kitchenProfile.value =
+              kitchenProfile;
+        }
+      } catch (_) {
+        // Keep shop profile data if kitchen profile status fetch fails.
+      }
+      profile.value = loaded;
     } on ApiException catch (e) {
       errorMessage.value = e.message;
       AppSnackbar.error('Could not load profile', e.message);
@@ -243,13 +257,27 @@ class ProfileController extends GetxController {
     isTogglingStatus.value = true;
     try {
       await _repo.toggleActiveStatus();
+      var actualOpen = open;
+      try {
+        final kitchenProfile = await _repo.fetchKitchenProfile();
+        final restaurant = kitchenProfile.restaurant;
+        if (restaurant != null) {
+          actualOpen = restaurant.active;
+        }
+        if (Get.isRegistered<KitchenProfileController>()) {
+          Get.find<KitchenProfileController>().kitchenProfile.value =
+              kitchenProfile;
+        }
+      } catch (_) {
+        // Fall back to requested state if refresh fails.
+      }
       final current = profile.value;
       if (current != null) {
-        profile.value = current.copyWith(isOpen: open);
+        profile.value = current.copyWith(isOpen: actualOpen);
       }
       AppSnackbar.info(
-        open ? 'Restaurant is open' : 'Restaurant is closed',
-        open ? 'You are now accepting orders.' : 'New orders are paused.',
+        actualOpen ? 'Restaurant is open' : 'Restaurant is closed',
+        actualOpen ? 'You are now accepting orders.' : 'New orders are paused.',
       );
     } on ApiException catch (e) {
       AppSnackbar.error('Update failed', e.message);

@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:burrfy_kitchen/core/layout/navigation_controller.dart';
@@ -198,7 +198,7 @@ class DashboardHeader extends StatelessWidget {
                     final balance = dashboardCtrl.wallet.value.balance;
                     final formatted = isVisible
                         ? PriceFormatter.format(balance)
-                        : 'â‚¹ XXX.xx';
+                        : '₹XXX.xx';
 
                     return Row(
                       crossAxisAlignment: CrossAxisAlignment.center,
@@ -284,13 +284,18 @@ class DashboardHeader extends StatelessWidget {
                       ),
                       const SizedBox(width: AppSizes.sm + 10),
                       Obx(() {
-                        final isOpen = profileCtrl.profile.value?.isOpen ?? false;
+                        final profile = profileCtrl.profile.value;
+                        final isOpen = profile?.isOpen ?? false;
+                        final isBusy = profileCtrl.isTogglingStatus.value;
                         return KitchenTogglePill(
                           isOpen: isOpen,
+                          isLoading: isBusy,
                           backgroundColor: pillColor,
                           shadowColor: pillShadow,
                           textColor: textPrimary,
-                          onTap: () => profileCtrl.setOpen(!isOpen),
+                          onTap: profile == null || isBusy
+                              ? null
+                              : () => profileCtrl.setOpen(!isOpen),
                         );
                       }),
                     ],
