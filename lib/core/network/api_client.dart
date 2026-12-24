@@ -9,6 +9,7 @@ import 'api_exceptions.dart';
 import 'api_response.dart';
 import 'network_connectivity.dart';
 import 'network_interceptor.dart';
+import 'network_manager.dart';
 
 /// Centralized, reusable HTTP client for all features.
 ///
@@ -328,6 +329,9 @@ class ApiClient extends GetxService {
     } on DioException catch (e) {
       if (e.type == DioExceptionType.connectionError &&
           !await _connectivity.hasConnection()) {
+        if (Get.isRegistered<NetworkManager>()) {
+          Get.find<NetworkManager>().notifyConnectionLost();
+        }
         throw const NetworkException(
           'No internet connection. Please check your network and try again.',
         );
