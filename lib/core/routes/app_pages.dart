@@ -5,7 +5,7 @@ import '../../features/authentication/screens/forgot_password/reset_password_scr
 import '../../features/authentication/screens/login/login_screen.dart';
 import '../../features/authentication/screens/onboarding/onboarding_screen.dart';
 import '../../features/dashboard/screens/schedule_slots_screen.dart';
-import '../../features/dashboard/screens/withdraw_screen.dart';
+import '../../features/dashboard/screens/withdraw/withdraw_screen.dart';
 import '../../features/menu/screens/menu/menu_screen.dart';
 import '../../features/notifications/screens/notifications_screen.dart';
 import '../../features/orders/screens/order_details/order_details_screen.dart';
