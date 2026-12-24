@@ -1,9 +1,10 @@
-﻿import 'dart:io';
+import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'package:burrfy_kitchen/features/profile/models/business_setup_request.dart';
+import 'package:burrfy_kitchen/features/profile/models/kitchen_profile_model.dart';
 import 'package:burrfy_kitchen/features/profile/models/kyc_document_data.dart';
 import 'package:burrfy_kitchen/features/profile/models/restaurant_profile.dart';
 import 'package:burrfy_kitchen/features/profile/models/schedule_slot_request.dart';
@@ -14,6 +15,7 @@ import '../services/profile_service.dart';
 
 abstract class ProfileRepository {
   Future<RestaurantProfile> fetchProfile();
+  Future<KitchenProfileModel> fetchKitchenProfile();
   Future<RestaurantProfile> saveProfile(RestaurantProfile profile);
   Future<void> toggleActiveStatus({bool useVendorEndpoint = false});
   Future<void> updateBusinessSetup(BusinessSetupRequest request);
@@ -45,6 +47,12 @@ class ApiProfileRepository implements ProfileRepository {
   @override
   Future<RestaurantProfile> fetchProfile() async {
     final res = await _service.getProfile();
+    return res.data!;
+  }
+
+  @override
+  Future<KitchenProfileModel> fetchKitchenProfile() async {
+    final res = await _service.getKitchenProfile();
     return res.data!;
   }
 

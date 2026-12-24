@@ -14,6 +14,7 @@ class Routes {
   static const menu = '/menu';
   static const notifications = '/notifications';
   static const editProfile = '/edit-profile';
+  static const kitchenInfo = '/kitchen-info';
   static const withdraw = '/withdraw';
   static const kitchenReviews = '/kitchen-reviews';
   static const noInternet = '/no-internet';

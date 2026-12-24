@@ -13,6 +13,7 @@ import '../repositories/notification_repository.dart';
 import '../../features/orders/controllers/order_search_controller.dart';
 import '../../features/orders/controllers/orders_controller.dart';
 import '../repositories/order_repository.dart';
+import '../../features/profile/controllers/kitchen_profile_controller.dart';
 import '../../features/profile/controllers/kitchen_reviews_controller.dart';
 import '../../features/profile/controllers/profile_controller.dart';
 import '../repositories/profile_repository.dart';
@@ -174,6 +175,10 @@ class InitialBinding extends Bindings {
     // Screen-specific controllers (instantiated only when their screens open)
     Get.lazyPut<OrderSearchController>(
       () => OrderSearchController(Get.find<OrderRepository>()),
+      fenix: true,
+    );
+    Get.lazyPut<KitchenProfileController>(
+      () => KitchenProfileController(Get.find<ProfileRepository>()),
       fenix: true,
     );
     Get.lazyPut<KitchenReviewsController>(

@@ -17,6 +17,14 @@ class ProfileQuickMenuSection extends StatelessWidget {
       child: Column(
         children: [
           _ProfileMenuTile(
+            icon: Icons.storefront_rounded,
+            iconColor: AppColors.success,
+            title: 'Kitchen Info',
+            subtitle: 'View kitchen, owner, bank, timings, and compliance details',
+            onTap: () => Get.toNamed(Routes.kitchenInfo),
+          ),
+          const Divider(height: AppSizes.md),
+          _ProfileMenuTile(
             icon: Icons.menu_book_rounded,
             iconColor: AppColors.info,
             title: 'Menu Management',

@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:burrfy_kitchen/core/config/app_config.dart';
@@ -11,6 +11,7 @@ import 'package:burrfy_kitchen/features/profile/models/kyc_document_data.dart';
 import 'package:burrfy_kitchen/features/profile/models/restaurant_profile.dart';
 import 'package:burrfy_kitchen/features/profile/models/update_shop_request.dart';
 import 'package:burrfy_kitchen/core/repositories/auth_repository.dart';
+import 'kitchen_profile_controller.dart';
 import '../../../core/widgets/app_confirmation_dialog.dart';
 import '../../../core/widgets/app_snackbar.dart';
 import '../../../core/repositories/profile_repository.dart';
@@ -334,6 +335,11 @@ class ProfileController extends GetxController {
   void _completeLogout(String message) {
     profile.value = null;
     errorMessage.value = null;
+    if (Get.isRegistered<KitchenProfileController>()) {
+      final kp = Get.find<KitchenProfileController>();
+      kp.kitchenProfile.value = null;
+      kp.errorMessage.value = null;
+    }
     if (Get.isRegistered<NavigationController>()) {
       Get.find<NavigationController>().resetToDashboard();
     }

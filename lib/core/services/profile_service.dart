@@ -1,6 +1,7 @@
-﻿import 'dart:typed_data';
+import 'dart:typed_data';
 
 import 'package:burrfy_kitchen/features/profile/models/business_setup_request.dart';
+import 'package:burrfy_kitchen/features/profile/models/kitchen_profile_model.dart';
 import 'package:burrfy_kitchen/features/profile/models/kyc_document_data.dart';
 import 'package:burrfy_kitchen/features/profile/models/restaurant_profile.dart';
 import 'package:burrfy_kitchen/features/profile/models/schedule_slot_request.dart';
@@ -22,6 +23,14 @@ class ProfileService {
       ApiEndpoints.profile,
       parser: (raw) =>
           RestaurantProfile.fromJson(Map<String, dynamic>.from(raw as Map)),
+    );
+  }
+
+  Future<ApiResponse<KitchenProfileModel>> getKitchenProfile() {
+    return _client.get<KitchenProfileModel>(
+      ApiEndpoints.profile,
+      parser: (raw) =>
+          KitchenProfileModel.fromJson(Map<String, dynamic>.from(raw as Map)),
     );
   }
 

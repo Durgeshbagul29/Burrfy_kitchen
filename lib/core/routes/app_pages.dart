@@ -10,6 +10,7 @@ import '../../features/notifications/screens/notifications_screen.dart';
 import '../../features/orders/screens/order_details/order_details_screen.dart';
 import '../../features/orders/screens/order_search/order_search_screen.dart';
 import '../../features/profile/screens/edit_profile/edit_profile_screen.dart';
+import '../../features/profile/screens/kitchen_info/kitchen_info_screen.dart';
 import '../../features/profile/screens/kitchen_reviews/kitchen_reviews_screen.dart';
 import '../../features/tiffin/screens/daily_prep/daily_prep_screen.dart';
 import '../../features/tiffin/screens/subscription_details/subscription_details_screen.dart';
@@ -43,6 +44,7 @@ class AppPages {
     GetPage(
         name: Routes.notifications, page: () => const NotificationsScreen()),
     GetPage(name: Routes.editProfile, page: () => const EditProfileScreen()),
+    GetPage(name: Routes.kitchenInfo, page: () => const KitchenInfoScreen()),
     GetPage(name: Routes.withdraw, page: () => const WithdrawScreen()),
     GetPage(
       name: Routes.kitchenReviews,
