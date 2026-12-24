@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:burrfy_kitchen/core/utils/constants/app_constants.dart';
-import 'core/routes/app_binding.dart';
+import 'core/bindings/initial_binding.dart';
 import 'core/routes/app_pages.dart';
 import 'core/routes/app_routes.dart';
 import 'core/theme/dark_theme.dart';
@@ -30,7 +30,7 @@ class BurrfyKitchenApp extends StatelessWidget {
           child: child ?? const SizedBox.shrink(),
         );
       },
-      initialBinding: AppBinding(),
+      initialBinding: InitialBinding(),
       initialRoute: initialRoute,
       defaultTransition: Transition.cupertino,
       transitionDuration: const Duration(milliseconds: 260),

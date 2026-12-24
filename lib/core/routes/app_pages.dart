@@ -5,14 +5,10 @@ import '../../features/authentication/screens/forgot_password/reset_password_scr
 import '../../features/authentication/screens/login/login_screen.dart';
 import '../../features/authentication/screens/onboarding/onboarding_screen.dart';
 import '../../features/dashboard/screens/withdraw_screen.dart';
-import '../../features/menu/repositories/menu_repository.dart';
 import '../../features/menu/screens/menu/menu_screen.dart';
 import '../../features/notifications/screens/notifications_screen.dart';
-import '../../features/orders/controllers/order_search_controller.dart';
-import '../../features/orders/repositories/order_repository.dart';
 import '../../features/orders/screens/order_details/order_details_screen.dart';
 import '../../features/orders/screens/order_search/order_search_screen.dart';
-import '../../features/profile/controllers/kitchen_reviews_controller.dart';
 import '../../features/profile/screens/edit_profile/edit_profile_screen.dart';
 import '../../features/profile/screens/kitchen_reviews/kitchen_reviews_screen.dart';
 import '../../features/tiffin/screens/daily_prep/daily_prep_screen.dart';
@@ -35,11 +31,6 @@ class AppPages {
     GetPage(
       name: Routes.orderSearch,
       page: () => const OrderSearchScreen(),
-      binding: BindingsBuilder(() {
-        Get.lazyPut<OrderSearchController>(
-          () => OrderSearchController(Get.find<OrderRepository>()),
-        );
-      }),
     ),
     GetPage(
         name: Routes.orderDetails, page: () => const OrderDetailsScreen()),
@@ -56,11 +47,6 @@ class AppPages {
     GetPage(
       name: Routes.kitchenReviews,
       page: () => const KitchenReviewsScreen(),
-      binding: BindingsBuilder(() {
-        Get.lazyPut<KitchenReviewsController>(
-          () => KitchenReviewsController(Get.find<MenuRepository>()),
-        );
-      }),
     ),
   ];
 }
