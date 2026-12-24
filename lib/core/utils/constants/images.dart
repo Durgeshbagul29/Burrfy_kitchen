@@ -19,4 +19,5 @@ class AppImages {
   static const String emptyTiffins = 'assets/images/empty_tiffins.png';
   static const String emptyNotifications =
       'assets/images/empty_notifications.png';
+  static const String noInternet = 'assets/images/no-internet.png';
 }

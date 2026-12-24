@@ -10,6 +10,7 @@ import '../../features/tiffin/bindings/tiffin_binding.dart';
 import '../controllers/startup_controller.dart';
 import '../layout/navigation_controller.dart';
 import '../network/api_client.dart';
+import '../network/network_manager.dart';
 import '../services/auth_session_service.dart';
 import '../services/local_storage_service.dart';
 import '../services/push_notification_service.dart';
@@ -18,6 +19,9 @@ import '../services/push_notification_service.dart';
 class AppBinding extends Bindings {
   @override
   void dependencies() {
+    if (!Get.isRegistered<NetworkManager>()) {
+      Get.put(NetworkManager(), permanent: true);
+    }
     if (!Get.isRegistered<LocalStorageService>()) {
       Get.put(LocalStorageService(), permanent: true);
     }

@@ -15,4 +15,5 @@ class Routes {
   static const notifications = '/notifications';
   static const editProfile = '/edit-profile';
   static const withdraw = '/withdraw';
+  static const noInternet = '/no-internet';
 }
