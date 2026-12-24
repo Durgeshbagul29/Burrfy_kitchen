@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../../controllers/dashboard_controller.dart';
 import 'package:burrfy_kitchen/features/dashboard/models/bank_info_request.dart';
 import 'bank_info_dialog.dart';
-import 'business_setup_sheet.dart';
 import 'shop_profile_sheet.dart';
 
 class Phase5SettingsSheets {
@@ -32,16 +31,6 @@ class Phase5SettingsSheets {
       useSafeArea: true,
       showDragHandle: true,
       builder: (_) => const ShopProfileSheet(),
-    );
-  }
-
-  static Future<void> showBusinessSetupSheet(BuildContext context) async {
-    await showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      showDragHandle: true,
-      builder: (_) => const BusinessSetupSheet(),
     );
   }
 }

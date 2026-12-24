@@ -41,6 +41,7 @@ class KitchenRestaurantInfo {
     this.gstCode,
     this.tiffinService = false,
     this.tiffinCancelDaysInAdvance = 0,
+    this.tiffinOffDay,
     this.availableTimeStarts,
     this.availableTimeEnds,
     this.avgRating = 0,
@@ -90,6 +91,8 @@ class KitchenRestaurantInfo {
 
   final bool tiffinService;
   final int tiffinCancelDaysInAdvance;
+  /// `0` = Sunday ... `6` = Saturday, or `null` = no off day (delivers all 7 days).
+  final int? tiffinOffDay;
 
   final TimeOfDay? availableTimeStarts;
   final TimeOfDay? availableTimeEnds;
@@ -169,6 +172,7 @@ class KitchenRestaurantInfo {
       tiffinService: parseBool(json['tiffin_service']),
       tiffinCancelDaysInAdvance:
           parseInt(json['tiffin_cancel_days_in_advance']) ?? 0,
+      tiffinOffDay: parseInt(json['tiffin_off_day']),
       availableTimeStarts: parseTimeOfDayOrNull(json['available_time_starts']),
       availableTimeEnds: parseTimeOfDayOrNull(json['available_time_ends']),
       avgRating: parseDouble(json['avg_rating']),

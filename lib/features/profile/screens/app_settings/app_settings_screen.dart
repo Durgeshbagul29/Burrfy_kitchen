@@ -129,20 +129,33 @@ class AppSettingsScreen extends GetView<AppSettingsController> {
     return AppSection(
       title: 'Kitchen Management',
       icon: Icons.storefront_outlined,
-      child: Obx(() {
-        final count =
-            controller.kitchenProfile.value?.restaurant?.schedules.length ?? 0;
-        final subtitle = count > 0
-            ? 'Manage opening hours · $count ${count == 1 ? 'slot' : 'slots'} configured'
-            : 'Manage your kitchen opening hours and time slots';
-        return _SettingsTile(
-          icon: Icons.schedule_rounded,
-          iconColor: AppColors.success,
-          title: 'Schedule Slots',
-          subtitle: subtitle,
-          onTap: () => Get.toNamed(Routes.scheduleSlots),
-        );
-      }),
+      child: Column(
+        children: [
+          _SettingsTile(
+            icon: Icons.settings_suggest_rounded,
+            iconColor: AppColors.primary,
+            title: 'Business Setup',
+            subtitle: 'Manage orders, delivery, veg/non-veg, GST & tiffin settings',
+            onTap: () => Get.toNamed(Routes.businessSetup),
+          ),
+          const Divider(height: AppSizes.md),
+          Obx(() {
+            final count =
+                controller.kitchenProfile.value?.restaurant?.schedules.length ??
+                    0;
+            final subtitle = count > 0
+                ? 'Manage opening hours · $count ${count == 1 ? 'slot' : 'slots'} configured'
+                : 'Manage your kitchen opening hours and time slots';
+            return _SettingsTile(
+              icon: Icons.schedule_rounded,
+              iconColor: AppColors.success,
+              title: 'Schedule Slots',
+              subtitle: subtitle,
+              onTap: () => Get.toNamed(Routes.scheduleSlots),
+            );
+          }),
+        ],
+      ),
     );
   }
 

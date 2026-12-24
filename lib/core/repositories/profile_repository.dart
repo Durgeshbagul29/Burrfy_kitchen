@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 
+import 'package:burrfy_kitchen/features/dashboard/models/business_setup_models.dart';
 import 'package:burrfy_kitchen/features/profile/models/business_setup_request.dart';
 import 'package:burrfy_kitchen/features/profile/models/kitchen_profile_model.dart';
 import 'package:burrfy_kitchen/features/profile/models/kyc_document_data.dart';
@@ -19,9 +20,19 @@ abstract class ProfileRepository {
   Future<RestaurantProfile> saveProfile(RestaurantProfile profile);
   Future<void> updateAccountProfile(UpdateProfileRequest request);
   Future<void> toggleActiveStatus({bool useVendorEndpoint = false});
+  Future<ActiveStatusResponse> toggleActiveStatusWithResult({
+    bool useVendorEndpoint = false,
+  });
   Future<void> updateBusinessSetup(BusinessSetupRequest request);
+  Future<BusinessSetupResponse> updateBusinessSetupWithResult(
+    BusinessSetupRequest request,
+  );
   Future<void> addScheduleSlot(ScheduleSlotRequest request);
+  Future<StoreScheduleResponse> addScheduleSlotWithResult(
+    ScheduleSlotRequest request,
+  );
   Future<void> removeScheduleSlot(int scheduleId);
+  Future<String?> deleteScheduleSlot(int scheduleId);
   Future<ShopProfileModel> fetchShopProfile();
   Future<ShopProfileModel> updateShopProfile(UpdateShopRequest request);
   Future<KycDocumentData> fetchKycDocumentByUrl(String url);
@@ -85,8 +96,26 @@ class ApiProfileRepository implements ProfileRepository {
   }
 
   @override
+  Future<ActiveStatusResponse> toggleActiveStatusWithResult({
+    bool useVendorEndpoint = false,
+  }) async {
+    final res = await _service.toggleActiveStatusWithResult(
+      useVendorEndpoint: useVendorEndpoint,
+    );
+    return res.data ?? const ActiveStatusResponse(active: false);
+  }
+
+  @override
   Future<void> updateBusinessSetup(BusinessSetupRequest request) async {
     await _service.updateBusinessSetup(request);
+  }
+
+  @override
+  Future<BusinessSetupResponse> updateBusinessSetupWithResult(
+    BusinessSetupRequest request,
+  ) async {
+    final res = await _service.updateBusinessSetupWithResult(request);
+    return res.data ?? BusinessSetupResponse(message: res.message);
   }
 
   @override
@@ -95,8 +124,22 @@ class ApiProfileRepository implements ProfileRepository {
   }
 
   @override
+  Future<StoreScheduleResponse> addScheduleSlotWithResult(
+    ScheduleSlotRequest request,
+  ) async {
+    final res = await _service.addScheduleSlotWithResult(request);
+    return res.data ?? StoreScheduleResponse(message: res.message);
+  }
+
+  @override
   Future<void> removeScheduleSlot(int scheduleId) async {
     await _service.removeScheduleSlot(scheduleId);
+  }
+
+  @override
+  Future<String?> deleteScheduleSlot(int scheduleId) async {
+    final res = await _service.deleteScheduleSlot(scheduleId);
+    return res.message;
   }
 
   @override

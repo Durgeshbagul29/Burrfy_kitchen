@@ -20,6 +20,7 @@ class KitchenRestaurantInfo {
     this.veg = false,
     this.nonVeg = false,
     this.tiffinCancelDaysInAdvance = 0,
+    this.tiffinOffDay,
     this.zoneWiseTopic,
   });
 
@@ -42,6 +43,8 @@ class KitchenRestaurantInfo {
   final bool veg;
   final bool nonVeg;
   final int tiffinCancelDaysInAdvance;
+  /// `0` = Sunday ... `6` = Saturday, or `null` = no off day (delivers all 7 days).
+  final int? tiffinOffDay;
   final String? zoneWiseTopic;
 
   factory KitchenRestaurantInfo.fromJson(Map<String, dynamic> json) {
@@ -66,6 +69,7 @@ class KitchenRestaurantInfo {
       nonVeg: _asBool(json['non_veg']),
       tiffinCancelDaysInAdvance:
           _asInt(json['tiffin_cancel_days_in_advance']) ?? 0,
+      tiffinOffDay: _asInt(json['tiffin_off_day']),
       zoneWiseTopic: _nonEmpty(json['zone_wise_topic']),
     );
   }
@@ -90,6 +94,7 @@ class KitchenRestaurantInfo {
         'veg': veg,
         'non_veg': nonVeg,
         'tiffin_cancel_days_in_advance': tiffinCancelDaysInAdvance,
+        if (tiffinOffDay != null) 'tiffin_off_day': tiffinOffDay,
         if (zoneWiseTopic != null) 'zone_wise_topic': zoneWiseTopic,
       };
 

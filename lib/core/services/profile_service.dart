@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:burrfy_kitchen/features/dashboard/models/business_setup_models.dart';
 import 'package:burrfy_kitchen/features/profile/models/business_setup_request.dart';
 import 'package:burrfy_kitchen/features/profile/models/kitchen_profile_model.dart';
 import 'package:burrfy_kitchen/features/profile/models/kyc_document_data.dart';
@@ -54,6 +55,17 @@ class ProfileService {
     );
   }
 
+  Future<ApiResponse<ActiveStatusResponse>> toggleActiveStatusWithResult({
+    bool useVendorEndpoint = false,
+  }) {
+    return _client.post<ActiveStatusResponse>(
+      useVendorEndpoint
+          ? ApiEndpoints.vendorToggleActiveStatus
+          : ApiEndpoints.toggleActiveStatus,
+      parser: ActiveStatusResponse.fromJson,
+    );
+  }
+
   Future<ApiResponse<void>> updateBusinessSetup(BusinessSetupRequest request) {
     return _client.post<void>(
       ApiEndpoints.updateBusinessSetup,
@@ -64,6 +76,19 @@ class ProfileService {
     );
   }
 
+  Future<ApiResponse<BusinessSetupResponse>> updateBusinessSetupWithResult(
+    BusinessSetupRequest request,
+  ) {
+    return _client.post<BusinessSetupResponse>(
+      ApiEndpoints.updateBusinessSetup,
+      data: <String, dynamic>{
+        ...request.toJson(),
+        '_method': 'PUT',
+      },
+      parser: BusinessSetupResponse.fromJson,
+    );
+  }
+
   Future<ApiResponse<void>> addScheduleSlot(ScheduleSlotRequest request) {
     return _client.post<void>(
       ApiEndpoints.storeSchedule,
@@ -71,7 +96,24 @@ class ProfileService {
     );
   }
 
+  Future<ApiResponse<StoreScheduleResponse>> addScheduleSlotWithResult(
+    ScheduleSlotRequest request,
+  ) {
+    return _client.post<StoreScheduleResponse>(
+      ApiEndpoints.storeSchedule,
+      data: request.toJson(),
+      parser: StoreScheduleResponse.fromJson,
+    );
+  }
+
   Future<ApiResponse<void>> removeScheduleSlot(dynamic scheduleId) {
+    return _client.post<void>(
+      ApiEndpoints.deleteSchedule(scheduleId),
+      data: const <String, dynamic>{'_method': 'DELETE'},
+    );
+  }
+
+  Future<ApiResponse<void>> deleteScheduleSlot(dynamic scheduleId) {
     return _client.post<void>(
       ApiEndpoints.deleteSchedule(scheduleId),
       data: const <String, dynamic>{'_method': 'DELETE'},
