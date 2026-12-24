@@ -6,8 +6,11 @@ import 'package:burrfy_kitchen/core/utils/formatters/price_formatter.dart';
 import 'package:burrfy_kitchen/core/widgets/app_cached_image.dart';
 import 'package:burrfy_kitchen/core/widgets/app_card.dart';
 import '../../../../../models/product_model.dart';
-
-enum _ProductMenuAction { view, edit, toggleStatus, notify, delete }
+import 'product_compact_pill.dart';
+import 'product_menu_action.dart';
+import 'product_meta_chip.dart';
+import 'product_more_menu_button.dart';
+import 'veg_indicator.dart';
 
 class ProductCard extends StatelessWidget {
   const ProductCard({
@@ -31,21 +34,21 @@ class ProductCard extends StatelessWidget {
 
   static const double _imageSize = 96;
 
-  void _handleMenuAction(_ProductMenuAction action) {
+  void _handleMenuAction(ProductMenuAction action) {
     switch (action) {
-      case _ProductMenuAction.view:
+      case ProductMenuAction.view:
         onTap();
         break;
-      case _ProductMenuAction.edit:
+      case ProductMenuAction.edit:
         onEdit();
         break;
-      case _ProductMenuAction.toggleStatus:
+      case ProductMenuAction.toggleStatus:
         onToggleStatus(!product.isAvailable);
         break;
-      case _ProductMenuAction.notify:
+      case ProductMenuAction.notify:
         onNotify();
         break;
-      case _ProductMenuAction.delete:
+      case ProductMenuAction.delete:
         onDelete();
         break;
     }
@@ -83,7 +86,7 @@ class ProductCard extends StatelessWidget {
                   Positioned(
                     left: 6,
                     top: 6,
-                    child: _VegIndicator(isVeg: product.isVeg),
+                    child: VegIndicator(isVeg: product.isVeg),
                   ),
                 ],
               ),
@@ -127,7 +130,7 @@ class ProductCard extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 4),
-                    _MoreMenuButton(
+                    ProductMoreMenuButton(
                       isAvailable: product.isAvailable,
                       onSelected: _handleMenuAction,
                     ),
@@ -160,7 +163,7 @@ class ProductCard extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(width: 6),
-                      _CompactPill(
+                      ProductCompactPill(
                         label: product.discountType == 'percent'
                             ? '${product.discount.toStringAsFixed(0)}% OFF'
                             : '${PriceFormatter.format(product.discount)} OFF',
@@ -179,14 +182,14 @@ class ProductCard extends StatelessWidget {
                         runSpacing: 4,
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
-                          _CompactPill(
+                          ProductCompactPill(
                             label: product.isAvailable ? 'Active' : 'Hidden',
                             color: product.isAvailable
                                 ? AppColors.success
                                 : AppColors.textSecondary,
                           ),
                           if (product.avgRating > 0)
-                            _MetaChip(
+                            ProductMetaChip(
                               icon: Icons.star_rounded,
                               iconColor: AppColors.warning,
                               label:
@@ -194,7 +197,7 @@ class ProductCard extends StatelessWidget {
                               textColor: secondaryColor,
                             ),
                           if (product.foodQty != null)
-                            _MetaChip(
+                            ProductMetaChip(
                               icon: Icons.inventory_2_outlined,
                               iconColor: AppColors.info,
                               label: 'Qty ${product.foodQty}',
@@ -217,204 +220,6 @@ class ProductCard extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-}
-
-class _MoreMenuButton extends StatelessWidget {
-  const _MoreMenuButton({
-    required this.isAvailable,
-    required this.onSelected,
-  });
-
-  final bool isAvailable;
-  final ValueChanged<_ProductMenuAction> onSelected;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return PopupMenuButton<_ProductMenuAction>(
-      tooltip: 'More actions',
-      onSelected: onSelected,
-      padding: EdgeInsets.zero,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppSizes.cardRadiusMd),
-      ),
-      position: PopupMenuPosition.under,
-      child: const SizedBox(
-        width: 28,
-        height: 28,
-        child: Icon(
-          Icons.more_vert_rounded,
-          size: 20,
-        ),
-      ),
-      itemBuilder: (context) => [
-        PopupMenuItem(
-          value: _ProductMenuAction.view,
-          height: 40,
-          child: Row(
-            children: [
-              Icon(Icons.visibility_outlined,
-                  size: 18, color: theme.iconTheme.color),
-              const SizedBox(width: 10),
-              const Text('View details'),
-            ],
-          ),
-        ),
-        PopupMenuItem(
-          value: _ProductMenuAction.edit,
-          height: 40,
-          child: Row(
-            children: [
-              Icon(Icons.edit_outlined, size: 18, color: theme.iconTheme.color),
-              const SizedBox(width: 10),
-              const Text('Edit item'),
-            ],
-          ),
-        ),
-        PopupMenuItem(
-          value: _ProductMenuAction.toggleStatus,
-          height: 40,
-          child: Row(
-            children: [
-              Icon(
-                isAvailable
-                    ? Icons.visibility_off_outlined
-                    : Icons.check_circle_outline_rounded,
-                size: 18,
-                color: isAvailable ? AppColors.textSecondary : AppColors.success,
-              ),
-              const SizedBox(width: 10),
-              Text(isAvailable ? 'Hide item' : 'Mark active'),
-            ],
-          ),
-        ),
-        const PopupMenuItem(
-          value: _ProductMenuAction.notify,
-          height: 40,
-          child: Row(
-            children: [
-              Icon(Icons.notifications_active_outlined,
-                  size: 18, color: AppColors.info),
-              SizedBox(width: 10),
-              Text('Notify available'),
-            ],
-          ),
-        ),
-        const PopupMenuDivider(height: 8),
-        const PopupMenuItem(
-          value: _ProductMenuAction.delete,
-          height: 40,
-          child: Row(
-            children: [
-              Icon(Icons.delete_outline_rounded,
-                  size: 18, color: AppColors.error),
-              SizedBox(width: 10),
-              Text(
-                'Delete',
-                style: TextStyle(
-                  color: AppColors.error,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _VegIndicator extends StatelessWidget {
-  const _VegIndicator({required this.isVeg});
-
-  final bool isVeg;
-
-  @override
-  Widget build(BuildContext context) {
-    final color = isVeg ? AppColors.success : AppColors.error;
-    return Container(
-      width: 16,
-      height: 16,
-      padding: const EdgeInsets.all(2.5),
-      decoration: BoxDecoration(
-        color: Theme.of(context).cardColor.withValues(alpha: 0.92),
-        borderRadius: BorderRadius.circular(4),
-        border: Border.all(color: color, width: 1.4),
-      ),
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: color,
-          shape: BoxShape.circle,
-        ),
-      ),
-    );
-  }
-}
-
-class _CompactPill extends StatelessWidget {
-  const _CompactPill({
-    required this.label,
-    required this.color,
-  });
-
-  final String label;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2.5),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(6),
-      ),
-      child: Text(
-        label,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        style: TextStyle(
-          color: color,
-          fontSize: 10.5,
-          fontWeight: FontWeight.w700,
-          height: 1.15,
-        ),
-      ),
-    );
-  }
-}
-
-class _MetaChip extends StatelessWidget {
-  const _MetaChip({
-    required this.icon,
-    required this.iconColor,
-    required this.label,
-    required this.textColor,
-  });
-
-  final IconData icon;
-  final Color iconColor;
-  final String label;
-  final Color textColor;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(icon, size: 13, color: iconColor),
-        const SizedBox(width: 2.5),
-        Text(
-          label,
-          style: TextStyle(
-            color: textColor,
-            fontSize: 11.5,
-            fontWeight: FontWeight.w600,
-            height: 1.15,
-          ),
-        ),
-      ],
     );
   }
 }
