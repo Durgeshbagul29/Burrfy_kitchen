@@ -1,5 +1,5 @@
-import '../models/notification_model.dart';
-import '../../../core/services/notification_service.dart';
+import '../../features/notifications/models/notification_model.dart';
+import '../services/notification_service.dart';
 
 abstract class NotificationRepository {
   Future<List<NotificationModel>> fetchNotifications({

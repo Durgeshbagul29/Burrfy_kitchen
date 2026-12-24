@@ -5,7 +5,7 @@ import 'package:get/get.dart';
 import '../../../core/network/api_exceptions.dart';
 import '../../../core/widgets/app_snackbar.dart';
 import '../models/order_model.dart';
-import '../repositories/order_repository.dart';
+import '../../../core/repositories/order_repository.dart';
 
 /// Manages remote order search against `GET /api/v1/kitchen/orders/search`.
 class OrderSearchController extends GetxController {

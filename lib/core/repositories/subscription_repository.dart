@@ -1,10 +1,10 @@
-import '../../../core/network/api_response.dart';
-import '../models/daily_tiffin_deliveries_model.dart';
-import '../models/subscription_model.dart';
-import '../models/tiffin_duration_model.dart';
-import '../models/tiffin_plan_model.dart';
-import '../models/tiffin_plan_request.dart';
-import '../../../core/services/tiffin_service.dart';
+import '../network/api_response.dart';
+import '../../features/tiffin/models/daily_tiffin_deliveries_model.dart';
+import '../../features/tiffin/models/subscription_model.dart';
+import '../../features/tiffin/models/tiffin_duration_model.dart';
+import '../../features/tiffin/models/tiffin_plan_model.dart';
+import '../../features/tiffin/models/tiffin_plan_request.dart';
+import '../services/tiffin_service.dart';
 
 abstract class SubscriptionRepository {
   Future<List<SubscriptionModel>> fetchSubscriptions({

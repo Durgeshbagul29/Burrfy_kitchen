@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import '../../../core/network/api_exceptions.dart';
 import '../../../core/widgets/app_snackbar.dart';
 import '../models/dashboard_models.dart';
-import '../repositories/dashboard_repository.dart';
+import '../../../core/repositories/dashboard_repository.dart';
 
 class DashboardController extends GetxController {
   DashboardController(this._repo);

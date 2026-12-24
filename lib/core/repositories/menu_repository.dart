@@ -1,12 +1,12 @@
-import '../../../core/network/api_response.dart';
-import '../models/addon_model.dart';
-import '../models/addon_request.dart';
-import '../models/attribute_model.dart';
-import '../models/category_model.dart';
-import '../models/product_model.dart';
-import '../models/product_request.dart';
-import '../models/review_model.dart';
-import '../../../core/services/menu_service.dart';
+import '../network/api_response.dart';
+import '../../features/menu/models/addon_model.dart';
+import '../../features/menu/models/addon_request.dart';
+import '../../features/menu/models/attribute_model.dart';
+import '../../features/menu/models/category_model.dart';
+import '../../features/menu/models/product_model.dart';
+import '../../features/menu/models/product_request.dart';
+import '../../features/menu/models/review_model.dart';
+import '../services/menu_service.dart';
 
 abstract class MenuRepository {
   Future<List<CategoryModel>> fetchCategories({String? search});

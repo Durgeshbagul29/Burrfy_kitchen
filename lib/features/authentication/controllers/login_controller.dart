@@ -8,7 +8,7 @@ import 'package:burrfy_kitchen/core/services/local_storage_service.dart';
 import 'package:burrfy_kitchen/core/services/push_notification_service.dart';
 import 'package:burrfy_kitchen/core/utils/popups/loaders.dart';
 import '../models/auth_models.dart';
-import '../repositories/auth_repository.dart';
+import '../../../core/repositories/auth_repository.dart';
 
 class LoginController extends GetxController {
   static LoginController get instance => Get.find<LoginController>();

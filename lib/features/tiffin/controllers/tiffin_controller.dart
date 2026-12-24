@@ -10,7 +10,7 @@ import '../models/subscription_model.dart';
 import '../models/tiffin_duration_model.dart';
 import '../models/tiffin_plan_model.dart';
 import '../models/tiffin_plan_request.dart';
-import '../repositories/subscription_repository.dart';
+import '../../../core/repositories/subscription_repository.dart';
 
 class TiffinController extends GetxController {
   TiffinController(this._repo);

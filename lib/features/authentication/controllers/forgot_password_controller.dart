@@ -9,7 +9,7 @@ import 'package:burrfy_kitchen/core/utils/constants/app_text.dart';
 import 'package:burrfy_kitchen/core/utils/popups/loaders.dart';
 import 'package:burrfy_kitchen/core/utils/validators/validators.dart';
 import '../models/auth_models.dart';
-import '../repositories/auth_repository.dart';
+import '../../../core/repositories/auth_repository.dart';
 import '../screens/forgot_password/widgets/otp_pin_input.dart';
 
 class ForgotPasswordController extends GetxController {

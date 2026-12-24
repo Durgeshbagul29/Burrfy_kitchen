@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
 
 import '../../menu/models/review_model.dart';
-import '../../menu/repositories/menu_repository.dart';
+import '../../../core/repositories/menu_repository.dart';
 
 class KitchenReviewsController extends GetxController {
   KitchenReviewsController(this._menuRepository);

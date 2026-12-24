@@ -6,7 +6,7 @@ import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import 'package:burrfy_kitchen/core/widgets/app_button.dart';
 import 'package:burrfy_kitchen/core/widgets/app_snackbar.dart';
 import 'package:burrfy_kitchen/features/profile/models/profile_api_models.dart';
-import 'package:burrfy_kitchen/features/profile/repositories/profile_repository.dart';
+import 'package:burrfy_kitchen/core/repositories/profile_repository.dart';
 
 class ScheduleSlotsSheet extends StatefulWidget {
   const ScheduleSlotsSheet({super.key});

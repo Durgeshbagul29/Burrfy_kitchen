@@ -1,7 +1,7 @@
-import '../../../core/network/api_response.dart';
-import '../models/order_api_models.dart';
-import '../models/order_model.dart';
-import '../../../core/services/order_service.dart';
+import '../network/api_response.dart';
+import '../../features/orders/models/order_api_models.dart';
+import '../../features/orders/models/order_model.dart';
+import '../services/order_service.dart';
 
 class OrdersPageResult {
   const OrdersPageResult({

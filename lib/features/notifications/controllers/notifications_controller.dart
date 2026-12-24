@@ -5,7 +5,7 @@ import '../../../core/routes/app_routes.dart';
 import '../../../core/widgets/app_confirmation_dialog.dart';
 import '../../../core/widgets/app_snackbar.dart';
 import '../models/notification_model.dart';
-import '../repositories/notification_repository.dart';
+import '../../../core/repositories/notification_repository.dart';
 
 class NotificationsController extends GetxController {
   NotificationsController(this._repo);

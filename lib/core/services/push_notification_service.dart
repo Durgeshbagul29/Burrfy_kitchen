@@ -12,7 +12,7 @@ import 'package:get/get.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../../features/authentication/models/auth_models.dart';
-import '../../features/authentication/repositories/auth_repository.dart';
+import '../repositories/auth_repository.dart';
 import '../../features/notifications/controllers/notifications_controller.dart';
 import '../../features/orders/controllers/orders_controller.dart';
 import '../routes/app_routes.dart';

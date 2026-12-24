@@ -7,12 +7,12 @@ import 'package:burrfy_kitchen/core/network/api_exceptions.dart';
 import 'package:burrfy_kitchen/core/routes/app_routes.dart';
 import 'package:burrfy_kitchen/core/services/auth_session_service.dart';
 import 'package:burrfy_kitchen/features/authentication/models/auth_models.dart';
-import 'package:burrfy_kitchen/features/authentication/repositories/auth_repository.dart';
+import 'package:burrfy_kitchen/core/repositories/auth_repository.dart';
 import '../../../core/widgets/app_confirmation_dialog.dart';
 import '../../../core/widgets/app_snackbar.dart';
 import '../models/profile_api_models.dart';
 import '../models/restaurant_profile.dart';
-import '../repositories/profile_repository.dart';
+import '../../../core/repositories/profile_repository.dart';
 
 class ProfileController extends GetxController {
   ProfileController(this._repo);

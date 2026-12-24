@@ -4,7 +4,7 @@ import '../../../core/network/api_exceptions.dart';
 import '../../../core/widgets/app_snackbar.dart';
 import '../models/order_api_models.dart';
 import '../models/order_model.dart';
-import '../repositories/order_repository.dart';
+import '../../../core/repositories/order_repository.dart';
 
 class OrdersController extends GetxController {
   OrdersController(this._repo);

@@ -11,7 +11,7 @@ import '../models/category_model.dart';
 import '../models/product_model.dart';
 import '../models/product_request.dart';
 import '../models/review_model.dart';
-import '../repositories/menu_repository.dart';
+import '../../../core/repositories/menu_repository.dart';
 
 class KitchenMenuController extends GetxController {
   KitchenMenuController(this._repo);

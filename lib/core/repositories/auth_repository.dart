@@ -1,11 +1,11 @@
 import 'package:get/get.dart';
 
-import '../../../core/network/api_exceptions.dart';
-import '../../../core/services/auth_session_service.dart';
-import '../../../core/services/local_storage_service.dart';
-import '../models/auth_models.dart';
-import '../models/kitchen_me_model.dart';
-import '../../../core/services/auth_service.dart';
+import '../network/api_exceptions.dart';
+import '../services/auth_session_service.dart';
+import '../services/local_storage_service.dart';
+import '../../features/authentication/models/auth_models.dart';
+import '../../features/authentication/models/kitchen_me_model.dart';
+import '../services/auth_service.dart';
 
 abstract class AuthRepository {
   Future<LoginResponse> login(
