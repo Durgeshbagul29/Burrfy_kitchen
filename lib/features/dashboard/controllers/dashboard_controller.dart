@@ -27,7 +27,7 @@ class DashboardController extends GetxController {
   final hasMoreWithdrawals = false.obs;
   final totalWithdrawals = 0.obs;
   final isSubmitting = false.obs;
-  final isAmountVisible = true.obs;
+  final isAmountVisible = false.obs;
   final lastUpdatedAt = DateTime.now().obs;
   final errorMessage = RxnString();
 
