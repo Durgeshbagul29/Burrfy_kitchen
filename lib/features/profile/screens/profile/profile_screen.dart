@@ -11,6 +11,7 @@ import 'package:burrfy_kitchen/core/widgets/app_empty_state.dart';
 import '../../controllers/profile_controller.dart';
 import 'widgets/kyc_details_section.dart';
 import 'widgets/profile_header_card.dart';
+import 'widgets/profile_quick_menu_section.dart';
 import 'widgets/profile_shimmer.dart';
 import 'widgets/shop_info_section.dart';
 
@@ -50,6 +51,8 @@ class ProfileScreen extends GetView<ProfileController> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 ProfileHeaderCard(profile: p),
+                const SizedBox(height: AppSizes.md),
+                const ProfileQuickMenuSection(),
                 const SizedBox(height: AppSizes.md),
                 TwoColumnLayout(
                   left: [
