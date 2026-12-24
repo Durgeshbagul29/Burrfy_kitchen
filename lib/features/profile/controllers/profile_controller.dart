@@ -247,9 +247,9 @@ class ProfileController extends GetxController {
     if (isTogglingStatus.value) return;
     if (!open) {
       final ok = await AppConfirmationDialog.show(
-        title: 'Close restaurant?',
+        title: 'Close kitchen?',
         message: 'You will stop receiving new orders until you open again.',
-        confirmText: 'Close Restaurant',
+        confirmText: 'Close Kitchen',
         destructive: true,
       );
       if (!ok) return;
@@ -276,13 +276,13 @@ class ProfileController extends GetxController {
         profile.value = current.copyWith(isOpen: actualOpen);
       }
       AppSnackbar.info(
-        actualOpen ? 'Restaurant is open' : 'Restaurant is closed',
+        actualOpen ? 'Kitchen is open' : 'Kitchen is closed',
         actualOpen ? 'You are now accepting orders.' : 'New orders are paused.',
       );
     } on ApiException catch (e) {
       AppSnackbar.error('Update failed', e.message);
     } catch (_) {
-      AppSnackbar.error('Update failed', 'Could not update restaurant status.');
+      AppSnackbar.error('Update failed', 'Could not update kitchen status.');
     } finally {
       isTogglingStatus.value = false;
     }

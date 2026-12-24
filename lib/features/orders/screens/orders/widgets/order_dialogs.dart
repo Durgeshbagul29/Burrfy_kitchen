@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
@@ -15,7 +15,7 @@ class OrderDialogs {
   static const rejectReasons = [
     'Item unavailable',
     'Kitchen busy',
-    'Restaurant closed',
+    'Kitchen closed',
     'Other',
   ];
 

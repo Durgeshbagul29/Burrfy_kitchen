@@ -3,7 +3,7 @@ class AppText {
 
   // App Identity
   static const String appName = 'Burrfy Kitchen';
-  static const String appTagline = 'Restaurant & Tiffin Partner Portal';
+  static const String appTagline = 'Kitchen & Tiffin Partner Portal';
 
   // Navigation Labels
   static const String navOrders = 'Orders';

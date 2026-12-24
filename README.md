@@ -1,4 +1,4 @@
-# Burrfy Kitchen (Restaurant Partner App) - UI only
+# Burrfy Kitchen (Kitchen Partner App) - UI only
 
 Flutter + GetX + Material 3, mock data only (no backend).
 

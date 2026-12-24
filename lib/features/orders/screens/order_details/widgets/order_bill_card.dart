@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 
 import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import 'package:burrfy_kitchen/core/utils/formatters/price_formatter.dart';
@@ -28,7 +28,7 @@ class OrderBillCard extends StatelessWidget {
             ),
           if (order.restaurantDiscountAmount > 0)
             InfoRow(
-              label: 'Restaurant discount',
+              label: 'Kitchen discount',
               value: '-${PriceFormatter.format(order.restaurantDiscountAmount)}',
             ),
           InfoRow(

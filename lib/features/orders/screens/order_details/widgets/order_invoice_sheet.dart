@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 
 import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
 import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
@@ -128,7 +128,7 @@ class OrderInvoiceSheet extends StatelessWidget {
                 ),
               if ((summary['restaurant_discount_amount'] ?? 0) != 0)
                 InfoRow(
-                  label: 'Restaurant discount',
+                  label: 'Kitchen discount',
                   value: '-${_money(summary['restaurant_discount_amount'])}',
                 ),
               InfoRow(label: 'Tax', value: _money(summary['total_tax_amount'])),
