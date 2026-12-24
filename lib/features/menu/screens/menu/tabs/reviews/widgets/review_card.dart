@@ -80,6 +80,12 @@ class ReviewCard extends StatelessWidget {
             InkWell(
               onTap: onFilterByFood,
               borderRadius: BorderRadius.circular(AppSizes.sm),
+              splashFactory: NoSplash.splashFactory,
+              splashColor: Colors.transparent,
+              highlightColor: Colors.transparent,
+              hoverColor: Colors.transparent,
+              focusColor: Colors.transparent,
+              overlayColor: const WidgetStatePropertyAll(Colors.transparent),
               child: AppStatusBadge(
                 label: review.foodName!,
                 color: AppColors.info,

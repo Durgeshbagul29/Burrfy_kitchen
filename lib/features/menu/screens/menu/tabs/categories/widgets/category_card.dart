@@ -45,6 +45,12 @@ class CategoryCard extends StatelessWidget {
           InkWell(
             borderRadius: BorderRadius.circular(AppSizes.cardRadiusMd),
             onTap: onToggle,
+            splashFactory: NoSplash.splashFactory,
+            splashColor: Colors.transparent,
+            highlightColor: Colors.transparent,
+            hoverColor: Colors.transparent,
+            focusColor: Colors.transparent,
+            overlayColor: const WidgetStatePropertyAll(Colors.transparent),
             child: Padding(
               padding: const EdgeInsets.symmetric(
                 horizontal: AppSizes.md,

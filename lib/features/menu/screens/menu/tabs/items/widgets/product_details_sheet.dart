@@ -2,12 +2,14 @@ import 'package:flutter/material.dart';
 
 import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
 import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
+import 'package:burrfy_kitchen/core/utils/formatters/date_formatter.dart';
 import 'package:burrfy_kitchen/core/utils/formatters/price_formatter.dart';
 import 'package:burrfy_kitchen/core/widgets/app_button.dart';
 import 'package:burrfy_kitchen/core/widgets/app_cached_image.dart';
 import 'package:burrfy_kitchen/core/widgets/app_card.dart';
 import 'package:burrfy_kitchen/core/widgets/app_status_badge.dart';
 import '../../../../../models/product_model.dart';
+import '../../../../../models/review_model.dart';
 
 class ProductDetailsSheet extends StatelessWidget {
   const ProductDetailsSheet({
@@ -52,6 +54,15 @@ class ProductDetailsSheet extends StatelessWidget {
     );
   }
 
+  String _formatTime(String raw) {
+    final parts = raw.split(':');
+    if (parts.length < 2) return raw;
+    final h = int.tryParse(parts[0]);
+    final m = int.tryParse(parts[1]);
+    if (h == null || m == null) return raw;
+    return DateFormatter.timeOfDay(TimeOfDay(hour: h, minute: m));
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -59,10 +70,28 @@ class ProductDetailsSheet extends StatelessWidget {
       0,
       (sum, v) => sum + v,
     );
+    final discountLabel = product.discountType == 'percent'
+        ? '${product.discount.toStringAsFixed(0)}%'
+        : PriceFormatter.format(product.discount);
+    final discountDisplay = product.discountAmount != null &&
+            product.discountAmount! > 0
+        ? '$discountLabel (-${PriceFormatter.format(product.discountAmount!)})'
+        : discountLabel;
+    final taxLabel = product.taxType == 'percent'
+        ? '${product.tax.toStringAsFixed(product.tax == product.tax.roundToDouble() ? 0 : 2)}%'
+        : PriceFormatter.format(product.tax);
+    final taxDisplay = product.taxAmount > 0
+        ? '$taxLabel (+${PriceFormatter.format(product.taxAmount)})'
+        : taxLabel;
+
+    final hasRestaurantInfo = (product.restaurantName != null &&
+            product.restaurantName!.trim().isNotEmpty) ||
+        (product.restaurantAddress != null &&
+            product.restaurantAddress!.trim().isNotEmpty);
 
     return ConstrainedBox(
       constraints:
-          BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.9),
+          BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.92),
       child: SafeArea(
         top: false,
         child: SingleChildScrollView(
@@ -136,6 +165,12 @@ class ProductDetailsSheet extends StatelessWidget {
                     label: categoryName,
                     color: AppColors.info,
                   ),
+                  if (product.scheduleOrder)
+                    const AppStatusBadge(
+                      label: 'Schedule Order',
+                      color: AppColors.primary,
+                      icon: Icons.schedule_rounded,
+                    ),
                 ],
               ),
               if (product.description != null &&
@@ -149,141 +184,244 @@ class ProductDetailsSheet extends StatelessWidget {
                 ),
               ],
               const SizedBox(height: AppSizes.md),
-              AppCard(
+              Row(
+                children: [
+                  Expanded(
+                    child: _StatTile(
+                      icon: Icons.shopping_bag_outlined,
+                      label: 'Orders',
+                      value: '${product.orderCount}',
+                      color: AppColors.primary,
+                    ),
+                  ),
+                  const SizedBox(width: AppSizes.sm),
+                  Expanded(
+                    child: _StatTile(
+                      icon: Icons.star_rounded,
+                      label: 'Rating',
+                      value: product.avgRating > 0
+                          ? product.avgRating.toStringAsFixed(1)
+                          : '-',
+                      color: AppColors.warning,
+                    ),
+                  ),
+                  const SizedBox(width: AppSizes.sm),
+                  Expanded(
+                    child: _StatTile(
+                      icon: Icons.inventory_2_outlined,
+                      label: 'Quantity',
+                      value: product.foodQty != null ? '${product.foodQty}' : '-',
+                      color: AppColors.info,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: AppSizes.md),
+              AppSection(
+                title: 'Pricing',
+                icon: Icons.payments_outlined,
                 child: Column(
                   children: [
                     InfoRow(
-                      label: 'Price',
+                      label: 'Base Price',
                       value: PriceFormatter.format(product.price),
-                      bold: true,
                     ),
-                    if (product.discount > 0) ...[
+                    if (product.discount > 0)
                       InfoRow(
                         label: 'Discount',
-                        value: product.discountType == 'percent'
-                            ? '${product.discount.toStringAsFixed(0)}%'
-                            : PriceFormatter.format(product.discount),
+                        value: discountDisplay,
                       ),
+                    if (product.restaurantDiscount > 0)
                       InfoRow(
-                        label: 'Final Price',
-                        value: PriceFormatter.format(product.discountedPrice),
-                        bold: true,
+                        label: 'Kitchen Discount',
+                        value: '${product.restaurantDiscount.toStringAsFixed(0)}%',
                       ),
-                    ],
-                    if (product.foodQty != null)
-                      InfoRow(
-                        label: 'Food Quantity',
-                        value: '${product.foodQty}',
+                    InfoRow(
+                      label: 'Tax',
+                      value: taxDisplay,
+                    ),
+                    const Divider(height: AppSizes.md),
+                    InfoRow(
+                      label: 'Final Price',
+                      valueWidget: Text(
+                        PriceFormatter.format(product.discountedPrice),
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          color: AppColors.primary,
+                          fontWeight: FontWeight.w800,
+                        ),
                       ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: AppSizes.md),
+              AppSection(
+                title: 'Availability & Info',
+                icon: Icons.info_outline_rounded,
+                child: Column(
+                  children: [
+                    InfoRow(
+                      label: 'Item ID',
+                      value: '#${product.id}',
+                    ),
+                    InfoRow(
+                      label: 'Status',
+                      value: product.isAvailable ? 'Available' : 'Hidden',
+                    ),
                     if (product.availableTimeStarts != null &&
                         product.availableTimeEnds != null)
                       InfoRow(
                         label: 'Available Hours',
                         value:
-                            '${product.availableTimeStarts} - ${product.availableTimeEnds}',
+                            '${_formatTime(product.availableTimeStarts!)} - ${_formatTime(product.availableTimeEnds!)}',
+                      ),
+                    InfoRow(
+                      label: 'Schedule Order',
+                      value: product.scheduleOrder ? 'Enabled' : 'Disabled',
+                    ),
+                    if (product.foodQty != null)
+                      InfoRow(
+                        label: 'Food Quantity',
+                        value: '${product.foodQty}',
+                      ),
+                    if (product.createdAt != null)
+                      InfoRow(
+                        label: 'Created',
+                        value: DateFormatter.date(product.createdAt!),
+                      ),
+                    if (product.updatedAt != null)
+                      InfoRow(
+                        label: 'Last Updated',
+                        value: DateFormatter.date(product.updatedAt!),
                       ),
                   ],
                 ),
               ),
-              if (product.variations.isNotEmpty) ...[
+              if (hasRestaurantInfo) ...[
                 const SizedBox(height: AppSizes.md),
-                Text(
-                  'Variations',
-                  style: theme.textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.w700,
+                AppSection(
+                  title: 'Kitchen Details',
+                  icon: Icons.storefront_outlined,
+                  child: Column(
+                    children: [
+                      if (product.restaurantName != null &&
+                          product.restaurantName!.trim().isNotEmpty)
+                        InfoRow(
+                          label: 'Kitchen',
+                          value: product.restaurantName!,
+                          bold: true,
+                        ),
+                      if (product.restaurantAddress != null &&
+                          product.restaurantAddress!.trim().isNotEmpty)
+                        InfoRow(
+                          label: 'Address',
+                          value: product.restaurantAddress!,
+                        ),
+                      if (product.restaurantOpeningTime != null &&
+                          product.restaurantClosingTime != null)
+                        InfoRow(
+                          label: 'Kitchen Hours',
+                          value:
+                              '${_formatTime(product.restaurantOpeningTime!)} - ${_formatTime(product.restaurantClosingTime!)}',
+                        ),
+                    ],
                   ),
                 ),
-                const SizedBox(height: AppSizes.xs),
-                Wrap(
-                  spacing: AppSizes.xs,
-                  runSpacing: AppSizes.xs,
-                  children: [
-                    for (final v in product.variations)
-                      AppStatusBadge(
-                        label: '${v.type}: ${PriceFormatter.format(v.price)}',
-                        color: AppColors.primary,
-                      ),
-                  ],
+              ],
+              if (product.variations.isNotEmpty) ...[
+                const SizedBox(height: AppSizes.md),
+                AppSection(
+                  title: 'Variations',
+                  icon: Icons.tune_rounded,
+                  child: Wrap(
+                    spacing: AppSizes.xs,
+                    runSpacing: AppSizes.xs,
+                    children: [
+                      for (final v in product.variations)
+                        AppStatusBadge(
+                          label:
+                              '${v.type}: ${PriceFormatter.format(v.price)}',
+                          color: AppColors.primary,
+                        ),
+                    ],
+                  ),
                 ),
               ],
               if (product.ratingBreakdown.isNotEmpty ||
                   product.avgRating > 0) ...[
                 const SizedBox(height: AppSizes.md),
-                AppCard(
+                AppSection(
+                  title: 'Ratings & Breakdown',
+                  icon: Icons.star_rounded,
+                  trailing: Text(
+                    '${product.avgRating.toStringAsFixed(1)} ★ (${product.ratingCount} rated)',
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: AppColors.textSecondary,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                   child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Row(
-                        children: [
-                          const Icon(
-                            Icons.star_rounded,
-                            color: AppColors.warning,
-                            size: 20,
-                          ),
-                          const SizedBox(width: AppSizes.xs),
-                          Text(
-                            '${product.avgRating.toStringAsFixed(1)} rating',
-                            style: theme.textTheme.titleSmall?.copyWith(
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                          const SizedBox(width: AppSizes.xs),
-                          Text(
-                            '(${product.ratingCount} reviews)',
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              color: AppColors.textSecondary,
-                            ),
-                          ),
-                        ],
-                      ),
-                      if (product.ratingBreakdown.isNotEmpty) ...[
-                        const SizedBox(height: AppSizes.sm),
-                        for (var star = 5; star >= 1; star--) ...[
-                          Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 2),
-                            child: Row(
-                              children: [
-                                SizedBox(
-                                  width: 28,
-                                  child: Text(
-                                    '$star★',
-                                    style: theme.textTheme.labelSmall,
+                      for (var star = 5; star >= 1; star--)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 2),
+                          child: Row(
+                            children: [
+                              SizedBox(
+                                width: 28,
+                                child: Text(
+                                  '$star★',
+                                  style: theme.textTheme.labelSmall,
+                                ),
+                              ),
+                              Expanded(
+                                child: LinearProgressIndicator(
+                                  value: totalRatings > 0
+                                      ? (product.ratingBreakdown[star] ?? 0) /
+                                          totalRatings
+                                      : 0,
+                                  backgroundColor: theme.dividerColor
+                                      .withValues(alpha: 0.35),
+                                  color: AppColors.warning,
+                                  minHeight: 6,
+                                  borderRadius: BorderRadius.circular(4),
+                                ),
+                              ),
+                              const SizedBox(width: AppSizes.sm),
+                              SizedBox(
+                                width: 28,
+                                child: Text(
+                                  '${product.ratingBreakdown[star] ?? 0}',
+                                  textAlign: TextAlign.right,
+                                  style: theme.textTheme.labelSmall?.copyWith(
+                                    color: AppColors.textSecondary,
                                   ),
                                 ),
-                                Expanded(
-                                  child: LinearProgressIndicator(
-                                    value: totalRatings > 0
-                                        ? (product.ratingBreakdown[star] ?? 0) /
-                                            totalRatings
-                                        : 0,
-                                    backgroundColor: theme.dividerColor
-                                        .withValues(alpha: 0.35),
-                                    color: AppColors.warning,
-                                    minHeight: 6,
-                                    borderRadius: BorderRadius.circular(4),
-                                  ),
-                                ),
-                                const SizedBox(width: AppSizes.sm),
-                                SizedBox(
-                                  width: 28,
-                                  child: Text(
-                                    '${product.ratingBreakdown[star] ?? 0}',
-                                    textAlign: TextAlign.right,
-                                    style: theme.textTheme.labelSmall?.copyWith(
-                                      color: AppColors.textSecondary,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
+                              ),
+                            ],
                           ),
-                        ],
+                        ),
+                    ],
+                  ),
+                ),
+              ],
+              if (product.reviews.isNotEmpty) ...[
+                const SizedBox(height: AppSizes.md),
+                AppSection(
+                  title: 'Customer Reviews (${product.reviewsCount})',
+                  icon: Icons.rate_review_outlined,
+                  child: Column(
+                    children: [
+                      for (var i = 0; i < product.reviews.length; i++) ...[
+                        _ProductReviewTile(review: product.reviews[i]),
+                        if (i < product.reviews.length - 1)
+                          const Divider(height: AppSizes.md),
                       ],
                     ],
                   ),
                 ),
               ],
-              const SizedBox(height: AppSizes.md),
+              const SizedBox(height: AppSizes.lg),
               Row(
                 children: [
                   Expanded(
@@ -324,6 +462,112 @@ class ProductDetailsSheet extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _StatTile extends StatelessWidget {
+  const _StatTile({
+    required this.icon,
+    required this.label,
+    required this.value,
+    required this.color,
+  });
+
+  final IconData icon;
+  final String label;
+  final String value;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSizes.sm,
+        vertical: AppSizes.sm + 2,
+      ),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(AppSizes.cardRadiusMd),
+        border: Border.all(color: color.withValues(alpha: 0.2)),
+      ),
+      child: Column(
+        children: [
+          Icon(icon, size: 18, color: color),
+          const SizedBox(height: 4),
+          Text(
+            value,
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          Text(
+            label,
+            style: theme.textTheme.labelSmall?.copyWith(
+              color: AppColors.textSecondary,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ProductReviewTile extends StatelessWidget {
+  const _ProductReviewTile({required this.review});
+
+  final ReviewModel review;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final secondary =
+        theme.textTheme.bodySmall?.copyWith(color: AppColors.textSecondary);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            AppStatusBadge(
+              label: review.rating.toStringAsFixed(1),
+              color: review.rating >= 4
+                  ? AppColors.success
+                  : review.rating >= 3
+                      ? AppColors.warning
+                      : AppColors.error,
+              icon: Icons.star_rounded,
+            ),
+            const SizedBox(width: AppSizes.xs),
+            if (review.orderId != null)
+              Expanded(
+                child: Text(
+                  'Order #${review.orderId}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              )
+            else
+              const Spacer(),
+            if (review.createdAt != null)
+              Text(
+                DateFormatter.date(review.createdAt!),
+                style: secondary,
+              ),
+          ],
+        ),
+        if (review.comment != null && review.comment!.trim().isNotEmpty) ...[
+          const SizedBox(height: AppSizes.xs),
+          Text(
+            review.comment!.trim(),
+            style: theme.textTheme.bodyMedium,
+          ),
+        ],
+      ],
     );
   }
 }

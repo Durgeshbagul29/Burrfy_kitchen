@@ -8,6 +8,8 @@ class ReviewModel {
     this.customerName,
     this.foodId,
     this.foodName,
+    this.orderId,
+    this.userId,
     this.createdAt,
   });
 
@@ -17,6 +19,8 @@ class ReviewModel {
   final String? customerName;
   final int? foodId;
   final String? foodName;
+  final int? orderId;
+  final int? userId;
   final DateTime? createdAt;
 
   factory ReviewModel.fromJson(Map<String, dynamic> json) {
@@ -41,6 +45,8 @@ class ReviewModel {
           : null,
       foodId: asInt(json['food_id'] ?? food?['id']),
       foodName: foodName,
+      orderId: asInt(json['order_id']),
+      userId: asInt(json['user_id']),
       createdAt: json['created_at'] != null
           ? DateTime.tryParse(json['created_at'].toString())
           : null,
