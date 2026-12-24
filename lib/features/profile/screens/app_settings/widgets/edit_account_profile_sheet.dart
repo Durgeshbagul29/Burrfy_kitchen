@@ -53,6 +53,7 @@ class _EditAccountProfileSheetState extends State<EditAccountProfileSheet> {
 
   Future<void> _submit() async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
+    FocusScope.of(context).unfocus();
     setState(() => _submitting = true);
     final ok = await Get.find<AppSettingsController>().updateAccountProfile(
       firstName: _firstNameCtrl.text,
@@ -72,107 +73,114 @@ class _EditAccountProfileSheetState extends State<EditAccountProfileSheet> {
     final theme = Theme.of(context);
     final bottomInset = MediaQuery.of(context).viewInsets.bottom;
 
-    return Padding(
-      padding: EdgeInsets.fromLTRB(
-        AppSizes.md,
-        0,
-        AppSizes.md,
-        bottomInset + AppSizes.lg,
-      ),
-      child: SingleChildScrollView(
-        child: Form(
-          key: _formKey,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                'Edit Account Profile',
-                style: theme.textTheme.titleLarge?.copyWith(
-                  fontWeight: FontWeight.w700,
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(
+          AppSizes.md,
+          0,
+          AppSizes.md,
+          bottomInset + AppSizes.lg,
+        ),
+        child: SingleChildScrollView(
+          child: Form(
+            key: _formKey,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  'Edit Account Profile',
+                  style: theme.textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
-              ),
-              const SizedBox(height: AppSizes.xs),
-              Text(
-                'Update your personal contact information.',
-                style: theme.textTheme.bodySmall,
-              ),
-              const SizedBox(height: AppSizes.md),
-              Row(
-                children: [
-                  Expanded(
-                    child: AppTextField(
-                      label: 'First name',
-                      controller: _firstNameCtrl,
-                      validator: (v) => (v == null || v.trim().isEmpty)
-                          ? 'Required'
-                          : null,
+                const SizedBox(height: AppSizes.xs),
+                Text(
+                  'Update your personal contact information.',
+                  style: theme.textTheme.bodySmall,
+                ),
+                const SizedBox(height: AppSizes.md),
+                Row(
+                  children: [
+                    Expanded(
+                      child: AppTextField(
+                        label: 'First name',
+                        controller: _firstNameCtrl,
+                        readOnly: _submitting,
+                        validator: (v) => (v == null || v.trim().isEmpty)
+                            ? 'Required'
+                            : null,
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: AppSizes.sm),
-                  Expanded(
-                    child: AppTextField(
-                      label: 'Last name',
-                      controller: _lastNameCtrl,
-                      validator: (v) => (v == null || v.trim().isEmpty)
-                          ? 'Required'
-                          : null,
+                    const SizedBox(width: AppSizes.sm),
+                    Expanded(
+                      child: AppTextField(
+                        label: 'Last name',
+                        controller: _lastNameCtrl,
+                        readOnly: _submitting,
+                        validator: (v) => (v == null || v.trim().isEmpty)
+                            ? 'Required'
+                            : null,
+                      ),
                     ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: AppSizes.sm + AppSizes.xs),
-              AppTextField(
-                label: 'Email address',
-                controller: _emailCtrl,
-                keyboardType: TextInputType.emailAddress,
-                prefixIcon: Icons.email_outlined,
-                validator: (v) {
-                  final text = (v ?? '').trim();
-                  if (text.isEmpty || !text.contains('@')) {
-                    return 'Enter a valid email address';
-                  }
-                  return null;
-                },
-              ),
-              const SizedBox(height: AppSizes.sm + AppSizes.xs),
-              AppTextField(
-                label: 'Phone number',
-                controller: _phoneCtrl,
-                keyboardType: TextInputType.phone,
-                prefixIcon: Icons.phone_outlined,
-                validator: (v) {
-                  final text = (v ?? '').trim();
-                  if (text.length < 7) {
-                    return 'Enter a valid phone number';
-                  }
-                  return null;
-                },
-              ),
-              const SizedBox(height: AppSizes.lg),
-              Row(
-                children: [
-                  Expanded(
-                    child: AppButton(
-                      label: 'Cancel',
-                      type: AppButtonType.neutral,
-                      expand: true,
-                      onPressed:
-                          _submitting ? null : () => Navigator.of(context).pop(),
+                  ],
+                ),
+                const SizedBox(height: AppSizes.sm + AppSizes.xs),
+                AppTextField(
+                  label: 'Email address',
+                  controller: _emailCtrl,
+                  readOnly: _submitting,
+                  keyboardType: TextInputType.emailAddress,
+                  prefixIcon: Icons.email_outlined,
+                  validator: (v) {
+                    final text = (v ?? '').trim();
+                    if (text.isEmpty || !text.contains('@')) {
+                      return 'Enter a valid email address';
+                    }
+                    return null;
+                  },
+                ),
+                const SizedBox(height: AppSizes.sm + AppSizes.xs),
+                AppTextField(
+                  label: 'Phone number',
+                  controller: _phoneCtrl,
+                  readOnly: _submitting,
+                  keyboardType: TextInputType.phone,
+                  prefixIcon: Icons.phone_outlined,
+                  validator: (v) {
+                    final text = (v ?? '').trim();
+                    if (text.length < 7) {
+                      return 'Enter a valid phone number';
+                    }
+                    return null;
+                  },
+                ),
+                const SizedBox(height: AppSizes.lg),
+                Row(
+                  children: [
+                    Expanded(
+                      child: AppButton(
+                        label: 'Cancel',
+                        type: AppButtonType.neutral,
+                        expand: true,
+                        onPressed:
+                            _submitting ? null : () => Navigator.of(context).pop(),
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: AppSizes.sm + AppSizes.xs),
-                  Expanded(
-                    child: AppButton(
-                      label: 'Save Changes',
-                      expand: true,
-                      isLoading: _submitting,
-                      onPressed: _submit,
+                    const SizedBox(width: AppSizes.sm + AppSizes.xs),
+                    Expanded(
+                      child: AppButton(
+                        label: 'Save Changes',
+                        expand: true,
+                        isLoading: _submitting,
+                        onPressed: _submit,
+                      ),
                     ),
-                  ),
-                ],
-              ),
-            ],
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       ),
