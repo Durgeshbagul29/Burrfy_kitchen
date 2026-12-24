@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:burrfy_kitchen/core/layout/navigation_controller.dart';
@@ -7,7 +7,7 @@ import 'package:burrfy_kitchen/core/routes/app_routes.dart';
 import 'package:burrfy_kitchen/core/services/local_storage_service.dart';
 import 'package:burrfy_kitchen/core/services/push_notification_service.dart';
 import 'package:burrfy_kitchen/core/utils/popups/loaders.dart';
-import '../models/auth_models.dart';
+import 'package:burrfy_kitchen/features/authentication/models/login_request.dart';
 import '../../../core/repositories/auth_repository.dart';
 
 class LoginController extends GetxController {

@@ -5,7 +5,8 @@ import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import 'package:burrfy_kitchen/core/utils/formatters/date_formatter.dart';
 import 'package:burrfy_kitchen/core/widgets/app_card.dart';
 import 'package:burrfy_kitchen/core/widgets/app_status_badge.dart';
-import '../../../models/order_model.dart';
+import 'package:burrfy_kitchen/features/orders/models/order_enums.dart';
+import 'package:burrfy_kitchen/features/orders/models/order_model.dart';
 import '../../orders/widgets/order_action_buttons.dart';
 
 class OrderHeaderCard extends StatelessWidget {

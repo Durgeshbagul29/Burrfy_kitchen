@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:burrfy_kitchen/core/network/api_exceptions.dart';
@@ -6,7 +6,7 @@ import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import 'package:burrfy_kitchen/core/widgets/app_button.dart';
 import 'package:burrfy_kitchen/core/widgets/app_loader.dart';
 import 'package:burrfy_kitchen/core/widgets/app_snackbar.dart';
-import 'package:burrfy_kitchen/features/profile/models/profile_api_models.dart';
+import 'package:burrfy_kitchen/features/profile/models/update_shop_request.dart';
 import 'package:burrfy_kitchen/core/repositories/profile_repository.dart';
 
 class ShopProfileSheet extends StatefulWidget {

@@ -1,10 +1,15 @@
-import 'dart:io';
+﻿import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 
-import '../../features/profile/models/profile_api_models.dart';
-import '../../features/profile/models/restaurant_profile.dart';
+import 'package:burrfy_kitchen/features/profile/models/business_setup_request.dart';
+import 'package:burrfy_kitchen/features/profile/models/kyc_document_data.dart';
+import 'package:burrfy_kitchen/features/profile/models/restaurant_profile.dart';
+import 'package:burrfy_kitchen/features/profile/models/schedule_slot_request.dart';
+import 'package:burrfy_kitchen/features/profile/models/shop_profile_model.dart';
+import 'package:burrfy_kitchen/features/profile/models/update_profile_request.dart';
+import 'package:burrfy_kitchen/features/profile/models/update_shop_request.dart';
 import '../services/profile_service.dart';
 
 abstract class ProfileRepository {

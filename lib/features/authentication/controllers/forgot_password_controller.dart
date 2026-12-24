@@ -1,4 +1,4 @@
-import 'dart:async';
+﻿import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -8,7 +8,7 @@ import 'package:burrfy_kitchen/core/routes/app_routes.dart';
 import 'package:burrfy_kitchen/core/utils/constants/app_text.dart';
 import 'package:burrfy_kitchen/core/utils/popups/loaders.dart';
 import 'package:burrfy_kitchen/core/utils/validators/validators.dart';
-import '../models/auth_models.dart';
+import 'package:burrfy_kitchen/features/authentication/models/reset_password_request.dart';
 import '../../../core/repositories/auth_repository.dart';
 import '../screens/forgot_password/widgets/otp_pin_input.dart';
 

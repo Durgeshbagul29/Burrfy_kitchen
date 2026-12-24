@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
 import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import 'package:burrfy_kitchen/core/widgets/app_card.dart';
-import '../../../models/restaurant_profile.dart';
+import 'package:burrfy_kitchen/features/profile/models/restaurant_profile.dart';
 import 'kyc_document_viewer_page.dart';
 
 class KycDetailsSection extends StatelessWidget {

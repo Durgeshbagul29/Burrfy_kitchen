@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
 import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import 'package:burrfy_kitchen/core/utils/formatters/price_formatter.dart';
 import 'package:burrfy_kitchen/core/widgets/app_card.dart';
-import '../../../models/order_api_models.dart';
+import 'package:burrfy_kitchen/features/orders/models/order_invoice_model.dart';
 
 class OrderInvoiceSheet extends StatelessWidget {
   const OrderInvoiceSheet({super.key, required this.invoice});
@@ -99,7 +99,7 @@ class OrderInvoiceSheet extends StatelessWidget {
                   child: Row(
                     children: [
                       Text(
-                        '${item['quantity'] ?? 1}× ',
+                        '${item['quantity'] ?? 1}Ã— ',
                         style: theme.textTheme.bodyMedium?.copyWith(
                           color: AppColors.primary,
                           fontWeight: FontWeight.w700,

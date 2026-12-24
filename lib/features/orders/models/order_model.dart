@@ -1,174 +1,6 @@
-import 'package:flutter/material.dart';
-
-import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
-
-enum OrderStatus { newOrder, accepted, preparing, ready, completed, cancelled }
-
-extension OrderStatusX on OrderStatus {
-  String get label => switch (this) {
-        OrderStatus.newOrder => 'New',
-        OrderStatus.accepted => 'Accepted',
-        OrderStatus.preparing => 'Preparing',
-        OrderStatus.ready => 'Ready',
-        OrderStatus.completed => 'Completed',
-        OrderStatus.cancelled => 'Cancelled',
-      };
-
-  Color get color => switch (this) {
-        OrderStatus.newOrder => AppColors.primary,
-        OrderStatus.accepted => AppColors.info,
-        OrderStatus.preparing => AppColors.warning,
-        OrderStatus.ready => AppColors.success,
-        OrderStatus.completed => AppColors.secondary,
-        OrderStatus.cancelled => AppColors.error,
-      };
-
-  IconData get icon => switch (this) {
-        OrderStatus.newOrder => Icons.notifications_active_rounded,
-        OrderStatus.accepted => Icons.thumb_up_alt_rounded,
-        OrderStatus.preparing => Icons.soup_kitchen_rounded,
-        OrderStatus.ready => Icons.takeout_dining_rounded,
-        OrderStatus.completed => Icons.check_circle_rounded,
-        OrderStatus.cancelled => Icons.cancel_rounded,
-      };
-
-  bool get hasNextAction =>
-      this != OrderStatus.completed && this != OrderStatus.cancelled;
-}
-
-enum OrderType { delivery, pickup }
-
-extension OrderTypeX on OrderType {
-  String get label => this == OrderType.delivery ? 'Delivery' : 'Pickup';
-  IconData get icon => this == OrderType.delivery
-      ? Icons.delivery_dining_rounded
-      : Icons.storefront_rounded;
-}
-
-enum PaymentStatus { paid, pending, cod }
-
-extension PaymentStatusX on PaymentStatus {
-  String get label => switch (this) {
-        PaymentStatus.paid => 'Paid',
-        PaymentStatus.pending => 'Payment Pending',
-        PaymentStatus.cod => 'Cash on Delivery',
-      };
-
-  Color get color => switch (this) {
-        PaymentStatus.paid => AppColors.success,
-        PaymentStatus.pending => AppColors.warning,
-        PaymentStatus.cod => AppColors.info,
-      };
-}
-
-class OrderAddon {
-  const OrderAddon(this.name, this.price);
-  final String name;
-  final double price;
-
-  factory OrderAddon.fromJson(Map<String, dynamic> json) => OrderAddon(
-        (json['name'] ?? '').toString(),
-        (json['price'] is num)
-            ? (json['price'] as num).toDouble()
-            : double.tryParse(json['price']?.toString() ?? '') ?? 0,
-      );
-}
-
-class OrderItem {
-  const OrderItem({
-    required this.name,
-    required this.quantity,
-    required this.unitPrice,
-    this.variation,
-    this.addons = const [],
-    this.image,
-    this.totalAddonPrice = 0,
-  });
-
-  final String name;
-  final int quantity;
-  final double unitPrice;
-  final String? variation;
-  final List<OrderAddon> addons;
-  final String? image;
-  final double totalAddonPrice;
-
-  double get addonsTotal => addons.isNotEmpty
-      ? addons.fold(0, (s, a) => s + a.price)
-      : totalAddonPrice;
-  double get total => (unitPrice + addonsTotal) * quantity;
-
-  factory OrderItem.fromJson(Map<String, dynamic> json) {
-    final foodDetails = json['food_details'] is Map
-        ? Map<String, dynamic>.from(json['food_details'] as Map)
-        : null;
-    final food = json['food'] is Map
-        ? Map<String, dynamic>.from(json['food'] as Map)
-        : null;
-    final rawAddons = json['add_ons'] ?? json['addons'];
-    final addons = rawAddons is List
-        ? rawAddons
-            .whereType<Map>()
-            .map((e) => OrderAddon.fromJson(Map<String, dynamic>.from(e)))
-            .toList()
-        : const <OrderAddon>[];
-
-    final variation = _parseVariation(
-      json['variation'],
-      foodDetails?['choice_options'] ?? food?['choice_options'],
-    );
-
-    return OrderItem(
-      name: (foodDetails?['name'] ?? food?['name'] ?? json['name'] ?? 'Item')
-          .toString(),
-      quantity: (json['quantity'] is num)
-          ? (json['quantity'] as num).toInt()
-          : int.tryParse(json['quantity']?.toString() ?? '') ?? 1,
-      unitPrice: (json['price'] is num)
-          ? (json['price'] as num).toDouble()
-          : double.tryParse(json['price']?.toString() ?? '') ?? 0,
-      variation: variation,
-      addons: addons,
-      image: (foodDetails?['image'] ?? food?['image'])?.toString(),
-      totalAddonPrice: OrderModel._asDouble(json['total_add_on_price']) ?? 0,
-    );
-  }
-
-  static String? _parseVariation(dynamic rawVariation, dynamic choiceOptions) {
-    if (rawVariation == null) return null;
-    String? unit;
-    if (choiceOptions is List && choiceOptions.isNotEmpty) {
-      final first = choiceOptions.first;
-      if (first is Map && first['title'] != null) {
-        unit = first['title'].toString().trim();
-      }
-    }
-    if (rawVariation is List) {
-      final parts = <String>[];
-      for (final entry in rawVariation) {
-        if (entry is Map) {
-          final type = (entry['type'] ?? entry['name'] ?? '').toString().trim();
-          if (type.isNotEmpty && type.toLowerCase() != 'null') {
-            parts.add(unit != null && unit.isNotEmpty ? '$type $unit' : type);
-          }
-        } else if (entry != null) {
-          final s = entry.toString().trim();
-          if (s.isNotEmpty && s.toLowerCase() != 'null') parts.add(s);
-        }
-      }
-      return parts.isEmpty ? null : parts.join(', ');
-    }
-    final str = rawVariation.toString().trim();
-    if (str.isEmpty || str.toLowerCase() == 'null' || str == '[]') return null;
-    return unit != null && unit.isNotEmpty ? '$str $unit' : str;
-  }
-}
-
-class OrderTimelineEntry {
-  const OrderTimelineEntry(this.title, this.time);
-  final String title;
-  final DateTime time;
-}
+import 'order_enums.dart';
+import 'order_item.dart';
+import 'order_timeline_entry.dart';
 
 class OrderModel {
   const OrderModel({
@@ -255,7 +87,11 @@ class OrderModel {
 
   double get total {
     if (orderAmount != null && orderAmount! > 0) return orderAmount!;
-    return subtotal + tax + deliveryCharge - couponDiscountAmount - restaurantDiscountAmount;
+    return subtotal +
+        tax +
+        deliveryCharge -
+        couponDiscountAmount -
+        restaurantDiscountAmount;
   }
 
   int get itemCount {
@@ -383,7 +219,8 @@ class OrderModel {
     final rawOtp = json['otp']?.toString().trim();
     final rawTxRef = json['transaction_reference']?.toString().trim();
     final rawScheduled = json['scheduled'];
-    final isScheduled = rawScheduled == 1 || rawScheduled == true || rawScheduled == '1';
+    final isScheduled =
+        rawScheduled == 1 || rawScheduled == true || rawScheduled == '1';
 
     return OrderModel(
       id: (json['id'] ?? '').toString(),
@@ -429,7 +266,6 @@ class OrderModel {
     void addIfPresent(String key, String label) {
       final dt = _parseDate(json[key]);
       if (dt != null) {
-        // Avoid duplicating exact same timestamp as order placed for pending
         if (key == 'pending' && dt.difference(placedAt).inSeconds.abs() <= 1) {
           return;
         }

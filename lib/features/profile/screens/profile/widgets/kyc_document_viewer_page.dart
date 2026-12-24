@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pdfrx/pdfrx.dart';
 
@@ -7,7 +7,7 @@ import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import 'package:burrfy_kitchen/core/widgets/app_button.dart';
 import 'package:burrfy_kitchen/core/widgets/app_shimmer.dart';
 import '../../../controllers/profile_controller.dart';
-import '../../../models/profile_api_models.dart';
+import 'package:burrfy_kitchen/features/profile/models/kyc_document_data.dart';
 
 class KycDocumentFullScreenPage extends StatefulWidget {
   const KycDocumentFullScreenPage({

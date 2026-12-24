@@ -1,8 +1,14 @@
-import 'package:get/get.dart';
+﻿import 'package:get/get.dart';
 
 import '../../../core/network/api_exceptions.dart';
 import '../../../core/widgets/app_snackbar.dart';
-import '../models/dashboard_models.dart';
+import 'package:burrfy_kitchen/features/dashboard/models/bank_info_request.dart';
+import 'package:burrfy_kitchen/features/dashboard/models/dashboard_earnings_model.dart';
+import 'package:burrfy_kitchen/features/dashboard/models/earning_info_model.dart';
+import 'package:burrfy_kitchen/features/dashboard/models/order_stats_model.dart';
+import 'package:burrfy_kitchen/features/dashboard/models/top_food_model.dart';
+import 'package:burrfy_kitchen/features/dashboard/models/wallet_summary_model.dart';
+import 'package:burrfy_kitchen/features/dashboard/models/withdraw_item_model.dart';
 import '../../../core/repositories/dashboard_repository.dart';
 
 class DashboardController extends GetxController {

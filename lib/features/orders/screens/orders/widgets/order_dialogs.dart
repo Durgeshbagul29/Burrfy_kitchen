@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
@@ -6,7 +6,7 @@ import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import 'package:burrfy_kitchen/core/widgets/app_button.dart';
 import 'package:burrfy_kitchen/core/widgets/app_text_field.dart';
 import '../../../controllers/orders_controller.dart';
-import '../../../models/order_model.dart';
+import 'package:burrfy_kitchen/features/orders/models/order_model.dart';
 
 class OrderDialogs {
   OrderDialogs._();

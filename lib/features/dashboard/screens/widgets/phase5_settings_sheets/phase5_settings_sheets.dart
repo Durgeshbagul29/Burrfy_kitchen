@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 import '../../../controllers/dashboard_controller.dart';
-import '../../../models/dashboard_models.dart';
+import 'package:burrfy_kitchen/features/dashboard/models/bank_info_request.dart';
 import 'bank_info_dialog.dart';
 import 'business_setup_sheet.dart';
 import 'schedule_slots_sheet.dart';

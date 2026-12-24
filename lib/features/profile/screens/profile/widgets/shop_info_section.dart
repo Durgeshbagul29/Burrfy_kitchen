@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 import 'package:burrfy_kitchen/core/widgets/app_card.dart';
-import '../../../models/restaurant_profile.dart';
+import 'package:burrfy_kitchen/features/profile/models/restaurant_profile.dart';
 
 class ShopInfoSection extends StatelessWidget {
   const ShopInfoSection({super.key, required this.profile});

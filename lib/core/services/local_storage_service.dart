@@ -1,9 +1,12 @@
-import 'dart:convert';
+﻿import 'dart:convert';
 
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../features/authentication/models/kitchen_me_model.dart';
+import 'package:burrfy_kitchen/features/authentication/models/kitchen_base_url_keys.dart';
+import 'package:burrfy_kitchen/features/authentication/models/kitchen_me_response.dart';
+import 'package:burrfy_kitchen/features/authentication/models/kitchen_restaurant_info.dart';
+import 'package:burrfy_kitchen/features/authentication/models/kitchen_settings.dart';
 
 /// Persists non-sensitive local preferences and user metadata.
 ///

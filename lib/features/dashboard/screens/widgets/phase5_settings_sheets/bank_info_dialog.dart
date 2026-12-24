@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
-import '../../../models/dashboard_models.dart';
+import 'package:burrfy_kitchen/features/dashboard/models/bank_info_request.dart';
 
 class BankInfoDialog extends StatefulWidget {
   const BankInfoDialog({super.key, this.initialBank});

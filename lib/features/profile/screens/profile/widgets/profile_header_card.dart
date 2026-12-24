@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import 'package:burrfy_kitchen/core/widgets/app_button.dart';
 import '../../../controllers/profile_controller.dart';
-import '../../../models/restaurant_profile.dart';
+import 'package:burrfy_kitchen/features/profile/models/restaurant_profile.dart';
 import 'profile_visuals.dart';
 
 class ProfileHeaderCard extends StatelessWidget {

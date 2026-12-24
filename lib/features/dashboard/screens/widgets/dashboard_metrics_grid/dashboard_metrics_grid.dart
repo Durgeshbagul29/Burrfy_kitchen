@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:burrfy_kitchen/core/layout/navigation_controller.dart';
@@ -6,7 +6,7 @@ import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
 import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import 'package:burrfy_kitchen/core/widgets/app_card.dart';
 import 'package:burrfy_kitchen/features/orders/controllers/orders_controller.dart';
-import 'package:burrfy_kitchen/features/orders/models/order_model.dart';
+import 'package:burrfy_kitchen/features/orders/models/order_enums.dart';
 import 'metric_tile.dart';
 
 class DashboardMetricsGrid extends StatelessWidget {
@@ -128,7 +128,7 @@ class DashboardMetricsGrid extends StatelessWidget {
                       child: MetricTile(
                         label: 'New',
                         value: newOrders,
-                        valueText: ordersFailed ? '—' : null,
+                        valueText: ordersFailed ? 'â€”' : null,
                         icon: Icons.notifications_active_rounded,
                         color: AppColors.primary,
                         compact: isCompact,
@@ -143,7 +143,7 @@ class DashboardMetricsGrid extends StatelessWidget {
                       child: MetricTile(
                         label: 'Preparing',
                         value: preparing,
-                        valueText: ordersFailed ? '—' : null,
+                        valueText: ordersFailed ? 'â€”' : null,
                         icon: Icons.soup_kitchen_rounded,
                         color: AppColors.warning,
                         compact: isCompact,
@@ -158,7 +158,7 @@ class DashboardMetricsGrid extends StatelessWidget {
                       child: MetricTile(
                         label: 'Ready',
                         value: ready,
-                        valueText: ordersFailed ? '—' : null,
+                        valueText: ordersFailed ? 'â€”' : null,
                         icon: Icons.takeout_dining_rounded,
                         color: AppColors.success,
                         compact: isCompact,

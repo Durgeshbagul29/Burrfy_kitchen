@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:burrfy_kitchen/core/layout/navigation_controller.dart';
@@ -8,7 +8,7 @@ import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import 'package:burrfy_kitchen/core/utils/formatters/price_formatter.dart';
 import 'package:burrfy_kitchen/features/notifications/controllers/notifications_controller.dart';
 import 'package:burrfy_kitchen/features/orders/controllers/orders_controller.dart';
-import 'package:burrfy_kitchen/features/orders/models/order_model.dart';
+import 'package:burrfy_kitchen/features/orders/models/order_enums.dart';
 import 'package:burrfy_kitchen/features/profile/controllers/profile_controller.dart';
 import '../../../controllers/dashboard_controller.dart';
 import 'header_curve_clipper.dart';
@@ -198,7 +198,7 @@ class DashboardHeader extends StatelessWidget {
                     final balance = dashboardCtrl.wallet.value.balance;
                     final formatted = isVisible
                         ? PriceFormatter.format(balance)
-                        : '₹ XXX.xx';
+                        : 'â‚¹ XXX.xx';
 
                     return Row(
                       crossAxisAlignment: CrossAxisAlignment.center,

@@ -1,4 +1,4 @@
-import 'dart:io';
+﻿import 'dart:io';
 
 import 'package:flutter/material.dart';
 
@@ -6,7 +6,7 @@ import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
 import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import 'package:burrfy_kitchen/core/widgets/app_card.dart';
 import 'package:burrfy_kitchen/core/widgets/app_text_field.dart';
-import '../../../models/restaurant_profile.dart';
+import 'package:burrfy_kitchen/features/profile/models/restaurant_profile.dart';
 import '../../profile/widgets/kyc_document_viewer_page.dart';
 import 'image_picker_sheet.dart';
 

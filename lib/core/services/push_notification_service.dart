@@ -1,4 +1,4 @@
-import 'dart:convert';
+﻿import 'dart:convert';
 import 'dart:io';
 
 import 'package:device_info_plus/device_info_plus.dart';
@@ -11,7 +11,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
 import 'package:path_provider/path_provider.dart';
 
-import '../../features/authentication/models/auth_models.dart';
+import 'package:burrfy_kitchen/features/authentication/models/update_fcm_token_request.dart';
 import '../repositories/auth_repository.dart';
 import '../../features/notifications/controllers/notifications_controller.dart';
 import '../../features/orders/controllers/orders_controller.dart';

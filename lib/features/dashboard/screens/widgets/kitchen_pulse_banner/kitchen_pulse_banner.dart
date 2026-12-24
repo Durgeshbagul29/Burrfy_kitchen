@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:burrfy_kitchen/core/routes/app_routes.dart';
@@ -6,7 +6,7 @@ import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
 import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import 'package:burrfy_kitchen/core/utils/formatters/price_formatter.dart';
 import 'package:burrfy_kitchen/features/orders/controllers/orders_controller.dart';
-import 'package:burrfy_kitchen/features/orders/models/order_model.dart';
+import 'package:burrfy_kitchen/features/orders/models/order_enums.dart';
 import 'package:burrfy_kitchen/features/tiffin/controllers/tiffin_controller.dart';
 import 'package:burrfy_kitchen/features/tiffin/models/subscription_enums.dart';
 import 'pulse_metric.dart';

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:burrfy_kitchen/core/config/app_config.dart';
@@ -6,12 +6,13 @@ import 'package:burrfy_kitchen/core/layout/navigation_controller.dart';
 import 'package:burrfy_kitchen/core/network/api_exceptions.dart';
 import 'package:burrfy_kitchen/core/routes/app_routes.dart';
 import 'package:burrfy_kitchen/core/services/auth_session_service.dart';
-import 'package:burrfy_kitchen/features/authentication/models/auth_models.dart';
+import 'package:burrfy_kitchen/features/authentication/models/change_password_request.dart';
+import 'package:burrfy_kitchen/features/profile/models/kyc_document_data.dart';
+import 'package:burrfy_kitchen/features/profile/models/restaurant_profile.dart';
+import 'package:burrfy_kitchen/features/profile/models/update_shop_request.dart';
 import 'package:burrfy_kitchen/core/repositories/auth_repository.dart';
 import '../../../core/widgets/app_confirmation_dialog.dart';
 import '../../../core/widgets/app_snackbar.dart';
-import '../models/profile_api_models.dart';
-import '../models/restaurant_profile.dart';
 import '../../../core/repositories/profile_repository.dart';
 
 class ProfileController extends GetxController {

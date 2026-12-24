@@ -1,8 +1,8 @@
-import 'package:get/get.dart';
+﻿import 'package:get/get.dart';
 
 import '../../config/app_config.dart';
 import '../../services/local_storage_service.dart';
-import '../../../features/authentication/models/kitchen_me_model.dart';
+import 'package:burrfy_kitchen/features/authentication/models/kitchen_base_url_keys.dart';
 
 /// Resolves relative image filenames returned by APIs into full URLs using
 /// the `base_urls` saved locally from `GET /api/v1/kitchen/me`.

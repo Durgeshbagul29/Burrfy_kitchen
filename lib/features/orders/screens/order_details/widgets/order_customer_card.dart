@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 import 'package:burrfy_kitchen/core/widgets/app_card.dart';
-import '../../../models/order_model.dart';
+import 'package:burrfy_kitchen/features/orders/models/order_enums.dart';
+import 'package:burrfy_kitchen/features/orders/models/order_model.dart';
 
 class OrderCustomerCard extends StatelessWidget {
   const OrderCustomerCard({super.key, required this.order});

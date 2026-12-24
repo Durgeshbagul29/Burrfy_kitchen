@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:burrfy_kitchen/core/routes/app_routes.dart';
@@ -8,7 +8,8 @@ import 'package:burrfy_kitchen/core/utils/formatters/date_formatter.dart';
 import 'package:burrfy_kitchen/core/utils/formatters/price_formatter.dart';
 import 'package:burrfy_kitchen/core/widgets/app_card.dart';
 import 'package:burrfy_kitchen/core/widgets/app_status_badge.dart';
-import '../../../models/order_model.dart';
+import 'package:burrfy_kitchen/features/orders/models/order_enums.dart';
+import 'package:burrfy_kitchen/features/orders/models/order_model.dart';
 import 'order_action_buttons.dart';
 
 class OrderCard extends StatelessWidget {
@@ -283,7 +284,7 @@ class OrderCard extends StatelessWidget {
                                       ),
                                     ),
                                     child: Text(
-                                      '${item.quantity}×',
+                                      '${item.quantity}Ã—',
                                       style:
                                           theme.textTheme.labelSmall?.copyWith(
                                         color: AppColors.primary,
@@ -381,7 +382,7 @@ class OrderCard extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            '${order.formattedPaymentMethod} · ${order.itemCount} item${order.itemCount == 1 ? '' : 's'}',
+                            '${order.formattedPaymentMethod} Â· ${order.itemCount} item${order.itemCount == 1 ? '' : 's'}',
                             style: theme.textTheme.labelSmall?.copyWith(
                               color: AppColors.textSecondary,
                             ),

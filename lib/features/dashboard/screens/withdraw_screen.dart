@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
@@ -13,7 +13,7 @@ import 'package:burrfy_kitchen/core/widgets/app_empty_state.dart';
 import 'package:burrfy_kitchen/core/widgets/app_loader.dart';
 import 'package:burrfy_kitchen/core/widgets/app_status_badge.dart';
 import '../controllers/dashboard_controller.dart';
-import '../models/dashboard_models.dart';
+import 'package:burrfy_kitchen/features/dashboard/models/withdraw_item_model.dart';
 import 'widgets/phase5_money_section/money_tile.dart';
 import 'widgets/phase5_settings_sheets/phase5_settings_sheets.dart';
 
@@ -82,7 +82,7 @@ class _WithdrawScreenState extends State<WithdrawScreen> {
   String _maskAccount(String accountNo) {
     final clean = accountNo.trim();
     if (clean.length <= 4) return clean;
-    return '•••• ${clean.substring(clean.length - 4)}';
+    return 'â€¢â€¢â€¢â€¢ ${clean.substring(clean.length - 4)}';
   }
 
   @override
@@ -222,7 +222,7 @@ class _WithdrawScreenState extends State<WithdrawScreen> {
                             ),
                             const SizedBox(height: 4),
                             Text(
-                              '${bank.holderName} · ${bank.branch}',
+                              '${bank.holderName} Â· ${bank.branch}',
                               style: theme.textTheme.bodySmall?.copyWith(
                                 color: AppColors.textSecondary,
                               ),
@@ -302,7 +302,7 @@ class _WithdrawScreenState extends State<WithdrawScreen> {
                           ),
                           decoration: InputDecoration(
                             labelText: 'Withdrawal Amount',
-                            prefixText: '₹ ',
+                            prefixText: 'â‚¹ ',
                             hintText: 'Enter amount',
                             helperText: _controller.hasWalletLoaded.value
                                 ? 'Available: ${PriceFormatter.format(wallet.balance)}'

@@ -7,6 +7,7 @@ import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import 'package:burrfy_kitchen/core/utils/formatters/date_formatter.dart';
 import 'package:burrfy_kitchen/core/utils/formatters/price_formatter.dart';
 import 'package:burrfy_kitchen/core/widgets/app_status_badge.dart';
+import 'package:burrfy_kitchen/features/orders/models/order_enums.dart';
 import 'package:burrfy_kitchen/features/orders/models/order_model.dart';
 
 class LiveOrderRow extends StatelessWidget {
@@ -51,7 +52,7 @@ class LiveOrderRow extends StatelessWidget {
                       const SizedBox(width: AppSizes.cardRadiusXs),
                       Expanded(
                         child: Text(
-                          '· ${order.customerName}',
+                          'Â· ${order.customerName}',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: theme.textTheme.bodyMedium?.copyWith(
@@ -63,7 +64,7 @@ class LiveOrderRow extends StatelessWidget {
                   ),
                   const SizedBox(height: AppSizes.xs / 2),
                   Text(
-                    '${order.itemCount} item${order.itemCount == 1 ? '' : 's'} · ${DateFormatter.relative(order.placedAt)}',
+                    '${order.itemCount} item${order.itemCount == 1 ? '' : 's'} Â· ${DateFormatter.relative(order.placedAt)}',
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: AppColors.textSecondary,
                     ),

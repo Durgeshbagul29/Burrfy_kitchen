@@ -1,9 +1,12 @@
-import 'package:get/get.dart';
+﻿import 'package:get/get.dart';
 
 import '../../../core/network/api_exceptions.dart';
 import '../../../core/widgets/app_snackbar.dart';
-import '../models/order_api_models.dart';
-import '../models/order_model.dart';
+import 'package:burrfy_kitchen/features/orders/models/order_enums.dart';
+import 'package:burrfy_kitchen/features/orders/models/order_invoice_model.dart';
+import 'package:burrfy_kitchen/features/orders/models/order_model.dart';
+import 'package:burrfy_kitchen/features/orders/models/order_tab_counts.dart';
+import 'package:burrfy_kitchen/features/orders/models/order_timeline_entry.dart';
 import '../../../core/repositories/order_repository.dart';
 
 class OrdersController extends GetxController {
@@ -243,7 +246,7 @@ class OrdersController extends GetxController {
 
   Future<void> acceptOrder(String id, int minutes) async {
     if (await _transition(id, OrderStatus.accepted,
-        'Order accepted · ready in $minutes min',
+        'Order accepted Â· ready in $minutes min',
         prep: minutes)) {
       AppSnackbar.success(
           'Order accepted', 'Order #$id will be ready in $minutes minutes.');
@@ -252,7 +255,7 @@ class OrdersController extends GetxController {
 
   Future<void> rejectOrder(String id, String reason) async {
     if (await _transition(
-        id, OrderStatus.cancelled, 'Order rejected · $reason',
+        id, OrderStatus.cancelled, 'Order rejected Â· $reason',
         reason: reason)) {
       AppSnackbar.info('Order rejected', 'Order #$id has been rejected.');
     }

@@ -1,4 +1,10 @@
-import '../../features/dashboard/models/dashboard_models.dart';
+﻿import 'package:burrfy_kitchen/features/dashboard/models/bank_info_request.dart';
+import 'package:burrfy_kitchen/features/dashboard/models/dashboard_earnings_model.dart';
+import 'package:burrfy_kitchen/features/dashboard/models/earning_info_model.dart';
+import 'package:burrfy_kitchen/features/dashboard/models/order_stats_model.dart';
+import 'package:burrfy_kitchen/features/dashboard/models/top_food_model.dart';
+import 'package:burrfy_kitchen/features/dashboard/models/wallet_summary_model.dart';
+import 'package:burrfy_kitchen/features/dashboard/models/withdraw_item_model.dart';
 import '../network/api_client.dart';
 import '../network/api_endpoints.dart';
 import '../network/api_response.dart';

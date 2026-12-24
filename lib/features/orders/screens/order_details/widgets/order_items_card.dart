@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
 import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import 'package:burrfy_kitchen/core/utils/formatters/price_formatter.dart';
 import 'package:burrfy_kitchen/core/widgets/app_card.dart';
-import '../../../models/order_model.dart';
+import 'package:burrfy_kitchen/features/orders/models/order_model.dart';
 
 class OrderItemsCard extends StatelessWidget {
   const OrderItemsCard({
@@ -72,7 +72,7 @@ class OrderItemsCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(AppSizes.borderRadiusMd),
               ),
               child: Text(
-                '${i.quantity}×',
+                '${i.quantity}Ã—',
                 style: theme.textTheme.labelLarge?.copyWith(
                   color: AppColors.primary,
                   fontWeight: FontWeight.w700,

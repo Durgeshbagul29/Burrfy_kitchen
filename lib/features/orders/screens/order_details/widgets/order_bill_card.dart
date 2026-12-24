@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import 'package:burrfy_kitchen/core/utils/formatters/price_formatter.dart';
 import 'package:burrfy_kitchen/core/widgets/app_card.dart';
-import '../../../models/order_model.dart';
+import 'package:burrfy_kitchen/features/orders/models/order_model.dart';
 
 class OrderBillCard extends StatelessWidget {
   const OrderBillCard({super.key, required this.order});
@@ -33,7 +33,7 @@ class OrderBillCard extends StatelessWidget {
             ),
           InfoRow(
             label: 'Taxes',
-            value: order.tax == 0 ? '₹0.00' : PriceFormatter.format(order.tax),
+            value: order.tax == 0 ? 'â‚¹0.00' : PriceFormatter.format(order.tax),
           ),
           InfoRow(
             label: 'Delivery charges',

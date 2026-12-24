@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:burrfy_kitchen/core/layout/navigation_controller.dart';
@@ -7,7 +7,7 @@ import 'package:burrfy_kitchen/core/widgets/app_button.dart';
 import 'package:burrfy_kitchen/core/widgets/app_card.dart';
 import 'package:burrfy_kitchen/core/widgets/app_empty_state.dart';
 import 'package:burrfy_kitchen/features/orders/controllers/orders_controller.dart';
-import 'package:burrfy_kitchen/features/orders/models/order_model.dart';
+import 'package:burrfy_kitchen/features/orders/models/order_enums.dart';
 import 'live_order_row.dart';
 
 class LiveOrdersSection extends StatelessWidget {

@@ -1,10 +1,17 @@
-import 'package:get/get.dart';
+﻿import 'package:get/get.dart';
 
 import '../network/api_exceptions.dart';
 import '../services/auth_session_service.dart';
 import '../services/local_storage_service.dart';
-import '../../features/authentication/models/auth_models.dart';
-import '../../features/authentication/models/kitchen_me_model.dart';
+import 'package:burrfy_kitchen/features/authentication/models/change_password_request.dart';
+import 'package:burrfy_kitchen/features/authentication/models/forgot_password_request.dart';
+import 'package:burrfy_kitchen/features/authentication/models/kitchen_me_response.dart';
+import 'package:burrfy_kitchen/features/authentication/models/kitchen_user.dart';
+import 'package:burrfy_kitchen/features/authentication/models/login_request.dart';
+import 'package:burrfy_kitchen/features/authentication/models/login_response.dart';
+import 'package:burrfy_kitchen/features/authentication/models/reset_password_request.dart';
+import 'package:burrfy_kitchen/features/authentication/models/update_fcm_token_request.dart';
+import 'package:burrfy_kitchen/features/authentication/models/verify_reset_token_request.dart';
 import '../services/auth_service.dart';
 
 abstract class AuthRepository {

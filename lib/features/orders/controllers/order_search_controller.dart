@@ -1,10 +1,10 @@
-import 'dart:async';
+﻿import 'dart:async';
 
 import 'package:get/get.dart';
 
 import '../../../core/network/api_exceptions.dart';
 import '../../../core/widgets/app_snackbar.dart';
-import '../models/order_model.dart';
+import 'package:burrfy_kitchen/features/orders/models/order_model.dart';
 import '../../../core/repositories/order_repository.dart';
 
 /// Manages remote order search against `GET /api/v1/kitchen/orders/search`.

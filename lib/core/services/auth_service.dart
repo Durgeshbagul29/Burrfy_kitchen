@@ -1,5 +1,11 @@
-import '../../features/authentication/models/auth_models.dart';
-import '../../features/authentication/models/kitchen_me_model.dart';
+﻿import 'package:burrfy_kitchen/features/authentication/models/change_password_request.dart';
+import 'package:burrfy_kitchen/features/authentication/models/forgot_password_request.dart';
+import 'package:burrfy_kitchen/features/authentication/models/kitchen_me_response.dart';
+import 'package:burrfy_kitchen/features/authentication/models/login_request.dart';
+import 'package:burrfy_kitchen/features/authentication/models/login_response.dart';
+import 'package:burrfy_kitchen/features/authentication/models/reset_password_request.dart';
+import 'package:burrfy_kitchen/features/authentication/models/update_fcm_token_request.dart';
+import 'package:burrfy_kitchen/features/authentication/models/verify_reset_token_request.dart';
 import '../network/api_client.dart';
 import '../network/api_endpoints.dart';
 import '../network/api_response.dart';
