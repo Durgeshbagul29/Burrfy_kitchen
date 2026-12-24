@@ -17,6 +17,22 @@ class ProfileQuickMenuSection extends StatelessWidget {
       child: Column(
         children: [
           _ProfileMenuTile(
+            icon: Icons.menu_book_rounded,
+            iconColor: AppColors.info,
+            title: 'Menu Management',
+            subtitle: 'Manage dishes, categories, add-ons, and availability',
+            onTap: () => Get.toNamed(Routes.menu),
+          ),
+          const Divider(height: AppSizes.md),
+          _ProfileMenuTile(
+            icon: Icons.lunch_dining_rounded,
+            iconColor: AppColors.primary,
+            title: 'Tiffin Plans',
+            subtitle: 'Create, edit, and manage plans and pause rules',
+            onTap: () => Get.toNamed(Routes.tiffinPlans),
+          ),
+          const Divider(height: AppSizes.md),
+          _ProfileMenuTile(
             icon: Icons.account_balance_wallet_rounded,
             iconColor: AppColors.secondary,
             title: 'Bank Info & Wallet',
