@@ -101,7 +101,25 @@ class AppText {
   // Forgot & Reset Password
   static const String forgetPasswordTitle = 'Forgot Password?';
   static const String forgetPasswordSubTitle =
-      'No worries! Enter your registered kitchen email and we’ll send you a reset link.';
+      'No worries! Enter your registered kitchen email and we’ll send you a 4-digit verification code.';
+  static const String sendCode = 'Send Code';
+  static const String verifyOtpTitle = 'Verify Code';
+  static const String verifyOtpSubTitle =
+      'Enter the 4-digit verification code sent to';
+  static const String verifyCode = 'Verify Code';
+  static const String didNotReceiveCode = 'Didn’t receive the code? ';
+  static const String resendCode = 'Resend Code';
+  static const String invalidOtpMessage =
+      'Please enter the complete 4-digit verification code.';
+  static const String newPasswordTitle = 'Create New Password';
+  static const String newPasswordSubTitle =
+      'Your code is verified. Set a strong new password for your kitchen account.';
+  static const String newPassword = 'New Password';
+  static const String newPasswordHint = 'Enter new password';
+  static const String confirmPassword = 'Confirm Password';
+  static const String confirmPasswordHint = 'Re-enter new password';
+  static const String resetPassword = 'Reset Password';
+  static const String passwordsDoNotMatch = 'Passwords do not match';
   static const String resetPasswordTitle = 'Password Reset Email Sent';
   static const String resetPasswordSubTitle =
       'Your account security is our priority. We’ve sent a secure link to reset your password.';

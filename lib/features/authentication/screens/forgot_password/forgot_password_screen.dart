@@ -77,7 +77,7 @@ class ForgotPasswordScreen extends StatelessWidget {
               const SizedBox(height: AppSizes.spaceBtwItems),
               Obx(
                 () => AppButton(
-                  label: AppText.submit,
+                  label: AppText.sendCode,
                   expand: true,
                   isLoading: controller.isLoading.value,
                   onPressed: controller.sendResetPasswordEmail,
