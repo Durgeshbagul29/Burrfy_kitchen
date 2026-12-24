@@ -37,11 +37,14 @@ class AuthService {
     UpdateFcmTokenRequest request, {
     bool useVendorEndpoint = false,
   }) {
-    return _client.put<void>(
+    return _client.post<void>(
       useVendorEndpoint
           ? ApiEndpoints.vendorUpdateFcmToken
           : ApiEndpoints.updateFcmToken,
-      data: request.toJson(vendorOnly: useVendorEndpoint),
+      data: <String, dynamic>{
+        ...request.toJson(vendorOnly: useVendorEndpoint),
+        '_method': 'PUT',
+      },
     );
   }
 
@@ -62,9 +65,12 @@ class AuthService {
   }
 
   Future<ApiResponse<void>> resetPassword(ResetPasswordRequest request) {
-    return _client.put<void>(
+    return _client.post<void>(
       ApiEndpoints.resetPassword,
-      data: request.toJson(),
+      data: <String, dynamic>{
+        ...request.toJson(),
+        '_method': 'PUT',
+      },
       requiresAuth: false,
     );
   }

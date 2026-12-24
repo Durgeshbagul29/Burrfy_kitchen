@@ -21,9 +21,12 @@ class ProfileService {
   }
 
   Future<ApiResponse<void>> updateProfile(UpdateProfileRequest request) {
-    return _client.put<void>(
+    return _client.post<void>(
       ApiEndpoints.updateProfile,
-      data: request.toJson(),
+      data: <String, dynamic>{
+        ...request.toJson(),
+        '_method': 'PUT',
+      },
     );
   }
 
@@ -38,9 +41,12 @@ class ProfileService {
   }
 
   Future<ApiResponse<void>> updateBusinessSetup(BusinessSetupRequest request) {
-    return _client.put<void>(
+    return _client.post<void>(
       ApiEndpoints.updateBusinessSetup,
-      data: request.toJson(),
+      data: <String, dynamic>{
+        ...request.toJson(),
+        '_method': 'PUT',
+      },
     );
   }
 
@@ -52,7 +58,10 @@ class ProfileService {
   }
 
   Future<ApiResponse<void>> removeScheduleSlot(dynamic scheduleId) {
-    return _client.delete<void>(ApiEndpoints.deleteSchedule(scheduleId));
+    return _client.post<void>(
+      ApiEndpoints.deleteSchedule(scheduleId),
+      data: const <String, dynamic>{'_method': 'DELETE'},
+    );
   }
 
   Future<ApiResponse<ShopProfileModel>> getShopProfile() {

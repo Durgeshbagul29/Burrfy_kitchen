@@ -79,15 +79,21 @@ class TiffinService {
     dynamic planId,
     TiffinPlanRequest request,
   ) {
-    return _client.put<TiffinPlanModel>(
+    return _client.post<TiffinPlanModel>(
       ApiEndpoints.updateTiffinPlan(planId),
-      data: request.toJson(),
+      data: <String, dynamic>{
+        ...request.toJson(),
+        '_method': 'PUT',
+      },
       parser: _parsePlan,
     );
   }
 
   Future<ApiResponse<void>> deletePlan(dynamic planId) {
-    return _client.delete<void>(ApiEndpoints.deleteTiffinPlan(planId));
+    return _client.post<void>(
+      ApiEndpoints.deleteTiffinPlan(planId),
+      data: const <String, dynamic>{'_method': 'DELETE'},
+    );
   }
 
   Future<ApiResponse<PaginatedResponse<SubscriptionModel>>> getSubscriptions({

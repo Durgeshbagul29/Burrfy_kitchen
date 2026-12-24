@@ -53,9 +53,12 @@ class DashboardService {
   }
 
   Future<ApiResponse<void>> updateBankInfo(BankInfoRequest request) {
-    return _client.put<void>(
+    return _client.post<void>(
       ApiEndpoints.updateBankInfo,
-      data: request.toJson(),
+      data: <String, dynamic>{
+        ...request.toJson(),
+        '_method': 'PUT',
+      },
     );
   }
 
@@ -82,6 +85,9 @@ class DashboardService {
   }
 
   Future<ApiResponse<void>> cancelWithdraw(dynamic withdrawId) {
-    return _client.delete<void>(ApiEndpoints.cancelWithdraw(withdrawId));
+    return _client.post<void>(
+      ApiEndpoints.cancelWithdraw(withdrawId),
+      data: const <String, dynamic>{'_method': 'DELETE'},
+    );
   }
 }

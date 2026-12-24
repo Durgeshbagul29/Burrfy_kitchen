@@ -122,9 +122,12 @@ class OrderService {
   Future<ApiResponse<void>> updateOrderStatus(
     UpdateOrderStatusRequest request,
   ) {
-    return _client.put<void>(
+    return _client.post<void>(
       ApiEndpoints.updateOrderStatus,
-      data: request.toJson(),
+      data: <String, dynamic>{
+        ...request.toJson(),
+        '_method': 'PUT',
+      },
     );
   }
 
@@ -132,9 +135,12 @@ class OrderService {
     dynamic orderId,
     UpdatePaymentReferenceRequest request,
   ) {
-    return _client.put<void>(
+    return _client.post<void>(
       ApiEndpoints.orderPaymentReference(orderId),
-      data: request.toJson(),
+      data: <String, dynamic>{
+        ...request.toJson(),
+        '_method': 'PUT',
+      },
     );
   }
 

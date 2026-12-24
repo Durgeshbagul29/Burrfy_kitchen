@@ -139,9 +139,12 @@ class MenuService {
   Future<ApiResponse<ProductModel>> updateProductLegacy(
     ProductRequest request,
   ) {
-    return _client.put<ProductModel>(
+    return _client.post<ProductModel>(
       ApiEndpoints.updateProductLegacy,
-      data: request.toJson(),
+      data: <String, dynamic>{
+        ...request.toJson(),
+        '_method': 'PUT',
+      },
       parser: _parseProduct,
     );
   }
@@ -150,9 +153,12 @@ class MenuService {
     dynamic productId,
     int status,
   ) {
-    return _client.patch<void>(
+    return _client.post<void>(
       ApiEndpoints.toggleProductStatus(productId),
-      data: <String, dynamic>{'status': status},
+      data: <String, dynamic>{
+        'status': status,
+        '_method': 'PATCH',
+      },
     );
   }
 
@@ -181,9 +187,10 @@ class MenuService {
   }
 
   Future<ApiResponse<void>> deleteProductLegacy(dynamic productId) {
-    return _client.delete<void>(
+    return _client.post<void>(
       ApiEndpoints.deleteProductLegacy,
       queryParameters: <String, dynamic>{'id': productId},
+      data: const <String, dynamic>{'_method': 'DELETE'},
     );
   }
 
