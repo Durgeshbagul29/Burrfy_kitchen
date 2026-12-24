@@ -119,8 +119,10 @@ class ApiAuthRepository implements AuthRepository {
   Future<void> logout() async {
     try {
       await _service.logout();
-    } finally {
       await _session.clearSession();
+    } on UnauthorizedException {
+      await _session.clearSession();
+      rethrow;
     }
   }
 }

@@ -47,9 +47,7 @@ class ProfileScreen extends GetView<ProfileController> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                ProfileHeaderCard(profile: p),
-                const SizedBox(height: AppSizes.md),
-                const ProfileQuickMenuSection(),
+                ProfileHeaderCard(profile: p),                
                 const SizedBox(height: AppSizes.md),
                 TwoColumnLayout(
                   left: [
@@ -59,6 +57,18 @@ class ProfileScreen extends GetView<ProfileController> {
                     KycDetailsSection(profile: p),
                   ],
                 ),
+                const SizedBox(height: AppSizes.md),
+                const ProfileQuickMenuSection(),
+                const SizedBox(height: AppSizes.md),
+                AppButton(
+                  label: 'Log Out',
+                  icon: Icons.logout_rounded,
+                  type: AppButtonType.dangerOutlined,
+                  expand: true,
+                  isLoading: controller.isLoggingOut.value,
+                  onPressed: controller.logout,
+                ),
+                const SizedBox(height: AppSizes.lg),
               ],
             ),
           ),

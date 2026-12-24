@@ -23,6 +23,7 @@ class ProfileController extends GetxController {
   final isLoading = true.obs;
   final isSaving = false.obs;
   final isDownloadingDoc = false.obs;
+  final isLoggingOut = false.obs;
   final errorMessage = RxnString();
   final themeMode = ThemeMode.light.obs;
 
@@ -296,6 +297,8 @@ class ProfileController extends GetxController {
   }
 
   Future<void> logout() async {
+    if (isLoggingOut.value) return;
+
     final ok = await AppConfirmationDialog.show(
       title: 'Log out?',
       message: 'You will need to sign in again to manage your kitchen.',
@@ -303,23 +306,39 @@ class ProfileController extends GetxController {
       destructive: true,
       icon: Icons.logout_rounded,
     );
-    if (ok) {
+    if (!ok || isLoggingOut.value) return;
+
+    isLoggingOut.value = true;
+    try {
       if (AppConfig.isBaseUrlConfigured && Get.isRegistered<AuthRepository>()) {
-        try {
-          await Get.find<AuthRepository>().logout();
-        } catch (_) {
-          if (Get.isRegistered<AuthSessionService>()) {
-            await Get.find<AuthSessionService>().clearSession();
-          }
-        }
+        await Get.find<AuthRepository>().logout();
       } else if (Get.isRegistered<AuthSessionService>()) {
         await Get.find<AuthSessionService>().clearSession();
       }
-      if (Get.isRegistered<NavigationController>()) {
-        Get.find<NavigationController>().resetToDashboard();
+      _completeLogout('You have been signed out.');
+    } on UnauthorizedException {
+      if (Get.isRegistered<AuthSessionService>()) {
+        await Get.find<AuthSessionService>().clearSession();
       }
-      Get.offAllNamed(Routes.login);
-      AppSnackbar.info('Logged out', 'You have been signed out.');
+      _completeLogout('Your session has expired. Please sign in again.');
+    } on ApiException catch (e) {
+      AppSnackbar.error('Logout failed', e.message);
+    } catch (_) {
+      AppSnackbar.error('Logout failed', 'Could not log out. Please try again.');
+    } finally {
+      isLoggingOut.value = false;
     }
+  }
+
+  void _completeLogout(String message) {
+    profile.value = null;
+    errorMessage.value = null;
+    if (Get.isRegistered<NavigationController>()) {
+      Get.find<NavigationController>().resetToDashboard();
+    }
+    if (Get.currentRoute != Routes.login) {
+      Get.offAllNamed(Routes.login);
+    }
+    AppSnackbar.info('Logged out', message);
   }
 }
