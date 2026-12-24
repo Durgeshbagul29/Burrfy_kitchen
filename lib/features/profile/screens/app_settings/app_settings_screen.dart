@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import 'package:burrfy_kitchen/core/routes/app_routes.dart';
 import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
 import 'package:burrfy_kitchen/core/utils/constants/images.dart';
 import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
@@ -42,6 +43,8 @@ class AppSettingsScreen extends GetView<AppSettingsController> {
                 _buildAppearanceSection(theme),
                 const SizedBox(height: AppSizes.md),
                 _buildAccountSection(context),
+                const SizedBox(height: AppSizes.md),
+                _buildKitchenSection(),
                 const SizedBox(height: AppSizes.md),
                 _buildAboutSection(theme),
                 const SizedBox(height: AppSizes.lg),
@@ -119,6 +122,27 @@ class AppSettingsScreen extends GetView<AppSettingsController> {
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildKitchenSection() {
+    return AppSection(
+      title: 'Kitchen Management',
+      icon: Icons.storefront_outlined,
+      child: Obx(() {
+        final count =
+            controller.kitchenProfile.value?.restaurant?.schedules.length ?? 0;
+        final subtitle = count > 0
+            ? 'Manage opening hours · $count ${count == 1 ? 'slot' : 'slots'} configured'
+            : 'Manage your kitchen opening hours and time slots';
+        return _SettingsTile(
+          icon: Icons.schedule_rounded,
+          iconColor: AppColors.success,
+          title: 'Schedule Slots',
+          subtitle: subtitle,
+          onTap: () => Get.toNamed(Routes.scheduleSlots),
+        );
+      }),
     );
   }
 

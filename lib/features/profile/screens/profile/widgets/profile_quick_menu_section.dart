@@ -20,7 +20,8 @@ class ProfileQuickMenuSection extends StatelessWidget {
             icon: Icons.storefront_rounded,
             iconColor: AppColors.success,
             title: 'Kitchen Info',
-            subtitle: 'View kitchen, owner, bank, timings, and compliance details',
+            subtitle:
+                'View kitchen, owner, bank, timings, and compliance details',
             onTap: () => Get.toNamed(Routes.kitchenInfo),
           ),
           const Divider(height: AppSizes.md),
@@ -60,7 +61,7 @@ class ProfileQuickMenuSection extends StatelessWidget {
             icon: Icons.settings_rounded,
             iconColor: AppColors.textSecondary,
             title: 'App Settings',
-            subtitle: 'Theme, password, account, business setup & notifications',
+            subtitle: 'Theme, password, account, Schedule Slots',
             onTap: () => Get.toNamed(Routes.appSettings),
           ),
         ],

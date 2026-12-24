@@ -4,6 +4,7 @@ import '../../features/authentication/screens/forgot_password/forgot_password_sc
 import '../../features/authentication/screens/forgot_password/reset_password_screen.dart';
 import '../../features/authentication/screens/login/login_screen.dart';
 import '../../features/authentication/screens/onboarding/onboarding_screen.dart';
+import '../../features/dashboard/screens/schedule_slots_screen.dart';
 import '../../features/dashboard/screens/withdraw_screen.dart';
 import '../../features/menu/screens/menu/menu_screen.dart';
 import '../../features/notifications/screens/notifications_screen.dart';
@@ -47,6 +48,10 @@ class AppPages {
     GetPage(name: Routes.editProfile, page: () => const EditProfileScreen()),
     GetPage(name: Routes.kitchenInfo, page: () => const KitchenInfoScreen()),
     GetPage(name: Routes.withdraw, page: () => const WithdrawScreen()),
+    GetPage(
+      name: Routes.scheduleSlots,
+      page: () => const ScheduleSlotsScreen(),
+    ),
     GetPage(
       name: Routes.kitchenReviews,
       page: () => const KitchenReviewsScreen(),

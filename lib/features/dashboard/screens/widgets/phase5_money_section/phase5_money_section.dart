@@ -262,8 +262,7 @@ class Phase5MoneySection extends StatelessWidget {
                   label: 'Schedule Slots',
                   icon: Icons.schedule_rounded,
                   type: AppButtonType.outlined,
-                  onPressed: () =>
-                      Phase5SettingsSheets.showScheduleSlotsSheet(context),
+                  onPressed: () => Get.toNamed(Routes.scheduleSlots),
                 ),
               ],
             ),
