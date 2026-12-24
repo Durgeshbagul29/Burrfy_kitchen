@@ -17,6 +17,7 @@ abstract class ProfileRepository {
   Future<RestaurantProfile> fetchProfile();
   Future<KitchenProfileModel> fetchKitchenProfile();
   Future<RestaurantProfile> saveProfile(RestaurantProfile profile);
+  Future<void> updateAccountProfile(UpdateProfileRequest request);
   Future<void> toggleActiveStatus({bool useVendorEndpoint = false});
   Future<void> updateBusinessSetup(BusinessSetupRequest request);
   Future<void> addScheduleSlot(ScheduleSlotRequest request);
@@ -71,6 +72,11 @@ class ApiProfileRepository implements ProfileRepository {
       ),
     );
     return profile;
+  }
+
+  @override
+  Future<void> updateAccountProfile(UpdateProfileRequest request) async {
+    await _service.updateProfile(request);
   }
 
   @override

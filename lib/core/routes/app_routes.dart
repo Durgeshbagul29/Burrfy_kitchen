@@ -17,5 +17,6 @@ class Routes {
   static const kitchenInfo = '/kitchen-info';
   static const withdraw = '/withdraw';
   static const kitchenReviews = '/kitchen-reviews';
+  static const appSettings = '/app-settings';
   static const noInternet = '/no-internet';
 }

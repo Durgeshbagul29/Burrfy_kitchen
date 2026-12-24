@@ -13,6 +13,7 @@ import '../repositories/notification_repository.dart';
 import '../../features/orders/controllers/order_search_controller.dart';
 import '../../features/orders/controllers/orders_controller.dart';
 import '../repositories/order_repository.dart';
+import '../../features/profile/controllers/app_settings_controller.dart';
 import '../../features/profile/controllers/kitchen_profile_controller.dart';
 import '../../features/profile/controllers/kitchen_reviews_controller.dart';
 import '../../features/profile/controllers/profile_controller.dart';
@@ -183,6 +184,10 @@ class InitialBinding extends Bindings {
     );
     Get.lazyPut<KitchenReviewsController>(
       () => KitchenReviewsController(Get.find<MenuRepository>()),
+      fenix: true,
+    );
+    Get.lazyPut<AppSettingsController>(
+      () => AppSettingsController(Get.find<ProfileRepository>()),
       fenix: true,
     );
 

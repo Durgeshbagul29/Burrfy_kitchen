@@ -55,6 +55,14 @@ class ProfileQuickMenuSection extends StatelessWidget {
             subtitle: 'View customer ratings and dish feedback',
             onTap: () => Get.toNamed(Routes.kitchenReviews),
           ),
+          const Divider(height: AppSizes.md),
+          _ProfileMenuTile(
+            icon: Icons.settings_rounded,
+            iconColor: AppColors.textSecondary,
+            title: 'App Settings',
+            subtitle: 'Theme, password, account, business setup & notifications',
+            onTap: () => Get.toNamed(Routes.appSettings),
+          ),
         ],
       ),
     );

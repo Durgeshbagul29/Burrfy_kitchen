@@ -6,6 +6,7 @@ import 'package:burrfy_kitchen/core/utils/helpers/responsive_helper.dart';
 import 'package:burrfy_kitchen/core/widgets/app_button.dart';
 import 'package:burrfy_kitchen/core/widgets/app_empty_state.dart';
 import '../../controllers/profile_controller.dart';
+import 'widgets/kitchen_status_card.dart';
 import 'widgets/kyc_details_section.dart';
 import 'widgets/profile_header_card.dart';
 import 'widgets/profile_quick_menu_section.dart';
@@ -47,7 +48,9 @@ class ProfileScreen extends GetView<ProfileController> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                ProfileHeaderCard(profile: p),                
+                ProfileHeaderCard(profile: p),
+                const SizedBox(height: AppSizes.md),
+                const KitchenStatusCard(),
                 const SizedBox(height: AppSizes.md),
                 TwoColumnLayout(
                   left: [

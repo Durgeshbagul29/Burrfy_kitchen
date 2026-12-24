@@ -9,6 +9,7 @@ import '../../features/menu/screens/menu/menu_screen.dart';
 import '../../features/notifications/screens/notifications_screen.dart';
 import '../../features/orders/screens/order_details/order_details_screen.dart';
 import '../../features/orders/screens/order_search/order_search_screen.dart';
+import '../../features/profile/screens/app_settings/app_settings_screen.dart';
 import '../../features/profile/screens/edit_profile/edit_profile_screen.dart';
 import '../../features/profile/screens/kitchen_info/kitchen_info_screen.dart';
 import '../../features/profile/screens/kitchen_reviews/kitchen_reviews_screen.dart';
@@ -49,6 +50,10 @@ class AppPages {
     GetPage(
       name: Routes.kitchenReviews,
       page: () => const KitchenReviewsScreen(),
+    ),
+    GetPage(
+      name: Routes.appSettings,
+      page: () => const AppSettingsScreen(),
     ),
   ];
 }

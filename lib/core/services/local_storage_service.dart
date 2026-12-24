@@ -1,5 +1,6 @@
-﻿import 'dart:convert';
+import 'dart:convert';
 
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -28,6 +29,7 @@ class LocalStorageService extends GetxService {
   static const String _keyKitchenSettings = 'kitchen_settings';
   static const String _keyFcmToken = 'fcm_token';
   static const String _keyDeviceId = 'device_id';
+  static const String _keyThemeMode = 'app_theme_mode';
 
   SharedPreferences? _prefs;
   bool _initialized = false;
@@ -175,6 +177,28 @@ class LocalStorageService extends GetxService {
       // Fail safely.
     }
   }
+  ThemeMode get themeMode {
+    final raw = _readString(_keyThemeMode);
+    return switch (raw) {
+      'dark' => ThemeMode.dark,
+      'system' => ThemeMode.system,
+      _ => ThemeMode.light,
+    };
+  }
+
+  Future<void> setThemeMode(ThemeMode mode) async {
+    try {
+      final value = switch (mode) {
+        ThemeMode.dark => 'dark',
+        ThemeMode.system => 'system',
+        ThemeMode.light => 'light',
+      };
+      await _prefs?.setString(_keyThemeMode, value);
+    } catch (_) {
+      // Fail safely without blocking user flow.
+    }
+  }
+
   String? get fcmToken => _readString(_keyFcmToken);
   String? get deviceId => _readString(_keyDeviceId);
 
