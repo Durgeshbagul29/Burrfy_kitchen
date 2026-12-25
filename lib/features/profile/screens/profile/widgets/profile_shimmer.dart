@@ -30,7 +30,7 @@ class ProfileShimmer extends StatelessWidget {
                     clipBehavior: Clip.none,
                     children: [
                       const AspectRatio(
-                        aspectRatio: 2 / 1,
+                        aspectRatio: 3 / 1,
                         child: AppShimmer(
                           height: double.infinity,
                           width: double.infinity,

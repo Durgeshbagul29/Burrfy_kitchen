@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import 'package:burrfy_kitchen/core/widgets/app_button.dart';
@@ -30,6 +30,7 @@ class ProfileHeaderCard extends StatelessWidget {
                 CoverBanner(
                   variant: profile.coverVariant,
                   imageUrl: profile.coverPhotoUrl,
+                  aspectRatio: 3 / 1,
                 ),
                 Positioned(
                   left: AppSizes.md + AppSizes.xs,

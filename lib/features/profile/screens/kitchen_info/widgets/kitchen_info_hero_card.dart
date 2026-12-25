@@ -50,7 +50,7 @@ class KitchenInfoHeroCard extends StatelessWidget {
                 CoverBanner(
                   variant: 0,
                   imageUrl: coverUrl,
-                  aspectRatio: 2.5 / 1,
+                  aspectRatio: 3 / 1,
                 ),
                 Positioned(
                   left: AppSizes.md + AppSizes.xs,
