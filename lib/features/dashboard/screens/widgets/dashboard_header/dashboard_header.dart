@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:burrfy_kitchen/core/layout/navigation_controller.dart';
 import 'package:burrfy_kitchen/core/routes/app_routes.dart';
 import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
+import 'package:burrfy_kitchen/core/utils/constants/images.dart';
 import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import 'package:burrfy_kitchen/core/utils/formatters/price_formatter.dart';
 import 'package:burrfy_kitchen/features/notifications/controllers/notifications_controller.dart';
@@ -100,7 +101,7 @@ class DashboardHeader extends StatelessWidget {
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(11),
                           child: Image.asset(
-                            'assets/images/icon_logo.png',
+                            AppImages.appIconAlt,
                             fit: BoxFit.cover,
                             errorBuilder: (_, __, ___) => const Icon(
                               Icons.restaurant_rounded,

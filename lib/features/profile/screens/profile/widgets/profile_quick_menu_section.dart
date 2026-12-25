@@ -25,8 +25,7 @@ class ProfileQuickMenuSection extends StatelessWidget {
             onTap: () => Get.toNamed(Routes.kitchenInfo),
           ),
           const Divider(height: AppSizes.md),
-          _ProfileMenuTile(
-            icon: Icons.menu_book_rounded,
+          _ProfileMenuTile(            icon: Icons.menu_book_rounded,
             iconColor: AppColors.info,
             title: 'Menu Management',
             subtitle: 'Manage dishes, categories, add-ons, and availability',
@@ -60,7 +59,7 @@ class ProfileQuickMenuSection extends StatelessWidget {
           _ProfileMenuTile(
             icon: Icons.settings_rounded,
             iconColor: AppColors.textSecondary,
-            title: 'App Settings',
+            title: 'Settings',
             subtitle: 'Theme, password, account, Schedule Slots',
             onTap: () => Get.toNamed(Routes.appSettings),
           ),
