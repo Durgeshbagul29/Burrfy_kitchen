@@ -146,7 +146,7 @@ class BusinessSetupController extends GetxController {
     } on ApiException catch (e) {
       errorMessage.value = e.message;
     } catch (_) {
-      errorMessage.value = 'Could not load restaurant setup details.';
+      errorMessage.value = 'Could not load kitchen setup details.';
     } finally {
       isLoading.value = false;
     }
@@ -161,11 +161,12 @@ class BusinessSetupController extends GetxController {
 
     try {
       final result = await _profileRepo.toggleActiveStatusWithResult();
-      active.value = result.active;
+      final nextActive = result.active ?? !previous;
+      active.value = nextActive;
       AppSnackbar.success(
-        result.active ? 'Kitchen Opened' : 'Kitchen Closed',
+        nextActive ? 'Kitchen Opened' : 'Kitchen Closed',
         result.message ??
-            (result.active
+            (nextActive
                 ? 'Your kitchen is now accepting orders.'
                 : 'Your kitchen is temporarily closed.'),
       );
@@ -238,7 +239,7 @@ class BusinessSetupController extends GetxController {
       _applyRestaurantMap(res.restaurant);
       AppSnackbar.success(
         'Updated',
-        res.message ?? 'Restaurant settings updated successfully.',
+        res.message ?? 'Kitchen settings updated successfully.',
       );
     } on ApiException catch (e) {
       rx.value = previous;

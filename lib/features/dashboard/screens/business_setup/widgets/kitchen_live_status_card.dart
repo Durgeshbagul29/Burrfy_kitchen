@@ -21,16 +21,22 @@ class KitchenLiveStatusCard extends StatelessWidget {
     final theme = Theme.of(context);
     final statusColor = isActive ? AppColors.success : AppColors.error;
 
+    final cardColor = Color.alphaBlend(
+      statusColor.withValues(alpha: 0.08),
+      theme.cardColor,
+    );
+
     return AppCard(
-      color: statusColor.withValues(alpha: 0.08),
+      color: cardColor,
+      onTap: isUpdating ? null : onToggle,
       child: Row(
         children: [
           Container(
             width: 44,
             height: 44,
             decoration: BoxDecoration(
-              color: statusColor.withValues(alpha: 0.16),
-              shape: BoxShape.circle,
+              color: statusColor.withValues(alpha: 0.14),
+              borderRadius: BorderRadius.circular(AppSizes.cardRadiusSm),
             ),
             child: Icon(
               isActive
@@ -64,17 +70,30 @@ class KitchenLiveStatusCard extends StatelessWidget {
             ),
           ),
           const SizedBox(width: AppSizes.sm),
-          isUpdating
-              ? const SizedBox(
-                  width: 24,
-                  height: 24,
-                  child: CircularProgressIndicator(strokeWidth: 2.2),
-                )
-              : Switch.adaptive(
-                  value: isActive,
-                  activeThumbColor: AppColors.success,
-                  onChanged: (_) => onToggle(),
-                ),
+          SizedBox(
+            width: 56,
+            height: 36,
+            child: Center(
+              child: isUpdating
+                  ? const SizedBox(
+                      width: 22,
+                      height: 22,
+                      child: CircularProgressIndicator(strokeWidth: 2.2),
+                    )
+                  : Switch(
+                      value: isActive,
+                      thumbColor: const WidgetStatePropertyAll(Colors.white),
+                      trackColor: WidgetStateProperty.resolveWith(
+                        (states) => states.contains(WidgetState.selected)
+                            ? AppColors.success
+                            : AppColors.error.withValues(alpha: 0.45),
+                      ),
+                      trackOutlineColor:
+                          const WidgetStatePropertyAll(Colors.transparent),
+                      onChanged: (_) => onToggle(),
+                    ),
+            ),
+          ),
         ],
       ),
     );

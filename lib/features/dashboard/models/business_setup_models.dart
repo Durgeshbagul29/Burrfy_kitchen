@@ -3,22 +3,33 @@ import 'package:burrfy_kitchen/features/profile/models/kitchen_schedule.dart';
 /// Response model for `POST /api/v1/kitchen/update-active-status`.
 class ActiveStatusResponse {
   const ActiveStatusResponse({
-    required this.active,
+    this.active,
     this.message,
   });
 
-  final bool active;
+  final bool? active;
   final String? message;
 
   factory ActiveStatusResponse.fromJson(dynamic raw) {
     final map = raw is Map
         ? Map<String, dynamic>.from(raw)
         : const <String, dynamic>{};
-    final activeRaw = map['active'];
-    final active = activeRaw == true ||
-        activeRaw == 1 ||
-        activeRaw == '1' ||
-        activeRaw?.toString().toLowerCase() == 'true';
+    final restaurantRaw = map['restaurant'] is Map
+        ? Map<String, dynamic>.from(map['restaurant'] as Map)
+        : null;
+    final dataRaw = map['data'] is Map
+        ? Map<String, dynamic>.from(map['data'] as Map)
+        : null;
+    final activeRaw = map['active'] ??
+        restaurantRaw?['active'] ??
+        dataRaw?['active'];
+    bool? active;
+    if (activeRaw != null) {
+      active = activeRaw == true ||
+          activeRaw == 1 ||
+          activeRaw == '1' ||
+          activeRaw.toString().toLowerCase() == 'true';
+    }
     final msg = map['message']?.toString().trim();
     return ActiveStatusResponse(
       active: active,

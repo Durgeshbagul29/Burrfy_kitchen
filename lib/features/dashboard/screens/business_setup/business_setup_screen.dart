@@ -47,7 +47,7 @@ class _BusinessSetupScreenState extends State<BusinessSetupScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Restaurant Setup'),
+        title: const Text('Kitchen Setup'),
         actions: [
           Obx(
             () => IconButton(
@@ -72,7 +72,7 @@ class _BusinessSetupScreenState extends State<BusinessSetupScreen> {
                 icon: Icons.lock_outline_rounded,
                 title: 'Access Restricted',
                 message:
-                    'You do not have permission to manage Restaurant Setup.',
+                    'You do not have permission to manage Kitchen Setup.',
               ),
             );
           }

@@ -76,9 +76,15 @@ class KitchenStatusCard extends GetView<ProfileController> {
                         height: 22,
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
-                    : Switch.adaptive(
+                    : Switch(
                         value: isOpen,
+                        activeThumbColor: Colors.white,
                         activeTrackColor: AppColors.success,
+                        inactiveThumbColor: Colors.white,
+                        inactiveTrackColor:
+                            AppColors.error.withValues(alpha: 0.45),
+                        trackOutlineColor:
+                            const WidgetStatePropertyAll(Colors.transparent),
                         onChanged: profile == null
                             ? null
                             : (val) => controller.setOpen(val),
