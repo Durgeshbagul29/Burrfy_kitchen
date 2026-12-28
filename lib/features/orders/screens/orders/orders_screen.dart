@@ -1,6 +1,7 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import 'package:burrfy_kitchen/core/layout/navigation_controller.dart';
 import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import 'package:burrfy_kitchen/core/utils/helpers/responsive_helper.dart';
 import 'package:burrfy_kitchen/core/widgets/app_button.dart';
@@ -21,6 +22,7 @@ class OrdersScreen extends StatefulWidget {
 }
 
 class _OrdersScreenState extends State<OrdersScreen> {
+  static const int _tabIndex = 1;
   static const List<OrderStatus?> _filters = [
     null,
     OrderStatus.newOrder,
@@ -39,10 +41,18 @@ class _OrdersScreenState extends State<OrdersScreen> {
     super.initState();
     controller = Get.find<OrdersController>();
     _scrollController = ScrollController()..addListener(_onScroll);
+    if (Get.isRegistered<NavigationController>()) {
+      Get.find<NavigationController>()
+          .registerScrollController(_tabIndex, _scrollController);
+    }
   }
 
   @override
   void dispose() {
+    if (Get.isRegistered<NavigationController>()) {
+      Get.find<NavigationController>()
+          .unregisterScrollController(_tabIndex, _scrollController);
+    }
     _scrollController
       ..removeListener(_onScroll)
       ..dispose();

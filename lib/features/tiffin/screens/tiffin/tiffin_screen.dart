@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import 'package:burrfy_kitchen/core/layout/navigation_controller.dart';
 import 'package:burrfy_kitchen/core/routes/app_routes.dart';
 import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import 'package:burrfy_kitchen/core/utils/helpers/responsive_helper.dart';
@@ -22,6 +23,7 @@ class TiffinScreen extends StatefulWidget {
 }
 
 class _TiffinScreenState extends State<TiffinScreen> {
+  static const int _tabIndex = 2;
   static const List<SubscriptionStatus?> _filters = [
     null,
     SubscriptionStatus.active,
@@ -39,10 +41,18 @@ class _TiffinScreenState extends State<TiffinScreen> {
     super.initState();
     controller = Get.find<TiffinController>();
     _scrollController = ScrollController()..addListener(_onScroll);
+    if (Get.isRegistered<NavigationController>()) {
+      Get.find<NavigationController>()
+          .registerScrollController(_tabIndex, _scrollController);
+    }
   }
 
   @override
   void dispose() {
+    if (Get.isRegistered<NavigationController>()) {
+      Get.find<NavigationController>()
+          .unregisterScrollController(_tabIndex, _scrollController);
+    }
     _scrollController
       ..removeListener(_onScroll)
       ..dispose();

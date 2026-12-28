@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import 'package:burrfy_kitchen/core/layout/navigation_controller.dart';
 import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import 'package:burrfy_kitchen/core/utils/helpers/responsive_helper.dart';
 import 'package:burrfy_kitchen/core/widgets/app_button.dart';
@@ -17,8 +18,37 @@ import 'widgets/phase5_money_section/phase5_money_section.dart';
 import 'widgets/tiffin_prep_overview/tiffin_prep_overview.dart';
 import 'widgets/tiffin_stats_section/tiffin_stats_section.dart';
 
-class DashboardScreen extends StatelessWidget {
+class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
+
+  @override
+  State<DashboardScreen> createState() => _DashboardScreenState();
+}
+
+class _DashboardScreenState extends State<DashboardScreen> {
+  static const int _tabIndex = 0;
+
+  late final ScrollController _scrollController;
+
+  @override
+  void initState() {
+    super.initState();
+    _scrollController = ScrollController();
+    if (Get.isRegistered<NavigationController>()) {
+      Get.find<NavigationController>()
+          .registerScrollController(_tabIndex, _scrollController);
+    }
+  }
+
+  @override
+  void dispose() {
+    if (Get.isRegistered<NavigationController>()) {
+      Get.find<NavigationController>()
+          .unregisterScrollController(_tabIndex, _scrollController);
+    }
+    _scrollController.dispose();
+    super.dispose();
+  }
 
   Future<void> _refresh() async {
     await Future.wait([
@@ -100,6 +130,7 @@ class DashboardScreen extends StatelessWidget {
               child: RefreshIndicator(
                 onRefresh: _refresh,
                 child: ContentContainer(
+                  controller: _scrollController,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [

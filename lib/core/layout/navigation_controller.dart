@@ -17,18 +17,52 @@ const navItems = <NavItem>[
 
 class NavigationController extends GetxController {
   static const Duration _backPressExitWindow = Duration(seconds: 2);
+  static const Duration _scrollToTopDuration = Duration(milliseconds: 280);
 
   final index = 0.obs;
+  final Map<int, ScrollController> _scrollControllers =
+      <int, ScrollController>{};
   DateTime? _lastBackPressTime;
+
+  void registerScrollController(int tabIndex, ScrollController controller) {
+    _scrollControllers[tabIndex] = controller;
+  }
+
+  void unregisterScrollController(int tabIndex, ScrollController controller) {
+    if (identical(_scrollControllers[tabIndex], controller)) {
+      _scrollControllers.remove(tabIndex);
+    }
+  }
+
+  void scrollToTop(int tabIndex, {bool animate = false}) {
+    final controller = _scrollControllers[tabIndex];
+    if (controller == null || !controller.hasClients) return;
+    if (controller.position.pixels <= 0) return;
+
+    if (animate) {
+      controller.animateTo(
+        0,
+        duration: _scrollToTopDuration,
+        curve: Curves.easeOutCubic,
+      );
+    } else {
+      controller.jumpTo(0);
+    }
+  }
 
   void go(int i) {
     if (i < 0 || i >= navItems.length) return;
-    if (index.value == i) return;
+    if (index.value == i) {
+      scrollToTop(i, animate: true);
+      return;
+    }
+    scrollToTop(i);
     index.value = i;
     _lastBackPressTime = null;
   }
 
   void resetToDashboard() {
+    scrollToTop(0, animate: index.value == 0);
     if (index.value == 0) return;
     index.value = 0;
     _lastBackPressTime = null;

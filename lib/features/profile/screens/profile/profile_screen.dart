@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import 'package:burrfy_kitchen/core/layout/navigation_controller.dart';
 import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import 'package:burrfy_kitchen/core/utils/helpers/responsive_helper.dart';
 import 'package:burrfy_kitchen/core/widgets/app_button.dart';
@@ -13,8 +14,39 @@ import 'widgets/profile_quick_menu_section.dart';
 import 'widgets/profile_shimmer.dart';
 import 'widgets/shop_info_section.dart';
 
-class ProfileScreen extends GetView<ProfileController> {
+class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
+
+  @override
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {
+  static const int _tabIndex = 3;
+
+  late final ProfileController controller;
+  late final ScrollController _scrollController;
+
+  @override
+  void initState() {
+    super.initState();
+    controller = Get.find<ProfileController>();
+    _scrollController = ScrollController();
+    if (Get.isRegistered<NavigationController>()) {
+      Get.find<NavigationController>()
+          .registerScrollController(_tabIndex, _scrollController);
+    }
+  }
+
+  @override
+  void dispose() {
+    if (Get.isRegistered<NavigationController>()) {
+      Get.find<NavigationController>()
+          .unregisterScrollController(_tabIndex, _scrollController);
+    }
+    _scrollController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -44,6 +76,7 @@ class ProfileScreen extends GetView<ProfileController> {
         return RefreshIndicator(
           onRefresh: controller.load,
           child: ContentContainer(
+            controller: _scrollController,
             maxWidth: AppSizes.imgXXl * 5,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,

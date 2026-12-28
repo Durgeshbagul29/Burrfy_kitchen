@@ -29,15 +29,18 @@ class ContentContainer extends StatelessWidget {
     super.key,
     required this.child,
     this.maxWidth = AppSizes.maxContentWidth,
+    this.controller,
   });
 
   final Widget child;
   final double maxWidth;
+  final ScrollController? controller;
 
   @override
   Widget build(BuildContext context) {
     final pad = ResponsiveHelper.isMobile(context) ? AppSizes.md : AppSizes.lg;
     return SingleChildScrollView(
+      controller: controller,
       padding: EdgeInsets.all(pad),
       child: Center(
         child: ConstrainedBox(
