@@ -52,7 +52,7 @@ class LiveOrderRow extends StatelessWidget {
                       const SizedBox(width: AppSizes.cardRadiusXs),
                       Expanded(
                         child: Text(
-                          'Â· ${order.customerName}',
+                          '· ${order.customerName}',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: theme.textTheme.bodyMedium?.copyWith(
@@ -64,7 +64,7 @@ class LiveOrderRow extends StatelessWidget {
                   ),
                   const SizedBox(height: AppSizes.xs / 2),
                   Text(
-                    '${order.itemCount} item${order.itemCount == 1 ? '' : 's'} Â· ${DateFormatter.relative(order.placedAt)}',
+                    '${order.itemCount} item${order.itemCount == 1 ? '' : 's'} · ${DateFormatter.relative(order.placedAt)}',
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: AppColors.textSecondary,
                     ),

@@ -128,7 +128,7 @@ class DashboardMetricsGrid extends StatelessWidget {
                       child: MetricTile(
                         label: 'New',
                         value: newOrders,
-                        valueText: ordersFailed ? 'â€”' : null,
+                        valueText: ordersFailed ? '”' : null,
                         icon: Icons.notifications_active_rounded,
                         color: AppColors.primary,
                         compact: isCompact,
@@ -143,7 +143,7 @@ class DashboardMetricsGrid extends StatelessWidget {
                       child: MetricTile(
                         label: 'Preparing',
                         value: preparing,
-                        valueText: ordersFailed ? 'â€”' : null,
+                        valueText: ordersFailed ? '”' : null,
                         icon: Icons.soup_kitchen_rounded,
                         color: AppColors.warning,
                         compact: isCompact,
@@ -158,7 +158,7 @@ class DashboardMetricsGrid extends StatelessWidget {
                       child: MetricTile(
                         label: 'Ready',
                         value: ready,
-                        valueText: ordersFailed ? 'â€”' : null,
+                        valueText: ordersFailed ? '”' : null,
                         icon: Icons.takeout_dining_rounded,
                         color: AppColors.success,
                         compact: isCompact,

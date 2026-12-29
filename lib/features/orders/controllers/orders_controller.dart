@@ -281,7 +281,7 @@ class OrdersController extends GetxController {
 
   Future<void> acceptOrder(String id, int minutes) async {
     if (await _transition(id, OrderStatus.accepted,
-        'Order accepted Â· ready in $minutes min',
+        'Order accepted · ready in $minutes min',
         prep: minutes)) {
       AppSnackbar.success(
           'Order accepted', 'Order #$id will be ready in $minutes minutes.');
@@ -290,7 +290,7 @@ class OrdersController extends GetxController {
 
   Future<void> rejectOrder(String id, String reason) async {
     if (await _transition(
-        id, OrderStatus.cancelled, 'Order rejected Â· $reason',
+        id, OrderStatus.cancelled, 'Order rejected · $reason',
         reason: reason)) {
       AppSnackbar.info('Order rejected', 'Order #$id has been rejected.');
     }

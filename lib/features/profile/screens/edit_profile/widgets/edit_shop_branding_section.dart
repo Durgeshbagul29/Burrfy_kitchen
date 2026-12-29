@@ -201,7 +201,7 @@ class EditShopBrandingSection extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       (selectedLogoPath != null || selectedCoverPath != null)
-                          ? 'New image selected â€” tap Save Changes to upload.'
+                          ? 'New image selected tap Save Changes to upload.'
                           : 'Tap cover photo or logo to update.',
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: (selectedLogoPath != null ||

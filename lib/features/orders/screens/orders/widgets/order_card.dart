@@ -382,7 +382,7 @@ class OrderCard extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            '${order.formattedPaymentMethod} Â· ${order.itemCount} item${order.itemCount == 1 ? '' : 's'}',
+                            '${order.formattedPaymentMethod} · ${order.itemCount} item${order.itemCount == 1 ? '' : 's'}',
                             style: theme.textTheme.labelSmall?.copyWith(
                               color: AppColors.textSecondary,
                             ),
