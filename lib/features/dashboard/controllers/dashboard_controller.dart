@@ -1,4 +1,4 @@
-﻿import 'package:get/get.dart';
+import 'package:get/get.dart';
 
 import '../../../core/network/api_exceptions.dart';
 import '../../../core/widgets/app_snackbar.dart';
@@ -209,11 +209,13 @@ class DashboardController extends GetxController {
     }
   }
 
-  Future<void> refreshWalletAndWithdrawals() async {
-    isWithdrawalsLoading.value = true;
-    walletError.value = null;
-    withdrawalsError.value = null;
-    _withdrawalsOffset = 1;
+  Future<void> refreshWalletAndWithdrawals({bool silent = false}) async {
+    if (!silent) {
+      isWithdrawalsLoading.value = true;
+      walletError.value = null;
+      withdrawalsError.value = null;
+      _withdrawalsOffset = 1;
+    }
     try {
       await Future.wait<void>([
         () async {
@@ -221,32 +223,44 @@ class DashboardController extends GetxController {
             wallet.value = await _repo.fetchWalletSummary();
             hasWalletLoaded.value = true;
           } on ApiException catch (e) {
-            walletError.value = e.message;
+            if (!silent) walletError.value = e.message;
           } catch (_) {
-            walletError.value = 'Could not load wallet summary.';
+            if (!silent) walletError.value = 'Could not load wallet summary.';
           }
         }(),
         () async {
           try {
             final res = await _repo.fetchWithdrawals(
               limit: withdrawalsPageSize,
-              offset: _withdrawalsOffset,
+              offset: 1,
             );
-            withdrawals.assignAll(res.items);
+            if (silent && _withdrawalsOffset > 1) {
+              final incomingIds = res.items.map((w) => w.id).toSet();
+              final remaining = withdrawals
+                  .where((w) => !incomingIds.contains(w.id))
+                  .toList();
+              withdrawals.assignAll([...res.items, ...remaining]);
+            } else {
+              withdrawals.assignAll(res.items);
+            }
             totalWithdrawals.value =
                 res.totalSize > 0 ? res.totalSize : res.items.length;
             hasMoreWithdrawals.value = res.items.length >= withdrawalsPageSize &&
                 (res.totalSize <= 0 || withdrawals.length < res.totalSize);
             hasWithdrawalsLoaded.value = true;
           } on ApiException catch (e) {
-            withdrawalsError.value = e.message;
+            if (!silent) withdrawalsError.value = e.message;
           } catch (_) {
-            withdrawalsError.value = 'Could not load withdrawals.';
+            if (!silent) {
+              withdrawalsError.value = 'Could not load withdrawals.';
+            }
           }
         }(),
       ]);
     } finally {
-      isWithdrawalsLoading.value = false;
+      if (!silent) {
+        isWithdrawalsLoading.value = false;
+      }
     }
   }
 

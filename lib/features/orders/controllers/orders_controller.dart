@@ -1,4 +1,4 @@
-﻿import 'package:get/get.dart';
+import 'package:get/get.dart';
 
 import '../../../core/network/api_exceptions.dart';
 import '../../../core/widgets/app_snackbar.dart';
@@ -31,6 +31,7 @@ class OrdersController extends GetxController {
   final tabCounts = Rxn<OrderTabCounts>();
 
   int _currentOffset = 1;
+  bool _isSilentRefreshing = false;
 
   @override
   void onInit() {
@@ -38,20 +39,36 @@ class OrdersController extends GetxController {
     load();
   }
 
-  Future<void> load() async {
-    isLoading.value = true;
-    isLoadingMore.value = false;
-    errorMessage.value = null;
-    _currentOffset = 1;
+  Future<void> load({bool silent = false}) async {
+    if (silent && (isLoading.value || _isSilentRefreshing)) return;
+
+    if (silent) {
+      _isSilentRefreshing = true;
+    } else {
+      isLoading.value = true;
+      isLoadingMore.value = false;
+      errorMessage.value = null;
+      _currentOffset = 1;
+    }
+
     try {
       final result = await _repo.fetchOrdersPage(
         status: 'all',
         limit: pageSize,
-        offset: _currentOffset,
+        offset: 1,
       );
       final page = result.page;
       if (result.tabCounts != null) tabCounts.value = result.tabCounts;
-      orders.assignAll(page.items);
+
+      if (silent && _currentOffset > 1) {
+        final incomingIds = page.items.map((o) => o.id).toSet();
+        final remaining =
+            orders.where((o) => !incomingIds.contains(o.id)).toList();
+        orders.assignAll([...page.items, ...remaining]);
+      } else {
+        orders.assignAll(page.items);
+      }
+
       totalOrders.value =
           page.totalSize > 0 ? page.totalSize : page.items.length;
       hasMore.value = _computeHasMore(
@@ -59,13 +76,21 @@ class OrdersController extends GetxController {
         totalSize: page.totalSize,
       );
     } on ApiException catch (e) {
-      errorMessage.value = e.message;
-      AppSnackbar.error('Could not load orders', e.message);
+      if (!silent) {
+        errorMessage.value = e.message;
+        AppSnackbar.error('Could not load orders', e.message);
+      }
     } catch (_) {
-      errorMessage.value = 'Could not load orders. Please try again.';
-      AppSnackbar.error('Could not load orders', 'Please try again.');
+      if (!silent) {
+        errorMessage.value = 'Could not load orders. Please try again.';
+        AppSnackbar.error('Could not load orders', 'Please try again.');
+      }
     } finally {
-      isLoading.value = false;
+      if (silent) {
+        _isSilentRefreshing = false;
+      } else {
+        isLoading.value = false;
+      }
     }
   }
 
@@ -119,27 +144,37 @@ class OrdersController extends GetxController {
 
   OrderModel? byId(String id) => orders.firstWhereOrNull((o) => o.id == id);
 
-  Future<void> loadOrderDetails(String id) async {
-    isDetailsLoading.value = true;
-    detailsError.value = null;
-    selectedOrder.value = byId(id);
+  Future<void> loadOrderDetails(String id, {bool silent = false}) async {
+    if (!silent) {
+      isDetailsLoading.value = true;
+      detailsError.value = null;
+      selectedOrder.value = byId(id);
+    }
     try {
       final detailed = await _repo.fetchOrderDetails(id);
-      selectedOrder.value = detailed;
+      if (selectedOrder.value?.id == id || !silent) {
+        selectedOrder.value = detailed;
+      }
       final index = orders.indexWhere((o) => o.id == id);
       if (index != -1) orders[index] = detailed;
     } on ApiException catch (e) {
-      detailsError.value = e.message;
-      if (selectedOrder.value == null) {
-        AppSnackbar.error('Could not load order details', e.message);
+      if (!silent) {
+        detailsError.value = e.message;
+        if (selectedOrder.value == null) {
+          AppSnackbar.error('Could not load order details', e.message);
+        }
       }
     } catch (_) {
-      detailsError.value = 'Could not load order details. Please try again.';
-      if (selectedOrder.value == null) {
-        AppSnackbar.error('Could not load order details', 'Please try again.');
+      if (!silent) {
+        detailsError.value = 'Could not load order details. Please try again.';
+        if (selectedOrder.value == null) {
+          AppSnackbar.error('Could not load order details', 'Please try again.');
+        }
       }
     } finally {
-      isDetailsLoading.value = false;
+      if (!silent) {
+        isDetailsLoading.value = false;
+      }
     }
   }
 

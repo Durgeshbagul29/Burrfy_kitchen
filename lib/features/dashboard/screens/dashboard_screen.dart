@@ -83,11 +83,19 @@ class _DashboardScreenState extends State<DashboardScreen> {
             ),
           Expanded(
             child: Obx(() {
-        final isAllLoading = dashboardCtrl.isLoading.value ||
-            ordersCtrl.isLoading.value ||
-            tiffinCtrl.isLoading.value;
+        final hasAnyData = dashboardCtrl.hasOrderStatsLoaded.value ||
+            dashboardCtrl.hasEarningsLoaded.value ||
+            dashboardCtrl.hasWalletLoaded.value ||
+            dashboardCtrl.hasEarningInfoLoaded.value ||
+            ordersCtrl.orders.isNotEmpty ||
+            tiffinCtrl.subscriptions.isNotEmpty;
 
-        if (isAllLoading) {
+        final isInitialLoading = !hasAnyData &&
+            (dashboardCtrl.isLoading.value ||
+                ordersCtrl.isLoading.value ||
+                tiffinCtrl.isLoading.value);
+
+        if (isInitialLoading) {
           return const SizedBox.expand(
             child: Center(child: AppLoader()),
           );

@@ -119,9 +119,9 @@ class OrderPollingService extends GetxService with WidgetsBindingObserver {
 
       if (!increased || total <= 0) return;
 
-      // Refresh order list quietly.
+      // Refresh order list silently in the background without flashing UI loaders.
       if (Get.isRegistered<OrdersController>()) {
-        unawaited(Get.find<OrdersController>().load());
+        unawaited(Get.find<OrdersController>().load(silent: true));
       }
 
       // Skip banner if FCM already alerted for an order very recently.

@@ -53,6 +53,8 @@ class TiffinController extends GetxController {
   final completedPrep = <String>{}.obs;
 
   int _currentOffset = 1;
+  bool _isSilentRefreshing = false;
+  bool _isSilentPlansRefreshing = false;
 
   @override
   void onInit() {
@@ -62,18 +64,31 @@ class TiffinController extends GetxController {
 
   String get _apiStatus => selectedStatus.value?.apiValue ?? 'all';
 
-  Future<void> load() async {
-    isLoading.value = true;
-    isLoadingMore.value = false;
-    errorMessage.value = null;
-    _currentOffset = 1;
+  Future<void> load({bool silent = false}) async {
+    if (silent && (isLoading.value || _isSilentRefreshing)) return;
+
+    if (silent) {
+      _isSilentRefreshing = true;
+    } else {
+      isLoading.value = true;
+      isLoadingMore.value = false;
+      errorMessage.value = null;
+      _currentOffset = 1;
+    }
     try {
       final page = await _repo.fetchSubscriptionsPage(
         status: _apiStatus,
         limit: pageSize,
-        offset: _currentOffset,
+        offset: 1,
       );
-      subscriptions.assignAll(page.items);
+      if (silent && _currentOffset > 1) {
+        final incomingIds = page.items.map((s) => s.id).toSet();
+        final remaining =
+            subscriptions.where((s) => !incomingIds.contains(s.id)).toList();
+        subscriptions.assignAll([...page.items, ...remaining]);
+      } else {
+        subscriptions.assignAll(page.items);
+      }
       totalSubscriptions.value =
           page.totalSize > 0 ? page.totalSize : page.items.length;
       hasMore.value = _computeHasMore(
@@ -81,13 +96,21 @@ class TiffinController extends GetxController {
         totalSize: page.totalSize,
       );
     } on ApiException catch (e) {
-      errorMessage.value = e.message;
-      AppSnackbar.error('Could not load subscriptions', e.message);
+      if (!silent) {
+        errorMessage.value = e.message;
+        AppSnackbar.error('Could not load subscriptions', e.message);
+      }
     } catch (_) {
-      errorMessage.value = 'Could not load subscriptions. Please try again.';
-      AppSnackbar.error('Could not load subscriptions', 'Please try again.');
+      if (!silent) {
+        errorMessage.value = 'Could not load subscriptions. Please try again.';
+        AppSnackbar.error('Could not load subscriptions', 'Please try again.');
+      }
     } finally {
-      isLoading.value = false;
+      if (silent) {
+        _isSilentRefreshing = false;
+      } else {
+        isLoading.value = false;
+      }
     }
   }
 
@@ -143,31 +166,41 @@ class TiffinController extends GetxController {
   SubscriptionModel? byId(String id) =>
       subscriptions.firstWhereOrNull((s) => s.id == id);
 
-  Future<void> loadSubscriptionDetails(String id) async {
-    isDetailsLoading.value = true;
-    detailsError.value = null;
-    selectedSubscription.value = byId(id);
+  Future<void> loadSubscriptionDetails(String id, {bool silent = false}) async {
+    if (!silent) {
+      isDetailsLoading.value = true;
+      detailsError.value = null;
+      selectedSubscription.value = byId(id);
+    }
     try {
       final detailed = await _repo.fetchSubscriptionDetails(id);
-      selectedSubscription.value = detailed;
+      if (selectedSubscription.value?.id == id || !silent) {
+        selectedSubscription.value = detailed;
+      }
       final idx = subscriptions.indexWhere((s) => s.id == id);
       if (idx != -1) subscriptions[idx] = detailed;
     } on ApiException catch (e) {
-      detailsError.value = e.message;
-      if (selectedSubscription.value == null) {
-        AppSnackbar.error('Could not load subscription details', e.message);
+      if (!silent) {
+        detailsError.value = e.message;
+        if (selectedSubscription.value == null) {
+          AppSnackbar.error('Could not load subscription details', e.message);
+        }
       }
     } catch (_) {
-      detailsError.value =
-          'Could not load subscription details. Please try again.';
-      if (selectedSubscription.value == null) {
-        AppSnackbar.error(
-          'Could not load subscription details',
-          'Please try again.',
-        );
+      if (!silent) {
+        detailsError.value =
+            'Could not load subscription details. Please try again.';
+        if (selectedSubscription.value == null) {
+          AppSnackbar.error(
+            'Could not load subscription details',
+            'Please try again.',
+          );
+        }
       }
     } finally {
-      isDetailsLoading.value = false;
+      if (!silent) {
+        isDetailsLoading.value = false;
+      }
     }
   }
 
@@ -265,27 +298,48 @@ class TiffinController extends GetxController {
 
   // ---- Phase 4: Plans CRUD (GET / POST / PUT / DELETE) ----
 
-  Future<void> loadPlans() async {
-    isPlansLoading.value = true;
-    isPlansLoadingMore.value = false;
-    plansError.value = null;
-    _plansOffset = 1;
+  Future<void> loadPlans({bool silent = false}) async {
+    if (silent && (isPlansLoading.value || _isSilentPlansRefreshing)) return;
+
+    if (silent) {
+      _isSilentPlansRefreshing = true;
+    } else {
+      isPlansLoading.value = true;
+      isPlansLoadingMore.value = false;
+      plansError.value = null;
+      _plansOffset = 1;
+    }
     try {
       final page =
-          await _repo.fetchPlans(limit: plansPageSize, offset: _plansOffset);
-      plans.assignAll(page.items);
+          await _repo.fetchPlans(limit: plansPageSize, offset: 1);
+      if (silent && _plansOffset > 1) {
+        final incomingIds = page.items.map((p) => p.id).toSet();
+        final remaining =
+            plans.where((p) => !incomingIds.contains(p.id)).toList();
+        plans.assignAll([...page.items, ...remaining]);
+      } else {
+        plans.assignAll(page.items);
+      }
       totalPlans.value =
           page.totalSize > 0 ? page.totalSize : page.items.length;
       hasMorePlans.value = page.items.length >= plansPageSize &&
           (page.totalSize <= 0 || plans.length < page.totalSize);
     } on ApiException catch (e) {
-      plansError.value = e.message;
-      AppSnackbar.error('Could not load plans', e.message);
+      if (!silent) {
+        plansError.value = e.message;
+        AppSnackbar.error('Could not load plans', e.message);
+      }
     } catch (_) {
-      plansError.value = 'Could not load tiffin plans. Please try again.';
-      AppSnackbar.error('Could not load plans', 'Please try again.');
+      if (!silent) {
+        plansError.value = 'Could not load tiffin plans. Please try again.';
+        AppSnackbar.error('Could not load plans', 'Please try again.');
+      }
     } finally {
-      isPlansLoading.value = false;
+      if (silent) {
+        _isSilentPlansRefreshing = false;
+      } else {
+        isPlansLoading.value = false;
+      }
     }
   }
 

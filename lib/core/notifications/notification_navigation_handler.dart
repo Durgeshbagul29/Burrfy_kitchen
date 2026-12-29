@@ -31,42 +31,44 @@ class NotificationNavigationHandler {
     _pendingPayload = null;
   }
 
-  /// Refreshes relevant feature controllers when a notification arrives in the
-  /// foreground (never treats the push payload as the source of truth).
+  /// Refreshes relevant feature controllers silently in the background when a
+  /// notification arrives in the foreground (never treats the push payload as
+  /// the source of truth, and never replaces visible UI with a full loader).
   void refreshControllersForPayload(NotificationPayload payload) {
     if (!_isAuthenticated) return;
 
     if (payload.type.isOrderEvent) {
       if (Get.isRegistered<OrdersController>()) {
         final orders = Get.find<OrdersController>();
-        orders.load();
+        orders.load(silent: true);
         if (payload.orderId.isNotEmpty &&
             orders.selectedOrder.value?.id == payload.orderId) {
-          orders.loadOrderDetails(payload.orderId);
+          orders.loadOrderDetails(payload.orderId, silent: true);
         }
       }
       if (Get.isRegistered<NotificationsController>()) {
-        Get.find<NotificationsController>().load();
+        Get.find<NotificationsController>().load(silent: true);
       }
       return;
     }
 
     if (payload.type.isWithdrawEvent) {
       if (Get.isRegistered<DashboardController>()) {
-        Get.find<DashboardController>().refreshWalletAndWithdrawals();
+        Get.find<DashboardController>()
+            .refreshWalletAndWithdrawals(silent: true);
       }
       if (Get.isRegistered<NotificationsController>()) {
-        Get.find<NotificationsController>().load();
+        Get.find<NotificationsController>().load(silent: true);
       }
       return;
     }
 
     if (payload.type.isTiffinPlanEvent) {
       if (Get.isRegistered<TiffinController>()) {
-        Get.find<TiffinController>().loadPlans();
+        Get.find<TiffinController>().loadPlans(silent: true);
       }
       if (Get.isRegistered<NotificationsController>()) {
-        Get.find<NotificationsController>().load();
+        Get.find<NotificationsController>().load(silent: true);
       }
       return;
     }
@@ -74,14 +76,14 @@ class NotificationNavigationHandler {
     if (payload.type.isTiffinSubscriptionEvent) {
       if (Get.isRegistered<TiffinController>()) {
         final tiffin = Get.find<TiffinController>();
-        tiffin.load();
+        tiffin.load(silent: true);
         if (payload.subscriptionId.isNotEmpty &&
             tiffin.selectedSubscription.value?.id == payload.subscriptionId) {
-          tiffin.loadSubscriptionDetails(payload.subscriptionId);
+          tiffin.loadSubscriptionDetails(payload.subscriptionId, silent: true);
         }
       }
       if (Get.isRegistered<NotificationsController>()) {
-        Get.find<NotificationsController>().load();
+        Get.find<NotificationsController>().load(silent: true);
       }
       return;
     }
@@ -89,7 +91,7 @@ class NotificationNavigationHandler {
     if (payload.type == KitchenNotificationType.general ||
         payload.type == KitchenNotificationType.unknown) {
       if (Get.isRegistered<NotificationsController>()) {
-        Get.find<NotificationsController>().load();
+        Get.find<NotificationsController>().load(silent: true);
       }
     }
   }
@@ -255,7 +257,7 @@ class NotificationNavigationHandler {
 
   void _openOrderDetails(NotificationPayload payload) {
     if (Get.isRegistered<OrdersController>()) {
-      Get.find<OrdersController>().load();
+      Get.find<OrdersController>().load(silent: true);
     }
     Get.toNamed(
       Routes.orderDetails,
@@ -270,7 +272,7 @@ class NotificationNavigationHandler {
 
   void _openSubscriptionDetails(NotificationPayload payload) {
     if (Get.isRegistered<TiffinController>()) {
-      Get.find<TiffinController>().load();
+      Get.find<TiffinController>().load(silent: true);
     }
     Get.toNamed(
       Routes.subscriptionDetails,
@@ -281,7 +283,7 @@ class NotificationNavigationHandler {
 
   void _openTiffinPlans(NotificationPayload payload) {
     if (Get.isRegistered<TiffinController>()) {
-      Get.find<TiffinController>().loadPlans();
+      Get.find<TiffinController>().loadPlans(silent: true);
     }
     Get.toNamed(
       Routes.tiffinPlans,
@@ -294,7 +296,7 @@ class NotificationNavigationHandler {
 
   void _openWithdraw() {
     if (Get.isRegistered<DashboardController>()) {
-      Get.find<DashboardController>().refreshWalletAndWithdrawals();
+      Get.find<DashboardController>().refreshWalletAndWithdrawals(silent: true);
     }
     Get.toNamed(
       Routes.withdraw,
@@ -304,7 +306,7 @@ class NotificationNavigationHandler {
 
   void _openNotifications() {
     if (Get.isRegistered<NotificationsController>()) {
-      Get.find<NotificationsController>().load();
+      Get.find<NotificationsController>().load(silent: true);
     }
     Get.toNamed(Routes.notifications);
   }

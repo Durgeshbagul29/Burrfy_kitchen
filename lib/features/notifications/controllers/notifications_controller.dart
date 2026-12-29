@@ -25,6 +25,7 @@ class NotificationsController extends GetxController {
 
   /// 0 = All, 1 = Unread, 2 = Read
   final filter = 0.obs;
+  bool _isSilentRefreshing = false;
 
   @override
   void onInit() {
@@ -53,12 +54,17 @@ class NotificationsController extends GetxController {
     return totalSize.value > 0 ? raw.clamp(0, totalSize.value) : raw;
   }
 
-  Future<void> load({int? limit, int? offset}) async {
+  Future<void> load({int? limit, int? offset, bool silent = false}) async {
+    if (silent && (isLoading.value || _isSilentRefreshing)) return;
     final targetLimit = limit ?? pageLimit.value;
     final targetOffset = offset ?? currentPage.value;
 
-    isLoading.value = true;
-    errorMessage.value = null;
+    if (silent) {
+      _isSilentRefreshing = true;
+    } else {
+      isLoading.value = true;
+      errorMessage.value = null;
+    }
     try {
       final page = await _repo.fetchNotificationsPage(
         limit: targetLimit,
@@ -70,13 +76,21 @@ class NotificationsController extends GetxController {
       pageLimit.value = page.limit > 0 ? page.limit : targetLimit;
       currentPage.value = page.offset > 0 ? page.offset : targetOffset;
     } on ApiException catch (e) {
-      errorMessage.value = e.message;
-      AppSnackbar.error('Could not load notifications', e.message);
+      if (!silent) {
+        errorMessage.value = e.message;
+        AppSnackbar.error('Could not load notifications', e.message);
+      }
     } catch (_) {
-      errorMessage.value = 'Could not load notifications. Please try again.';
-      AppSnackbar.error('Could not load notifications', 'Please try again.');
+      if (!silent) {
+        errorMessage.value = 'Could not load notifications. Please try again.';
+        AppSnackbar.error('Could not load notifications', 'Please try again.');
+      }
     } finally {
-      isLoading.value = false;
+      if (silent) {
+        _isSilentRefreshing = false;
+      } else {
+        isLoading.value = false;
+      }
     }
   }
 
