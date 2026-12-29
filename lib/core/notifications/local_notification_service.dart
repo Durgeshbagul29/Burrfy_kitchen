@@ -24,6 +24,22 @@ class LocalNotificationService {
 
   FlutterLocalNotificationsPlugin get plugin => _plugin;
 
+  /// Returns the tapped notification payload if the app was cold-started from
+  /// a local notification banner (e.g. a data-only FCM push).
+  Future<NotificationPayload?> getLaunchPayload() async {
+    try {
+      final details = await _plugin.getNotificationAppLaunchDetails();
+      if (details?.didNotificationLaunchApp != true) return null;
+      final raw = details?.notificationResponse?.payload;
+      return NotificationPayload.tryFromJsonString(raw);
+    } catch (e) {
+      if (kDebugMode) {
+        debugPrint('[Notifications] getNotificationAppLaunchDetails error: $e');
+      }
+      return null;
+    }
+  }
+
   Future<void> initialize({NotificationTapCallback? onTap}) async {
     if (onTap != null) {
       _onTap = onTap;

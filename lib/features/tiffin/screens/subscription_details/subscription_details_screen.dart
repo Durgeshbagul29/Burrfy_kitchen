@@ -33,7 +33,12 @@ class _SubscriptionDetailsScreenState extends State<SubscriptionDetailsScreen> {
   void initState() {
     super.initState();
     c = Get.find<TiffinController>();
-    id = Get.arguments?.toString();
+    final args = Get.arguments;
+    if (args is Map) {
+      id = (args['subscription_id'] ?? args['id'])?.toString();
+    } else {
+      id = args?.toString();
+    }
     if (id != null && id!.isNotEmpty) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         c.loadSubscriptionDetails(id!);

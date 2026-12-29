@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'core/layout/animated_tab_view.dart';
 import 'core/layout/curved_bottom_nav_bar.dart';
 import 'core/layout/navigation_controller.dart';
+import 'core/notifications/fcm_service.dart';
 import 'core/utils/constants/app_text.dart';
 import 'core/widgets/app_snackbar.dart';
 import 'features/dashboard/screens/dashboard_screen.dart';
@@ -13,15 +14,28 @@ import 'features/profile/screens/profile/profile_screen.dart';
 import 'features/tiffin/screens/tiffin/tiffin_screen.dart';
 
 /// Hosts bottom-navigation tabs: Dashboard, Orders, Tiffins, Profile.
-class NavigationMenu extends StatelessWidget {
+class NavigationMenu extends StatefulWidget {
   const NavigationMenu({super.key});
 
+  @override
+  State<NavigationMenu> createState() => _NavigationMenuState();
+}
+
+class _NavigationMenuState extends State<NavigationMenu> {
   static const List<Widget> _screens = <Widget>[
     DashboardScreen(),
     OrdersScreen(),
     TiffinScreen(),
     ProfileScreen(),
   ];
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      FcmService().navigationHandler.consumePendingNavigation();
+    });
+  }
 
   @override
   Widget build(BuildContext context) {

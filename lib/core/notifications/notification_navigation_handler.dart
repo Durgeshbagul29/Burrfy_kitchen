@@ -210,50 +210,37 @@ class NotificationNavigationHandler {
         case KitchenNotificationType.orderStatus:
         case KitchenNotificationType.orderCanceled:
           if (payload.orderId.isNotEmpty) {
-            if (Get.isRegistered<OrdersController>()) {
-              Get.find<OrdersController>().load();
-            }
-            Get.toNamed(
-              Routes.orderDetails,
-              arguments: <String, dynamic>{
-                'order_id': payload.orderId,
-                if (payload.isScheduled) 'scheduled': true,
-                if (payload.scheduleAt.isNotEmpty)
-                  'schedule_at': payload.scheduleAt,
-              },
-            );
+            _openOrderDetails(payload);
           } else {
-            Get.toNamed(Routes.notifications);
+            _openNotifications();
           }
         case KitchenNotificationType.withdrawApproved:
         case KitchenNotificationType.withdrawDenied:
-          if (Get.isRegistered<DashboardController>()) {
-            Get.find<DashboardController>().refreshWalletAndWithdrawals();
-          }
-          Get.toNamed(Routes.withdraw);
+          _openWithdraw();
         case KitchenNotificationType.tiffinPlanApproved:
         case KitchenNotificationType.tiffinPlanRejected:
-          Get.toNamed(
-            Routes.tiffinPlans,
-            arguments: payload.planId.isNotEmpty
-                ? <String, dynamic>{'plan_id': payload.planId}
-                : null,
-          );
+          _openTiffinPlans(payload);
         case KitchenNotificationType.newTiffinSubscription:
           if (payload.subscriptionId.isNotEmpty) {
-            Get.toNamed(
-              Routes.subscriptionDetails,
-              arguments: payload.subscriptionId,
-            );
+            _openSubscriptionDetails(payload);
           } else {
-            Get.toNamed(Routes.notifications);
+            _openNotifications();
           }
         case KitchenNotificationType.general:
         case KitchenNotificationType.unknown:
-          if (Get.isRegistered<NotificationsController>()) {
-            Get.find<NotificationsController>().load();
+          // Fallback to ID-based deep linking if the backend sends a generic
+          // or unrecognized notification type alongside a target ID.
+          if (payload.orderId.isNotEmpty) {
+            _openOrderDetails(payload);
+          } else if (payload.subscriptionId.isNotEmpty) {
+            _openSubscriptionDetails(payload);
+          } else if (payload.planId.isNotEmpty) {
+            _openTiffinPlans(payload);
+          } else if (payload.withdrawId.isNotEmpty) {
+            _openWithdraw();
+          } else {
+            _openNotifications();
           }
-          Get.toNamed(Routes.notifications);
         case KitchenNotificationType.block:
           await handleBlockedEvent(payload);
         case KitchenNotificationType.kitchenReactivated:
@@ -264,6 +251,62 @@ class NotificationNavigationHandler {
     } finally {
       _isNavigating = false;
     }
+  }
+
+  void _openOrderDetails(NotificationPayload payload) {
+    if (Get.isRegistered<OrdersController>()) {
+      Get.find<OrdersController>().load();
+    }
+    Get.toNamed(
+      Routes.orderDetails,
+      preventDuplicates: false,
+      arguments: <String, dynamic>{
+        'order_id': payload.orderId,
+        if (payload.isScheduled) 'scheduled': true,
+        if (payload.scheduleAt.isNotEmpty) 'schedule_at': payload.scheduleAt,
+      },
+    );
+  }
+
+  void _openSubscriptionDetails(NotificationPayload payload) {
+    if (Get.isRegistered<TiffinController>()) {
+      Get.find<TiffinController>().load();
+    }
+    Get.toNamed(
+      Routes.subscriptionDetails,
+      preventDuplicates: false,
+      arguments: payload.subscriptionId,
+    );
+  }
+
+  void _openTiffinPlans(NotificationPayload payload) {
+    if (Get.isRegistered<TiffinController>()) {
+      Get.find<TiffinController>().loadPlans();
+    }
+    Get.toNamed(
+      Routes.tiffinPlans,
+      preventDuplicates: false,
+      arguments: payload.planId.isNotEmpty
+          ? <String, dynamic>{'plan_id': payload.planId}
+          : null,
+    );
+  }
+
+  void _openWithdraw() {
+    if (Get.isRegistered<DashboardController>()) {
+      Get.find<DashboardController>().refreshWalletAndWithdrawals();
+    }
+    Get.toNamed(
+      Routes.withdraw,
+      preventDuplicates: false,
+    );
+  }
+
+  void _openNotifications() {
+    if (Get.isRegistered<NotificationsController>()) {
+      Get.find<NotificationsController>().load();
+    }
+    Get.toNamed(Routes.notifications);
   }
 
   bool get _isAuthenticated =>

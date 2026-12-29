@@ -130,19 +130,27 @@ class FcmService {
     await getAndCacheFcmToken();
 
     // Handle cold-start notification tap from terminated state.
+    NotificationPayload? initialPayload;
     try {
       final initialMessage =
           await FirebaseMessaging.instance.getInitialMessage();
       if (initialMessage != null) {
-        final payload = _payloadFromMessage(initialMessage);
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          navigationHandler.handleTap(payload);
-        });
+        initialPayload = _payloadFromMessage(initialMessage);
       }
     } catch (e) {
       if (kDebugMode) {
         debugPrint('[Notifications] getInitialMessage error: $e');
       }
+    }
+
+    // Fallback for cold-start taps on local notifications (e.g. data-only FCM).
+    initialPayload ??= await localNotifications.getLaunchPayload();
+
+    if (initialPayload != null) {
+      final payload = initialPayload;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        navigationHandler.handleTap(payload);
+      });
     }
 
     orderPollingService.start();

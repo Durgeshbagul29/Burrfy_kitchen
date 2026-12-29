@@ -29,6 +29,15 @@ enum KitchenNotificationType {
         return value;
       }
     }
+    if (normalized == 'order_cancelled') {
+      return KitchenNotificationType.orderCanceled;
+    }
+    if (normalized == 'tiffin_subscription_renewed' ||
+        normalized == 'tiffin_renewed' ||
+        normalized == 'subscription_paused' ||
+        normalized == 'tiffin_subscription') {
+      return KitchenNotificationType.newTiffinSubscription;
+    }
     return KitchenNotificationType.unknown;
   }
 
@@ -167,16 +176,16 @@ class NotificationPayload {
       title: title,
       body: body,
       image: image,
-      orderId: data['order_id'] ?? '',
+      orderId: _cleanId(data['order_id']),
       isRead: data['is_read']?.isNotEmpty == true ? data['is_read']! : '0',
-      restaurantId: data['restaurant_id'] ?? '',
+      restaurantId: _cleanId(data['restaurant_id']),
       status: data['status'] ?? '',
       scheduled: data['scheduled'] ?? '',
       scheduleAt: data['schedule_at'] ?? '',
-      subscriptionId: data['subscription_id'] ?? '',
+      subscriptionId: _cleanId(data['subscription_id']),
       displayId: data['display_id'] ?? '',
-      planId: data['plan_id'] ?? '',
-      withdrawId: data['withdraw_id'] ?? '',
+      planId: _cleanId(data['plan_id']),
+      withdrawId: _cleanId(data['withdraw_id']),
       messageId: messageId?.trim() ?? data['message_id'] ?? '',
       rawData: data,
     );
@@ -216,6 +225,16 @@ class NotificationPayload {
       // Ignore malformed payload strings safely.
     }
     return null;
+  }
+
+  static String _cleanId(String? value) {
+    final trimmed = value?.trim() ?? '';
+    if (trimmed.isEmpty ||
+        trimmed == '0' ||
+        trimmed.toLowerCase() == 'null') {
+      return '';
+    }
+    return trimmed;
   }
 
   static int? _toIntOrNull(String value) {
