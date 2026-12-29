@@ -1,8 +1,10 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 
 import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
 import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import 'package:burrfy_kitchen/core/utils/formatters/price_formatter.dart';
+import 'package:burrfy_kitchen/core/utils/helpers/image_url_helper.dart';
+import 'package:burrfy_kitchen/core/widgets/app_cached_image.dart';
 import 'package:burrfy_kitchen/core/widgets/app_card.dart';
 import 'package:burrfy_kitchen/features/orders/models/order_model.dart';
 
@@ -62,22 +64,12 @@ class OrderItemsCard extends StatelessWidget {
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSizes.sm,
-                vertical: AppSizes.xs,
-              ),
-              decoration: BoxDecoration(
-                color: AppColors.primary.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(AppSizes.borderRadiusMd),
-              ),
-              child: Text(
-                '${i.quantity} x ',
-                style: theme.textTheme.labelLarge?.copyWith(
-                  color: AppColors.primary,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
+            AppCachedImage(
+              imageUrl: ImageUrlHelper.product(i.image),
+              width: 56,
+              height: 56,
+              borderRadius: AppSizes.borderRadiusMd,
+              errorIcon: Icons.restaurant_menu_rounded,
             ),
             const SizedBox(width: AppSizes.sm + AppSizes.xs),
             Expanded(
@@ -89,20 +81,49 @@ class OrderItemsCard extends StatelessWidget {
                     style: theme.textTheme.bodyLarge
                         ?.copyWith(fontWeight: FontWeight.w600),
                   ),
-                  if (i.variation != null)
+                  if (i.variation != null) ...[
+                    const SizedBox(height: 2),
                     Text('Variation: ${i.variation}', style: secondary),
+                  ],
                   for (final a in i.addons)
                     Text(
                       '+ ${a.name} (${PriceFormatter.format(a.price)})',
                       style: secondary,
                     ),
-                  Text(
-                    '${PriceFormatter.format(i.unitPrice)} each',
-                    style: secondary,
+                  const SizedBox(height: 4),
+                  Wrap(
+                    spacing: AppSizes.sm,
+                    runSpacing: 4,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: AppSizes.sm,
+                          vertical: 2,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.primary.withValues(alpha: 0.12),
+                          borderRadius:
+                              BorderRadius.circular(AppSizes.borderRadiusMd),
+                        ),
+                        child: Text(
+                          'Qty: ${i.quantity}',
+                          style: theme.textTheme.labelMedium?.copyWith(
+                            color: AppColors.primary,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                      Text(
+                        '${PriceFormatter.format(i.unitPrice)} each',
+                        style: secondary,
+                      ),
+                    ],
                   ),
                 ],
               ),
             ),
+            const SizedBox(width: AppSizes.sm),
             Text(
               PriceFormatter.format(i.total),
               style: theme.textTheme.bodyLarge
