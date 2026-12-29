@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:burrfy_kitchen/core/utils/constants/colors.dart';
+import 'package:burrfy_kitchen/core/utils/constants/images.dart';
 import 'package:burrfy_kitchen/core/utils/constants/sizes.dart';
 import 'package:burrfy_kitchen/core/utils/formatters/price_formatter.dart';
 import 'package:burrfy_kitchen/core/widgets/app_card.dart';
@@ -29,8 +30,6 @@ class OrderInvoiceSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final secondary =
-        theme.textTheme.bodySmall?.copyWith(color: AppColors.textSecondary);
     final rest = invoice.restaurant;
     final cust = invoice.customer;
     final summary = invoice.summary;
@@ -53,26 +52,40 @@ class OrderInvoiceSheet extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(
-                rest['name']?.toString() ?? 'Order Invoice',
-                textAlign: TextAlign.center,
-                style: theme.textTheme.titleLarge
-                    ?.copyWith(fontWeight: FontWeight.w800),
-              ),
-              if ((rest['address'] ?? '').toString().isNotEmpty)
-                Padding(
-                  padding: const EdgeInsets.only(top: AppSizes.xs),
-                  child: Text(
-                    rest['address'].toString(),
-                    textAlign: TextAlign.center,
-                    style: secondary,
+              Stack(
+                alignment: Alignment.center,
+                children: [
+                  Image.asset(
+                    AppImages.appLogo,
+                    height: 48,
+                    fit: BoxFit.contain,
                   ),
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: IconButton(
+                      tooltip: 'Close',
+                      onPressed: () => Navigator.of(context).pop(),
+                      icon: const Icon(Icons.close_rounded),
+                    ),
+                  ),
+                ],
+              ),
+              const Divider(height: AppSizes.lg),
+              if ((rest['name'] ?? '').toString().isNotEmpty)
+                InfoRow(
+                  label: 'Kitchen',
+                  value: rest['name'].toString(),
+                  bold: true,
+                ),
+              if ((rest['address'] ?? '').toString().isNotEmpty)
+                InfoRow(
+                  label: 'Address',
+                  value: rest['address'].toString(),
                 ),
               if ((rest['phone'] ?? '').toString().isNotEmpty)
-                Text(
-                  'Phone: ${rest['phone']}',
-                  textAlign: TextAlign.center,
-                  style: secondary,
+                InfoRow(
+                  label: 'Phone',
+                  value: rest['phone'].toString(),
                 ),
               const Divider(height: AppSizes.lg),
               InfoRow(
@@ -99,7 +112,7 @@ class OrderInvoiceSheet extends StatelessWidget {
                   child: Row(
                     children: [
                       Text(
-                        '${item['quantity'] ?? 1}Ã— ',
+                        '${item['quantity'] ?? 1} X ',
                         style: theme.textTheme.bodyMedium?.copyWith(
                           color: AppColors.primary,
                           fontWeight: FontWeight.w700,
