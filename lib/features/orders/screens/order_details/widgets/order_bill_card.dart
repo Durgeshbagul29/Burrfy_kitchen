@@ -33,7 +33,7 @@ class OrderBillCard extends StatelessWidget {
             ),
           InfoRow(
             label: 'Taxes',
-            value: order.tax == 0 ? 'â‚¹0.00' : PriceFormatter.format(order.tax),
+            value: order.tax == 0 ? '0.00' : PriceFormatter.format(order.tax),
           ),
           InfoRow(
             label: 'Delivery charges',
