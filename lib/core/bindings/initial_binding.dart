@@ -24,6 +24,8 @@ import '../controllers/startup_controller.dart';
 import '../layout/navigation_controller.dart';
 import '../network/api_client.dart';
 import '../network/network_manager.dart';
+import '../notifications/fcm_service.dart';
+import '../notifications/order_polling_service.dart';
 import '../services/auth_service.dart';
 import '../services/auth_session_service.dart';
 import '../services/dashboard_service.dart';
@@ -32,7 +34,6 @@ import '../services/menu_service.dart';
 import '../services/notification_service.dart';
 import '../services/order_service.dart';
 import '../services/profile_service.dart';
-import '../services/push_notification_service.dart';
 import '../services/tiffin_service.dart';
 
 /// Centralized root binding that registers all core services, feature services,
@@ -191,6 +192,18 @@ class InitialBinding extends Bindings {
       fenix: true,
     );
 
-    PushNotificationService().syncFcmTokenWithBackend();
+    if (!Get.isRegistered<OrderPollingService>()) {
+      Get.put<OrderPollingService>(
+        FcmService().orderPollingService,
+        permanent: true,
+      );
+    }
+
+    // On app startup, synchronize FCM token & broadcast topics only when logged in.
+    final fcm = FcmService();
+    if (Get.find<AuthSessionService>().isAuthenticated.value) {
+      fcm.syncFcmTokenWithBackend();
+      fcm.topicManager.syncTopics();
+    }
   }
 }

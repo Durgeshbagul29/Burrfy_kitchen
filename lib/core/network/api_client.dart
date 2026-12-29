@@ -39,7 +39,12 @@ class ApiClient extends GetxService {
     _dio.interceptors.addAll([
       AuthInterceptor(
         tokenProvider: () => _authSession.getValidToken(),
-        onUnauthorized: () => _authSession.forceLogout(),
+        onUnauthorized: () =>
+            _authSession.forceLogout(reason: SessionEndReason.expired),
+        onAccountSuspended: (message) => _authSession.forceLogout(
+          reason: SessionEndReason.suspended,
+          customMessage: message,
+        ),
       ),
       SafeLoggingInterceptor(),
     ]);

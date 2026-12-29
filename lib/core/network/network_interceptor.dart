@@ -5,18 +5,25 @@ import '../config/app_config.dart';
 
 typedef TokenProvider = Future<String?> Function();
 typedef UnauthorizedHandler = Future<void> Function();
+typedef AccountSuspendedHandler = Future<void> Function(String? message);
 
 /// Attaches standard headers and Bearer tokens to outgoing requests,
-/// and delegates 401 unauthorized responses to [onUnauthorized].
+/// delegates 401 (`auth-001`) to [onUnauthorized], and delegates
+/// 403 (`auth-002` only) to [onAccountSuspended].
+///
+/// Does NOT log out on 403 `forbidden` or `status`.
 class AuthInterceptor extends Interceptor {
   AuthInterceptor({
     required TokenProvider tokenProvider,
     required UnauthorizedHandler onUnauthorized,
+    AccountSuspendedHandler? onAccountSuspended,
   })  : _tokenProvider = tokenProvider,
-        _onUnauthorized = onUnauthorized;
+        _onUnauthorized = onUnauthorized,
+        _onAccountSuspended = onAccountSuspended;
 
   final TokenProvider _tokenProvider;
   final UnauthorizedHandler _onUnauthorized;
+  final AccountSuspendedHandler? _onAccountSuspended;
   bool _handlingUnauthorized = false;
 
   @override
@@ -74,17 +81,58 @@ class AuthInterceptor extends Interceptor {
     ErrorInterceptorHandler handler,
   ) async {
     final requiresAuth = err.requestOptions.extra['requiresAuth'] != false;
-    if (requiresAuth &&
-        err.response?.statusCode == 401 &&
-        !_handlingUnauthorized) {
-      _handlingUnauthorized = true;
-      try {
-        await _onUnauthorized();
-      } finally {
-        _handlingUnauthorized = false;
+    final statusCode = err.response?.statusCode;
+    final errorCode = _extractErrorCode(err.response?.data);
+
+    if (requiresAuth && !_handlingUnauthorized) {
+      if (statusCode == 401) {
+        _handlingUnauthorized = true;
+        try {
+          await _onUnauthorized();
+        } finally {
+          _handlingUnauthorized = false;
+        }
+      } else if (statusCode == 403 && errorCode == 'auth-002') {
+        _handlingUnauthorized = true;
+        try {
+          await _onAccountSuspended?.call(_extractMessage(err.response?.data));
+        } finally {
+          _handlingUnauthorized = false;
+        }
       }
     }
     handler.next(err);
+  }
+
+  String? _extractErrorCode(dynamic data) {
+    if (data is Map) {
+      final errors = data['errors'];
+      if (errors is List && errors.isNotEmpty) {
+        final first = errors.first;
+        if (first is Map && first['code'] != null) {
+          return first['code'].toString().trim().toLowerCase();
+        }
+      }
+      if (data['code'] != null) {
+        return data['code'].toString().trim().toLowerCase();
+      }
+    }
+    return null;
+  }
+
+  String? _extractMessage(dynamic data) {
+    if (data is Map) {
+      final msg = data['message'];
+      if (msg is String && msg.trim().isNotEmpty) return msg.trim();
+      final errors = data['errors'];
+      if (errors is List && errors.isNotEmpty) {
+        final first = errors.first;
+        if (first is Map && first['message'] is String) {
+          return (first['message'] as String).trim();
+        }
+      }
+    }
+    return null;
   }
 }
 

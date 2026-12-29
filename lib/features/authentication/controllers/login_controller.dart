@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:burrfy_kitchen/core/layout/navigation_controller.dart';
@@ -62,7 +62,7 @@ class LoginController extends GetxController {
       final fcmToken = await pushService.getAndCacheFcmToken();
 
       final authRepo = Get.find<AuthRepository>();
-      await authRepo.login(
+      final loginResponse = await authRepo.login(
         LoginRequest(
           email: trimmedEmail,
           password: trimmedPassword,
@@ -74,13 +74,16 @@ class LoginController extends GetxController {
       );
 
       // Fetch full kitchen profile, modules, settings, and image base_urls.
+      String? zoneWiseTopic = loginResponse.zoneWiseTopic;
       try {
-        await authRepo.fetchAndSaveMe();
+        final me = await authRepo.fetchAndSaveMe();
+        if (me.restaurant?.zoneWiseTopic != null &&
+            me.restaurant!.zoneWiseTopic!.trim().isNotEmpty) {
+          zoneWiseTopic = me.restaurant!.zoneWiseTopic!.trim();
+        }
       } catch (_) {
         // Keep login flow resilient if /kitchen/me fails transiently.
       }
-
-      await pushService.syncFcmTokenWithBackend(tokenOverride: fcmToken);
 
       _savedEmail = rememberMe.value ? trimmedEmail : '';
 
@@ -96,6 +99,16 @@ class LoginController extends GetxController {
         message: 'Signed in as $trimmedEmail',
       );
       Get.offAllNamed(Routes.shell);
+
+      // Mark token registered (if sent on login), subscribe to zone topics,
+      // start fallback polling, and consume any pending notification route.
+      await pushService.onLoginComplete(
+        fcmToken: fcmToken,
+        zoneWiseTopic: zoneWiseTopic,
+      );
+      if (fcmToken == null || fcmToken.trim().isEmpty) {
+        await pushService.syncFcmTokenWithBackend(force: true);
+      }
     } on UnauthorizedException catch (e) {
       final normalized = e.message.trim().toLowerCase().replaceAll('.', '');
       final isGeneric = normalized.isEmpty ||

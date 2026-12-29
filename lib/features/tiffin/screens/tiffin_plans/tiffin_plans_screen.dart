@@ -28,9 +28,25 @@ class _TiffinPlansScreenState extends State<TiffinPlansScreen> {
     super.initState();
     c = Get.find<TiffinController>();
     _scrollController = ScrollController()..addListener(_onScroll);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      c.loadDurations();
-      c.loadPlans();
+    final args = Get.arguments;
+    final initialPlanId = args is Map
+        ? int.tryParse(args['plan_id']?.toString() ?? '')
+        : int.tryParse(args?.toString() ?? '');
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await Future.wait<void>([
+        c.loadDurations(),
+        c.loadPlans(),
+      ]);
+      if (initialPlanId != null && mounted) {
+        final plan = await c.fetchPlanDetails(initialPlanId);
+        if (plan != null && mounted) {
+          await TiffinPlanFormSheet.show(
+            context,
+            controller: c,
+            existing: plan,
+          );
+        }
+      }
     });
   }
 

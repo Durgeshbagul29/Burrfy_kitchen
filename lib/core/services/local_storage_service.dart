@@ -28,6 +28,8 @@ class LocalStorageService extends GetxService {
   static const String _keyRestaurantInfo = 'kitchen_restaurant_info';
   static const String _keyKitchenSettings = 'kitchen_settings';
   static const String _keyFcmToken = 'fcm_token';
+  static const String _keyLastRegisteredFcmToken = 'last_registered_fcm_token';
+  static const String _keySubscribedZoneTopic = 'subscribed_zone_topic';
   static const String _keyDeviceId = 'device_id';
   static const String _keyThemeMode = 'app_theme_mode';
 
@@ -200,11 +202,37 @@ class LocalStorageService extends GetxService {
   }
 
   String? get fcmToken => _readString(_keyFcmToken);
+  String? get lastRegisteredFcmToken => _readString(_keyLastRegisteredFcmToken);
+  String? get subscribedZoneTopic => _readString(_keySubscribedZoneTopic);
   String? get deviceId => _readString(_keyDeviceId);
 
   Future<void> setFcmToken(String token) async {
     try {
       await _prefs?.setString(_keyFcmToken, token);
+    } catch (_) {
+      // Fail safely.
+    }
+  }
+
+  Future<void> setLastRegisteredFcmToken(String? token) async {
+    try {
+      if (token == null || token.trim().isEmpty) {
+        await _prefs?.remove(_keyLastRegisteredFcmToken);
+      } else {
+        await _prefs?.setString(_keyLastRegisteredFcmToken, token.trim());
+      }
+    } catch (_) {
+      // Fail safely.
+    }
+  }
+
+  Future<void> setSubscribedZoneTopic(String? topic) async {
+    try {
+      if (topic == null || topic.trim().isEmpty) {
+        await _prefs?.remove(_keySubscribedZoneTopic);
+      } else {
+        await _prefs?.setString(_keySubscribedZoneTopic, topic.trim());
+      }
     } catch (_) {
       // Fail safely.
     }
@@ -279,6 +307,8 @@ class LocalStorageService extends GetxService {
       await _prefs?.remove(_keyUserModules);
       await _prefs?.remove(_keyUserImage);
       await _prefs?.remove(_keyZoneWiseTopic);
+      await _prefs?.remove(_keySubscribedZoneTopic);
+      await _prefs?.remove(_keyLastRegisteredFcmToken);
       await _prefs?.remove(_keyBaseUrls);
       await _prefs?.remove(_keyRestaurantInfo);
       await _prefs?.remove(_keyKitchenSettings);

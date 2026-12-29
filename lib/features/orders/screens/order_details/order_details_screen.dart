@@ -28,12 +28,21 @@ class OrderDetailsScreen extends StatefulWidget {
 class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
   late final OrdersController c;
   late final String? id;
+  late final bool isScheduledNotification;
 
   @override
   void initState() {
     super.initState();
     c = Get.find<OrdersController>();
-    id = Get.arguments?.toString();
+    final args = Get.arguments;
+    if (args is Map) {
+      id = args['order_id']?.toString();
+      isScheduledNotification = args['scheduled'] == true ||
+          args['scheduled']?.toString() == '1';
+    } else {
+      id = args?.toString();
+      isScheduledNotification = false;
+    }
     if (id != null && id!.isNotEmpty) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         c.loadOrderDetails(id!);
@@ -51,7 +60,37 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Order #${id ?? ''}'),
+        title: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Flexible(
+              child: Text(
+                'Order #${id ?? ''}',
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+            if (isScheduledNotification) ...[
+              const SizedBox(width: AppSizes.xs),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 8,
+                  vertical: 2,
+                ),
+                decoration: BoxDecoration(
+                  color: AppColors.warning.withValues(alpha: 0.16),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Text(
+                  'Scheduled',
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                        color: AppColors.warning,
+                        fontWeight: FontWeight.w600,
+                      ),
+                ),
+              ),
+            ],
+          ],
+        ),
         actions: [
           if (id != null && id!.isNotEmpty) ...[
             IconButton.filledTonal(

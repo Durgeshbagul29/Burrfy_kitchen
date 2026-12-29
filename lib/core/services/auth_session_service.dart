@@ -2,8 +2,17 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get/get.dart';
 
 import '../layout/navigation_controller.dart';
+import '../notifications/fcm_service.dart';
 import '../routes/app_routes.dart';
+import '../widgets/app_snackbar.dart';
 import 'local_storage_service.dart';
+
+/// Reason why a user session was terminated.
+enum SessionEndReason {
+  expired,
+  suspended,
+  logout,
+}
 
 /// Manages the authenticated session using secure token storage.
 ///
@@ -116,14 +125,37 @@ class AuthSessionService extends GetxService {
     isAuthenticated.value = false;
   }
 
-  /// Clears the session and redirects the user to [Routes.login].
-  Future<void> forceLogout() async {
+  /// Ends the session, unsubscribes FCM topics, stops order polling, and
+  /// redirects the user to [Routes.login] with an appropriate notice.
+  Future<void> forceLogout({
+    SessionEndReason reason = SessionEndReason.expired,
+    String? customMessage,
+  }) async {
+    try {
+      await FcmService().onSessionEnded();
+    } catch (_) {
+      // Never block logout on FCM/topic teardown errors.
+    }
     await clearSession();
     if (Get.isRegistered<NavigationController>()) {
       Get.find<NavigationController>().resetToDashboard();
     }
     if (Get.key.currentState != null && Get.currentRoute != Routes.login) {
       Get.offAllNamed(Routes.login);
+    }
+    if (Get.key.currentState != null) {
+      if (reason == SessionEndReason.suspended) {
+        AppSnackbar.error(
+          'Account Suspended',
+          customMessage ??
+              'Your kitchen account is inactive or suspended. Please contact admin.',
+        );
+      } else if (reason == SessionEndReason.expired) {
+        AppSnackbar.info(
+          'Session Expired',
+          customMessage ?? 'Your session has expired. Please sign in again.',
+        );
+      }
     }
   }
 

@@ -1,6 +1,7 @@
-﻿import 'package:get/get.dart';
+import 'package:get/get.dart';
 
 import '../network/api_exceptions.dart';
+import '../notifications/fcm_service.dart';
 import '../services/auth_session_service.dart';
 import '../services/local_storage_service.dart';
 import 'package:burrfy_kitchen/features/authentication/models/change_password_request.dart';
@@ -126,10 +127,12 @@ class ApiAuthRepository implements AuthRepository {
   Future<void> logout() async {
     try {
       await _service.logout();
-      await _session.clearSession();
     } on UnauthorizedException {
+      await FcmService().onSessionEnded();
       await _session.clearSession();
       rethrow;
     }
+    await FcmService().onSessionEnded();
+    await _session.clearSession();
   }
 }

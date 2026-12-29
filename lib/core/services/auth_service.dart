@@ -1,4 +1,4 @@
-﻿import 'package:burrfy_kitchen/features/authentication/models/change_password_request.dart';
+import 'package:burrfy_kitchen/features/authentication/models/change_password_request.dart';
 import 'package:burrfy_kitchen/features/authentication/models/forgot_password_request.dart';
 import 'package:burrfy_kitchen/features/authentication/models/kitchen_me_response.dart';
 import 'package:burrfy_kitchen/features/authentication/models/login_request.dart';
@@ -39,16 +39,17 @@ class AuthService {
     );
   }
 
+  /// Updates the FCM device token on the Kitchen API only.
+  ///
+  /// Never calls the legacy `/api/v1/vendor/update-fcm-token` endpoint.
   Future<ApiResponse<void>> updateFcmToken(
     UpdateFcmTokenRequest request, {
     bool useVendorEndpoint = false,
   }) {
     return _client.post<void>(
-      useVendorEndpoint
-          ? ApiEndpoints.vendorUpdateFcmToken
-          : ApiEndpoints.updateFcmToken,
+      ApiEndpoints.updateFcmToken,
       data: <String, dynamic>{
-        ...request.toJson(vendorOnly: useVendorEndpoint),
+        ...request.toJson(vendorOnly: false),
         '_method': 'PUT',
       },
     );

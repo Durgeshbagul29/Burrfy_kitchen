@@ -62,6 +62,27 @@ class NotificationTile extends StatelessWidget {
                 Text(n.description,
                     style: theme.textTheme.bodyMedium
                         ?.copyWith(color: AppColors.textSecondary)),
+                if (n.badgeLabel != null) ...[
+                  const SizedBox(height: AppSizes.xs),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSizes.sm,
+                      vertical: 2,
+                    ),
+                    decoration: BoxDecoration(
+                      color: n.type.color.withValues(alpha: 0.1),
+                      borderRadius:
+                          BorderRadius.circular(AppSizes.borderRadiusSm),
+                    ),
+                    child: Text(
+                      n.badgeLabel!,
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: n.type.color,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ],
                 const SizedBox(height: AppSizes.cardRadiusXs),
                 Text(
                     '${DateFormatter.relative(n.createdAt)} · ${DateFormatter.dateTime(n.createdAt)}',

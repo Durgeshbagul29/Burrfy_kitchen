@@ -1,11 +1,18 @@
 import '../../features/notifications/models/notification_model.dart';
+import '../network/api_response.dart';
 import '../services/notification_service.dart';
 
 abstract class NotificationRepository {
+  Future<PaginatedResponse<NotificationModel>> fetchNotificationsPage({
+    int limit = 25,
+    int offset = 1,
+  });
+
   Future<List<NotificationModel>> fetchNotifications({
     int limit = 25,
     int offset = 1,
   });
+
   Future<List<NotificationModel>> fetchVendorNotifications();
   Future<void> save(NotificationModel notification);
   Future<void> delete(String id);
@@ -19,7 +26,7 @@ class ApiNotificationRepository implements NotificationRepository {
   final Set<String> _locallyDismissed = <String>{};
 
   @override
-  Future<List<NotificationModel>> fetchNotifications({
+  Future<PaginatedResponse<NotificationModel>> fetchNotificationsPage({
     int limit = 25,
     int offset = 1,
   }) async {
@@ -27,13 +34,30 @@ class ApiNotificationRepository implements NotificationRepository {
       limit: limit,
       offset: offset,
     );
-    final items = response.data?.items ?? const <NotificationModel>[];
-    return items
+    final page = response.data;
+    final rawItems = page?.items ?? const <NotificationModel>[];
+    final filtered = rawItems
         .where((n) => !_locallyDismissed.contains(n.id))
         .map((n) => _localReadOverrides.containsKey(n.id)
             ? n.copyWith(isRead: _localReadOverrides[n.id])
             : n)
         .toList();
+
+    return PaginatedResponse<NotificationModel>(
+      items: filtered,
+      totalSize: page?.totalSize ?? filtered.length,
+      limit: page?.limit ?? limit,
+      offset: page?.offset ?? offset,
+    );
+  }
+
+  @override
+  Future<List<NotificationModel>> fetchNotifications({
+    int limit = 25,
+    int offset = 1,
+  }) async {
+    final page = await fetchNotificationsPage(limit: limit, offset: offset);
+    return page.items;
   }
 
   @override

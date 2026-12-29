@@ -10,6 +10,7 @@ import '../../../core/widgets/app_shimmer.dart';
 import '../../../core/widgets/page_header.dart';
 import '../controllers/notifications_controller.dart';
 import '../widgets/notification_tile.dart';
+import '../widgets/notifications_pagination_footer.dart';
 
 class NotificationsScreen extends GetView<NotificationsController> {
   const NotificationsScreen({super.key});
@@ -61,12 +62,17 @@ class NotificationsScreen extends GetView<NotificationsController> {
               Obx(() {
                 if (controller.isLoading.value) {
                   return Column(
-                    children: List.generate(
+                    children: [
+                      ...List.generate(
                         4,
                         (_) => const Padding(
-                            padding: EdgeInsets.only(
-                                bottom: AppSizes.sm + AppSizes.xs),
-                            child: AppShimmer(height: AppSizes.xl * 3))),
+                          padding: EdgeInsets.only(
+                            bottom: AppSizes.sm + AppSizes.xs,
+                          ),
+                          child: AppShimmer(height: AppSizes.xl * 3),
+                        ),
+                      ),
+                    ],
                   );
                 }
                 final error = controller.errorMessage.value;
@@ -94,10 +100,13 @@ class NotificationsScreen extends GetView<NotificationsController> {
                   children: [
                     for (final n in list)
                       Padding(
-                        padding:
-                            const EdgeInsets.only(bottom: AppSizes.sm + AppSizes.xs),
-                        child:
-                            NotificationTile(notification: n, controller: controller),
+                        padding: const EdgeInsets.only(
+                          bottom: AppSizes.sm + AppSizes.xs,
+                        ),
+                        child: NotificationTile(
+                          notification: n,
+                          controller: controller,
+                        ),
                       ),
                   ],
                 );
@@ -106,6 +115,10 @@ class NotificationsScreen extends GetView<NotificationsController> {
           ),
         ),
         ),
+      ),
+      bottomNavigationBar: SafeArea(
+        top: false,
+        child: NotificationsPaginationFooter(controller: controller),
       ),
     );
   }
